@@ -15,13 +15,15 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 
 # ---------- versione ----------
-APP_VER = '1.1.937'          # versione di Home3Drone a cui si riferisce il manuale
-MAN_VER = '1.268'              # versione del manuale
+APP_VER = '1.1.939'          # versione di Home3Drone a cui si riferisce il manuale
+MAN_VER = '1.270'              # versione del manuale
 DATA = '15 dicembre 2026'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'Home3Drone_Manuale_d_uso.pdf'
 LOGO = next((p for p in ['/mnt/user-data/outputs/home3drone-repo/assets/logo.png', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'logo.png')] if os.path.exists(p)), None)
 
 CRONOLOGIA = [
+    ('1.270', '15 dicembre 2026', '1.1.939', "Guida (tocca la versione): testata riordinata (titolo e ✕ sulla stessa riga, pulsanti in ordine), nuovo pulsante GitHub e sezione «Progetto e aggiornamenti»; chiarito cosa fa «Cerca aggiornamenti»."),
+    ('1.269', '15 dicembre 2026', '1.1.938', "3D: con la Barra del tempo accesa, «Luce reale» si vede acceso e non cliccabile (la luce è comunque quella reale); spenta la barra torna com'era."),
     ('1.268', '15 dicembre 2026', '1.1.937', "3D: la barra del tempo non copre più i pulsanti Comandi in basso né le Segnalazioni: restano accanto alla barra se c'è posto, altrimenti salgono sopra di essa, anche ridimensionando la finestra."),
     ('1.267', '15 dicembre 2026', '1.1.936', "Cielo 3D: di notte compaiono le stelle principali (circa 250), nella posizione reale per data, ora e luogo del Sito; si spengono in Impostazioni, «Cielo: stelle di notte», o con stelle=0 nell'indirizzo."),
     ('1.266', '15 dicembre 2026', '1.1.935', "Telecamere in Live: il faretto compare nel pannello solo se indicato nel campo Faretto"),
@@ -713,7 +715,7 @@ def cap_impo():
 def cap_manut():
     s = [H1('10. Aggiornare, problemi, disinstallare', 'c10')]
     s += [H2('Aggiornare', 'c10a'),
-          P("Sostituisci la cartella " + C('custom_components/home3drone') + " con quella nuova e riavvia Home Assistant. I tuoi dati non si toccano, perché stanno in " + C('config/home3drone') + ". Se cambia soltanto la pagina, basta sostituire " + C('www/index.html') + " e ricaricare senza cache. Toccando la <b>versione</b> in alto a destra si vedono le <b>Novità</b> e, con <b>Cerca aggiornamenti</b>, si controlla se esiste una versione più recente. Se il numero non cambia dopo aver sostituito il file, apri la pagina con un parametro nuovo, per esempio ' + C('?v=2') + '."),
+          P("Sostituisci la cartella " + C('custom_components/home3drone') + " con quella nuova e riavvia Home Assistant. I tuoi dati non si toccano, perché stanno in " + C('config/home3drone') + ". Se cambia soltanto la pagina, basta sostituire " + C('www/index.html') + " e ricaricare senza cache. Toccando la <b>versione</b> in alto a destra si vedono le <b>Novità</b> e, con <b>Cerca aggiornamenti</b>, si controlla se il file della pagina su questo Home Assistant ha una versione diversa da quella aperta (serve per provare subito un file sostituito a mano; non guarda GitHub). Se lo hai installato dal Marketplace, gli aggiornamenti arrivano da Home Assistant. Il pulsante <b>GitHub</b> della guida apre la pagina del progetto (github.com/ik1zyq/home3drone), dove trovi codice, versioni e segnalazioni. Se il numero non cambia dopo aver sostituito il file, apri la pagina con un parametro nuovo, per esempio ' + C('?v=2') + '."),
           H2('Problemi frequenti', 'c10b'),
           table([['Cosa succede', 'Cosa fare'],
                  ['Home3Drone non compare tra le integrazioni', 'Controlla il percorso ' + C('config/custom_components/home3drone/manifest.json') + ' e riavvia in modo completo. In <b>Impostazioni, Sistema, Registri</b> cerca errori su ' + C('home3drone') + '.'],

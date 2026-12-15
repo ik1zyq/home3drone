@@ -71,8 +71,9 @@ Il pannello a destra mostra le proprietà dell'elemento selezionato (o le impost
 
 ## Versione
 @m: #ver | #ver2
+@v: 1.1.939
 @s: Numero di versione; tocca per aggiornamenti e istruzioni.
-Mostra la versione in uso. Toccandola si apre la guida: indirizzi pronti, novità, ricerca di aggiornamenti e le tue note.
+Mostra la versione in uso. Toccandola si apre la guida: in alto il titolo con la ✕ per chiuderla, sotto i pulsanti (Manuale PDF, Novità, GitHub, Cerca aggiornamenti, Avvia demo o tour, Diagnostica sviluppatore), poi gli indirizzi pronti, le istruzioni, la sezione «Progetto e aggiornamenti» e le tue note. «GitHub» apre la pagina del progetto (nell'app di Home Assistant ne copia l'indirizzo). «Cerca aggiornamenti» non guarda GitHub: controlla se il file della pagina su questo Home Assistant ha una versione diversa da quella aperta e, se sì, ricarica; serve per provare subito un file sostituito a mano. Con il Marketplace gli aggiornamenti arrivano da Home Assistant.
 
 ## Vista 2D
 @m: #vg2
