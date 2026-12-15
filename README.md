@@ -26,7 +26,7 @@ Home Assistant 2024.7 o più recente. Per la mappa Zigbee: integrazione **ZHA** 
 Dopo l'installazione compare la voce **Home3Drone** nel menu laterale. L'editor è servito anche da `http://IP-di-HA:8123/home3drone_app/index.html`.
 
 ## Dati
-La pianta si salva da sola nella cartella `/config/home3drone/` di Home Assistant. Immagini senza percorso (display immagine) si cercano in `/config/www/home3drone/`. In *Impostazioni → Dati* puoi salvare, caricare ed esportare la pianta; nella cartella `esempi/` ci sono un appartamento e una villa da caricare per provare.
+La pianta si salva da sola nella cartella `/config/home3drone/` di Home Assistant. Immagini senza percorso (display immagine) si cercano in `/config/www/home3drone/`. In *Impostazioni → Dati* puoi salvare, caricare ed esportare la pianta; nella cartella `esempi/` ci sono un appartamento e una villa da caricare per provare, insieme agli script Python (`genera_villa.py`, `genera_case.py`) con cui sono state generate.
 
 ## Manuale
 Il manuale d'uso completo è il file `Home3Drone_Manuale_d_uso.pdf` (anche dentro l'app, nel pulsante di aiuto).
