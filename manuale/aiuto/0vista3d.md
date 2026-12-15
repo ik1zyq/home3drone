@@ -1,0 +1,110 @@
+## Vista dall'alto
+@s: Porta la camera 3D sopra la casa, inquadrata.
+@m: #vtopb
+Porta la camera 3D a guardare la casa dall'alto, inquadrandola intera; se la casa riempie meglio lo schermo girata di 90° la gira. Un secondo tocco torna alla vista inclinata normale. Cambia solo la camera: non modifica la pianta.
+
+## Modalità notte
+@s: Simula la notte in 3D.
+@m: #nbtn
+Scurisce la scena come di notte, così le luci accese si vedono e fanno la loro luce. Serve per provare l'illuminazione. Vale solo per questa vista: non cambia la pianta né i dispositivi.
+
+## Demo Luci on/off
+@s: Accende o spegne tutte le luci della pianta.
+@m: #luci3
+Se almeno una luce è spenta le accende tutte, altrimenti le spegne tutte. Attenzione: cambia lo stato delle luci nella pianta (si annulla con ↶). Non comanda i dispositivi reali di Home Assistant. Utile per vedere l'effetto delle luci in 3D.
+
+## Cielo
+@s: Mostra il cielo (e il sole) dietro la casa.
+@m: #skbtn
+Accende o spegne il cielo: sfondo, sole e luce del giorno calcolati con la posizione del Sito (latitudine, longitudine, nord), la data e l'ora. Spento, lo sfondo è neutro.
+
+## Barra del tempo
+@s: Sceglie data e ora del sole e le fa scorrere.
+@m: #tbsw
+Mostra in basso la barra con data, ora e i comandi per far scorrere il tempo (◀◀, ▶, ■, «Adesso», velocità). Muove il sole e quindi ombre e luce. Spenta, la vista torna all'ora attuale.
+
+## Luce reale
+@s: Fa seguire alla vista 3D il sole e l'ora vera.
+@m: #lrsw
+Spenta (come parte), in Live la vista 3D usa la stessa luce neutra e chiara dell'Edit, che si vede bene anche di sera; l'ora del giorno non la scurisce. Accesa, in Live la luce segue il sole e l'ora vera, quindi la sera è buio. Compare solo se nel Sito sono indicate latitudine e longitudine. In Edit la luce è sempre neutra, quindi lì non cambia nulla. Con la «Barra del tempo» accesa decidi tu l'ora. Si ricorda come gli altri comandi di questo menu.
+
+## Barra automatica
+@s: In Live 3D la barra in alto si nasconde se non tocchi.
+@m: #basw
+Solo in Live 3D, acceso di partenza: dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D occupa tutto lo spazio. Un tocco, il movimento del mouse o un tasto la riportano (il tocco fa anche la sua azione normale). Non sparisce se c'è un menu aperto; sparisce anche quando parte il drone. In Edit e in 2D la barra resta sempre. Spento il pulsante, la barra resta fissa; nell'indirizzo si spegne con barraauto=0. Si ricorda come gli altri comandi di questo menu.
+
+## Tetto
+@s: Tetto nascosto, visibile o trasparente (a ogni tocco passa al successivo).
+@m: #rmsw
+Ogni tocco cambia modo: nascosto → visibile → trasparente → nascosto. Nascosto permette di vedere dentro la casa; trasparente mostra il tetto ma lascia vedere l'interno. Con il tetto nascosto anche il volo del drone lo ignora come ostacolo, perché non c'è.
+
+## Arredi
+@s: Arredi spenti, neon o pieni (a ogni tocco passa al successivo).
+@m: #arsw
+Ogni tocco cambia il modo di mostrare gli arredi: spenti (non si vedono), neon (solo i contorni luminosi) o pieni. Gli arredi spenti alleggeriscono molto la vista sui dispositivi lenti. Il modo si ricorda su questo dispositivo.
+
+## Ombre arredi
+@s: Gli arredi fanno ombra (solo con arredi pieni).
+@m: #arsh
+Attiva le ombre degli arredi. Ha effetto solo con gli arredi pieni (con il neon il pulsante appare attenuato). Le ombre costano molta potenza grafica: sui tablet lenti conviene tenerle spente.
+
+## Segui eventi
+@s: La camera 3D segue gli eventi in Live.
+@m: #fwbtn
+In Live, quando un dispositivo segnala un evento (per esempio un movimento) la camera 3D va a vederlo, con una pausa tra due eventi dello stesso dispositivo. Funziona solo in Live. Spento, la camera resta dove l'hai messa. Si ricorda su questo dispositivo: spegnilo una volta sul telefono e ci resta.
+
+## Terreno trasparente
+@s: Rende il terreno trasparente per vedere sotto.
+@m: #gtbtn
+Rende il terreno trasparente. Con il terreno pieno i muri di un seminterrato restano sotto il suolo e da sopra se ne vedono solo i bordi; trasparente, si vedono interi.
+
+## Blocco di terra
+@s: Mostra il blocco di terra sotto la casa.
+@m: #sbbtn
+Mostra o nasconde il blocco di terra sotto la casa. Non compare nella vista esplosa dei piani.
+
+## Meteo
+@s: Meteo in 3D: spento, leggero o pieno.
+@m: #wxsw
+Ogni tocco cambia livello: spento, leggero o pieno. Mostra pioggia, nuvole e simili in 3D in base all'entità meteo di Home Assistant (campo qui sotto) oppure a una prova. «Leggero» è più economico per i dispositivi lenti.
+
+## Entità meteo
+@s: Entità meteo di Home Assistant da usare (weather.…).
+@m: #wxe
+Nome dell'entità «weather.» di Home Assistant da cui prendere il meteo reale (per esempio weather.casa). Si salva nella pianta.
+
+## Prova meteo
+@s: Simula un meteo a scelta.
+@m: #wxp
+Scegli un meteo da simulare per vederlo in 3D senza aspettare che accada. «Meteo reale» torna ai dati dell'entità.
+
+## Imposta come aspetto della pianta
+@s: Salva la vista attuale come predefinita della pianta.
+@m: #vdefE
+Salva nella pianta l'aspetto attuale (giorno o notte, tetto, arredi, meteo…): sarà quello di partenza per tutti i dispositivi che aprono la pianta, salvo le scelte fatte su un singolo dispositivo.
+
+## Piani visibili in 3D
+@s: Quali piani mostrare: tutti, solo uno, fino a uno, o vista esplosa.
+@m: #fmb
+Sceglie quali piani vedere in 3D:
+- Tutti i piani: la casa intera.
+- Solo il piano scelto: gli altri spariscono.
+- Fino al piano scelto: il piano scelto e quelli sotto; i piani sopra sono nascosti (utile per guardare dentro un piano senza il resto sopra).
+- Vista esplosa: i piani si separano in verticale per vederli tutti uno sopra l'altro.
+
+Il piano «scelto» è quello selezionato nell'elenco dei piani.
+
+## Pavimenti
+@s: Mostra o nasconde i pavimenti, con opacità regolabile.
+@m: #pvbtn
+Accende o spegne i pavimenti dei piani in 3D. Quando è acceso compare il cursore sotto, per regolarne la trasparenza: con pavimenti più trasparenti si vedono meglio i piani sotto.
+
+## Muri trasparenti
+@s: Rende i muri semitrasparenti per vedere dentro.
+@m: #mwbtn
+Rende i muri semitrasparenti: si vedono dispositivi e stanze dietro i muri senza dover nascondere il tetto o i piani. Sotto compare il cursore per scegliere quanto.
+
+## Contorni
+@s: Disegna i bordi di muri e stanze e scurisce i muri.
+@m: #ctbtn
+Evidenzia la struttura con linee di contorno e muri di tono scuro: aiuta a leggere la pianta in 3D, soprattutto con muri trasparenti. Cambia solo l'aspetto.

@@ -1,0 +1,12 @@
+{
+  "domain": "home3drone",
+  "name": "Home3Drone",
+  "codeowners": ["@ik1zyq"],
+  "config_flow": true,
+  "dependencies": ["http", "frontend"],
+  "documentation": "https://github.com/ik1zyq/home3drone",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/ik1zyq/home3drone/issues",
+  "requirements": [],
+  "version": "1.1.935"
+}

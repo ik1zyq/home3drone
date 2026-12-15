@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home3Drone · Trova muri (prova)</title>
+<style>
+:root{--bg:#10151c;--pn:#1b2430;--fg:#e8edf3;--mut:#8a97a8;--ac:#6b8cff;--ln:#2c3848}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:14px system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
+header{padding:8px 12px;background:var(--pn);border-bottom:1px solid var(--ln);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{font-size:15px}main{flex:1;display:flex;min-height:0}
+#side{width:300px;padding:10px;overflow:auto;background:var(--pn);border-right:1px solid var(--ln);display:flex;flex-direction:column;gap:8px}
+#cv{flex:1;min-width:0;position:relative;overflow:auto;background:#05080c}canvas{display:block;cursor:crosshair}
+label{display:flex;align-items:center;justify-content:space-between;gap:8px}input[type=range]{flex:1}input[type=number]{width:80px}
+button,.btn{background:#26324a;color:var(--fg);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;font:inherit;cursor:pointer}button:hover{border-color:var(--ac)}button.p{background:var(--ac);color:#fff;border-color:var(--ac)}
+small,.n{color:var(--mut);font-size:12px;line-height:1.35}h4{margin:6px 0 0}#st{font-weight:600}
+textarea{width:100%;height:90px;background:#0b1118;color:var(--fg);border:1px solid var(--ln);border-radius:6px;font:11px ui-monospace,monospace}
+</style></head><body>
+<header><b>Trova muri</b><span class="n">Pagina di prova: carica la planimetria, regola, esporta la pianta e caricala in Home3Drone da Impostazioni, Piante, Dati grezzi.</span></header>
+<main>
+<div id="side">
+ <label class="btn" style="justify-content:center">Scegli l'immagine…<input id="fi" type="file" accept="image/*" hidden></label>
+ <div id="st">Nessuna immagine.</div>
+ <h4>Riconoscimento</h4>
+ <label>Sensibilità <input id="sens" type="range" min="6" max="60" value="20"><span id="sensv">20</span></label>
+ <label>Lunghezza minima <input id="minl" type="range" min="10" max="120" value="35"><span id="minlv">35</span></label>
+ <label>Spessore muro min <input id="dmin" type="number" value="4"> px</label>
+ <label>Spessore muro max <input id="dmax" type="number" value="26"> px</label>
+ <label>Spessore max muri neri pieni <input id="dfill" type="number" value="90"> px</label>
+ <label>Ignora scritte e oggetti piccoli <input id="txt" type="number" value="80"> px</label>
+ <label><span>Raddrizza (0° / 90°)</span><input id="snap" type="checkbox" checked></label>
+ <label><span>Pulizia: unisci e chiudi angoli</span><input id="cln" type="checkbox" checked></label>
+ <label>Salto massimo da unire (porte) <input id="gap" type="number" value="70"> px</label>
+ <label><span>Riconosci porte e finestre</span><input id="opn" type="checkbox" checked></label>
+ <label>Porta massima <input id="dmaxp" type="number" value="130"> px</label>
+ <label>Apertura minima <input id="omin" type="number" value="28"> px</label>
+ <button id="go" class="p">Trova muri</button>
+ <h4>Scala</h4>
+ <button id="cal">Calibra: tocca due punti noti</button>
+ <label>cm per pixel <input id="scale" type="number" step="0.01" value="1"></label>
+ <small id="calh">Senza calibrazione 1 pixel = 1 cm.</small>
+ <h4>Vista</h4>
+ <label>Opacità immagine <input id="op" type="range" min="10" max="100" value="85"></label>
+ <label><span>Mostra segmenti grezzi</span><input id="raw" type="checkbox"></label>
+ <small>Tocca un muro rosso per cancellarlo. Con «Aggiungi» disegni tu un muro mancante trascinando.</small>
+ <div style="display:flex;gap:6px"><button id="del" class="p" style="flex:1">Cancella</button><button id="add" style="flex:1">Aggiungi</button><button id="sw" style="flex:1">Porta/finestra</button></div>
+ <h4>Esporta</h4>
+ <div style="display:flex;gap:6px"><button id="cp" style="flex:1">Copia JSON</button><button id="dl" style="flex:1">Scarica</button></div>
+ <textarea id="out" readonly placeholder="La pianta in JSON compare qui."></textarea>
+ <small>In Home3Drone: Impostazioni, Piante, Dati grezzi della pianta, incolla (o «Apri file») e premi «Applica e salva». Sostituisce la pianta aperta: usa una pianta nuova.</small>
+</div>
+<div id="cv"><canvas id="c"></canvas></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let MASK0=null,IMG=null,W=0,H=0,SC=1,gray=null,mask=null,RAW=[],WALLS=[],OPS=[],mode='del',calP=[],drag=null,CS=1;
+const c=$('c'),g=c.getContext('2d');
+const st=t=>$('st').textContent=t;
+$('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{IMG=im;const m=Math.max(im.naturalWidth,im.naturalHeight);SC=m>1500?1500/m:1;W=Math.round(im.naturalWidth*SC);H=Math.round(im.naturalHeight*SC);c.width=W;c.height=H;prep();RAW=[];WALLS=[];draw();st('Immagine '+im.naturalWidth+'×'+im.naturalHeight+' px (analisi a '+W+'×'+H+'). Premi «Trova muri».')};im.src=URL.createObjectURL(f)};
+// ---- preparazione: scuro rispetto allo sfondo locale
+function prep(){const t=document.createElement('canvas');t.width=W;t.height=H;const x=t.getContext('2d');x.drawImage(IMG,0,0,W,H);const d=x.getImageData(0,0,W,H).data;gray=new Float32Array(W*H);for(let i=0;i<W*H;i++)gray[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2]}
+function boxBlur(a,w,h,r){const I=new Float64Array((w+1)*(h+1));for(let y=0;y<h;y++){let s=0;for(let x=0;x<w;x++){s+=a[y*w+x];I[(y+1)*(w+1)+x+1]=I[y*(w+1)+x+1]+s}}const o=new Float32Array(w*h);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const x0=Math.max(0,x-r),x1=Math.min(w,x+r+1),y0=Math.max(0,y-r),y1=Math.min(h,y+r+1);o[y*w+x]=(I[y1*(w+1)+x1]-I[y0*(w+1)+x1]-I[y1*(w+1)+x0]+I[y0*(w+1)+x0])/((x1-x0)*(y1-y0))}return o}
+function makeMask(T){const bg=boxBlur(gray,W,H,45);mask=new Uint8Array(W*H);let n=0;for(let i=0;i<W*H;i++)if(bg[i]-gray[i]>T){mask[i]=1;n++}return n}
+function edgeOnly(){const e=new Uint8Array(W*H);for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(!mask[i])continue;if(!(mask[i-1]&&mask[i+1]&&mask[i-W]&&mask[i+W]&&mask[i-W-1]&&mask[i-W+1]&&mask[i+W-1]&&mask[i+W+1]))e[i]=1}mask=e}
+function dropSmall(T){const n=W*H,seen=new Uint8Array(n),st=new Int32Array(n);let dropped=0;for(let i=0;i<n;i++){if(!mask[i]||seen[i])continue;let sp=0,cnt=0,x0=1e9,x1=-1,y0=1e9,y1=-1;st[sp++]=i;seen[i]=1;const lst=[];while(sp){const p=st[--sp],x=p%W,y=(p/W)|0;lst.push(p);cnt++;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const q=yy*W+xx;if(mask[q]&&!seen[q]){seen[q]=1;st[sp++]=q}}}
+ if(Math.max(x1-x0,y1-y0)<T){for(const p of lst)mask[p]=0;dropped++}}return dropped}
+// ---- Hough con estrazione dei tratti
+function hough(minL){const NT=360,diag=Math.ceil(Math.hypot(W,H)),NR=2*diag+1,acc=new Int32Array(NT*NR),cs=new Float32Array(NT),sn=new Float32Array(NT);for(let t=0;t<NT;t++){const a=t*Math.PI/NT;cs[t]=Math.cos(a);sn[t]=Math.sin(a)}
+ const pts=[];for(let i=0;i<W*H;i++)if(mask[i])pts.push(i);
+ const vote=(i,d)=>{const x=i%W,y=(i/W)|0;for(let t=0;t<NT;t++){const r=Math.round(x*cs[t]+y*sn[t])+diag;acc[t*NR+r]+=d}};
+ for(const i of pts)vote(i,1);
+ const segs=[],minV=Math.max(minL*.8,12),cand=[];for(let k=0;k<acc.length;k++)if(acc[k]>=minV)cand.push(k);cand.sort((p,q)=>acc[q]-acc[p]);
+ for(const bi of cand){const best=acc[bi];if(best<minV)continue;
+  const t=(bi/NR)|0,r=bi%NR-diag,a=t*Math.PI/NT,dx=-Math.sin(a),dy=Math.cos(a),nx=Math.cos(a),ny=Math.sin(a);
+  // punto sulla retta e percorso lungo la direzione
+  const x0=nx*r,y0=ny*r,L=Math.hypot(W,H);let run=null,runs=[],gap=0;
+  for(let s=-L;s<=L;s+=1){const x=x0+dx*s,y=y0+dy*s;if(x<0||y<0||x>=W-1||y>=H-1)continue;const xi=Math.round(x),yi=Math.round(y);let on=false;for(let o=-1;o<=1&&!on;o++){const xx=Math.round(x+nx*o),yy=Math.round(y+ny*o);if(xx>=0&&yy>=0&&xx<W&&yy<H&&mask[yy*W+xx])on=true}
+   if(on){if(!run)run={a:s,b:s};else run.b=s;gap=0}else if(run){gap++;if(gap>7){runs.push(run);run=null;gap=0}}}
+  if(run)runs.push(run);
+  for(const ru of runs){if(ru.b-ru.a<minL)continue;segs.push([x0+dx*ru.a,y0+dy*ru.a,x0+dx*ru.b,y0+dy*ru.b,ru.b-ru.a,(a+Math.PI/2)%Math.PI]);
+   for(let s=ru.a;s<=ru.b;s++)for(let o=-2;o<=2;o++){const xx=Math.round(x0+dx*s+nx*o),yy=Math.round(y0+dy*s+ny*o);if(xx>=0&&yy>=0&&xx<W&&yy<H){const i=yy*W+xx;if(mask[i]){mask[i]=0;vote(i,-1)}}}}
+  // azzera l'intorno del picco
+  for(let tt=-2;tt<=2;tt++){const t2=(t+tt+NT)%NT;for(let rr=-3;rr<=3;rr++){const r2=bi%NR+rr;if(r2>=0&&r2<NR)acc[t2*NR+r2]=0}}
+ }
+ return segs}
+// ---- coppie parallele -> asse del muro
+function proj(s,a){const c=Math.cos(a),sn=Math.sin(a),t1=s[0]*c+s[1]*sn,t2=s[2]*c+s[3]*sn;return[Math.min(t1,t2),Math.max(t1,t2),-s[0]*sn+s[1]*c]}
+function fillRatio(t0,t1,p,ang){const c=Math.cos(ang),sn=Math.sin(ang);let on=0,n=0;for(let t=t0;t<=t1;t+=3){const x=Math.round(t*c-p*sn),y=Math.round(t*sn+p*c);if(x<0||y<0||x>=W||y>=H)continue;n++;if(MASK0[y*W+x])on++}return n?on/n:0}
+function pairUp(S,minL,dmin,dmax,dfill){dfill=Math.max(dfill||dmax,dmax);const C=[];for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];let da=Math.abs(a[5]-b[5]);da=Math.min(da,Math.PI-da);if(da>4*Math.PI/180)continue;const ang=a[4]>=b[4]?a[5]:b[5],A=proj(a,ang),B=proj(b,ang),d=Math.abs(A[2]-B[2]);if(d<dmin||d>dfill)continue;const ov=Math.min(A[1],B[1])-Math.max(A[0],B[0]);if(ov<.6*Math.min(A[1]-A[0],B[1]-B[0])||ov<minL*.8)continue;const t0=Math.max(A[0],B[0]),t1=Math.min(A[1],B[1]),p=(A[2]+B[2])/2;if(d>dmax&&fillRatio(t0,t1,p,ang)<.5)continue;C.push({t0,t1,p,ang,d})}
+ C.sort((u,v)=>u.ang-v.ang||u.p-v.p||u.t0-v.t0);const M=[];for(const q of C){let ok=false;for(const m of M){let da=Math.abs(m.ang-q.ang);da=Math.min(da,Math.PI-da);if(da<3*Math.PI/180&&Math.abs(m.p-q.p)<6&&q.t0<=m.t1+10&&q.t1>=m.t0-10){m.t0=Math.min(m.t0,q.t0);m.t1=Math.max(m.t1,q.t1);m.p=(m.p+q.p)/2;m.d=Math.max(m.d,q.d);ok=true;break}}if(!ok)M.push({...q})}
+ return M.map(m=>{const c=Math.cos(m.ang),s=Math.sin(m.ang);return{x1:m.t0*c-m.p*s,y1:m.t0*s+m.p*c,x2:m.t1*c-m.p*s,y2:m.t1*s+m.p*c,d:m.d}})}
+function snapW(w){const dx=w.x2-w.x1,dy=w.y2-w.y1,a=Math.atan2(dy,dx)*180/Math.PI,m=((a%180)+180)%180;const mx=(w.x1+w.x2)/2,my=(w.y1+w.y2)/2,L=Math.hypot(dx,dy);let na=null;if(m<3||m>177)na=0;else if(Math.abs(m-90)<3)na=90;if(na===null)return w;const r=na*Math.PI/180,ux=Math.cos(r)*L/2,uy=Math.sin(r)*L/2;return{...w,x1:mx-ux,y1:my-uy,x2:mx+ux,y2:my+uy}}
+function dedupe(W0,minL){W0=W0.filter(w=>Math.hypot(w.x2-w.x1,w.y2-w.y1)>=minL*1.2);W0.sort((a,b)=>Math.hypot(b.x2-b.x1,b.y2-b.y1)-Math.hypot(a.x2-a.x1,a.y2-a.y1));const K=[];for(const w of W0){const l=Math.hypot(w.x2-w.x1,w.y2-w.y1),an=Math.atan2(w.y2-w.y1,w.x2-w.x1);let dup=false;for(const k of K){const ak=Math.atan2(k.y2-k.y1,k.x2-k.x1);let da=Math.abs(an-ak)%Math.PI;da=Math.min(da,Math.PI-da);if(da>5*Math.PI/180)continue;const c=Math.cos(ak),s=Math.sin(ak),t=(x,y)=>x*c+y*s,p=(x,y)=>-x*s+y*c,k0=Math.min(t(k.x1,k.y1),t(k.x2,k.y2)),k1=Math.max(t(k.x1,k.y1),t(k.x2,k.y2)),w0=Math.min(t(w.x1,w.y1),t(w.x2,w.y2)),w1=Math.max(t(w.x1,w.y1),t(w.x2,w.y2)),ov=Math.min(k1,w1)-Math.max(k0,w0);if(Math.abs(p(w.x1,w.y1)-p(k.x1,k.y1))<Math.max(9,(k.d||0)*.6)&&ov>.5*l){dup=true;break}}if(!dup)K.push(w)}return K}
+
+
+// ---- porte e finestre: tratti senza muro lungo l'asse di ogni muro
+function stripDark(w,t,h){const L=wl(w),ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L,nx=-uy,ny=ux;let on=0,n=0;for(let o=-h;o<=h;o+=2){const x=Math.round(w.x1+ux*t+nx*o),y=Math.round(w.y1+uy*t+ny*o);if(x<0||y<0||x>=W||y>=H)continue;n++;if(MASK0[y*W+x])on++}return n?on/n:0}
+function sideDens(w,t0,t1,sg){const L=wl(w),ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L,nx=-uy*sg,ny=ux*sg,gw=t1-t0,h0=(w.d||10)/2+3;let on=0,n=0;for(let t=t0;t<=t1;t+=2)for(let o=h0;o<=h0+gw;o+=2){const x=Math.round(w.x1+ux*t+nx*o),y=Math.round(w.y1+uy*t+ny*o);if(x<0||y<0||x>=W||y>=H)continue;n++;if(MASK0[y*W+x])on++}return n?on/n:0}
+function findOps(WS,omin){const R=[];for(const w of WS){const L=wl(w),d=w.d||10,h=Math.max(2,d*.3),m=Math.max(8,d*.6);if(L<omin+2*m)continue;let t=m,st0=-1;const T=[];for(;t<=L-m;t+=1){const v=stripDark(w,t,h)<.75;if(v&&st0<0)st0=t;if(!v&&st0>=0){T.push([st0,t]);st0=-1}}if(st0>=0)T.push([st0,L-m]);
+ const M=[];for(const q of T){const l=M[M.length-1];if(l&&q[0]-l[1]<6)l[1]=q[1];else M.push(q)}
+ for(const q of M){const g=q[1]-q[0];if(g<omin||g>L*.9)continue;const a=sideDens(w,q[0],q[1],1),b=sideDens(w,q[0],q[1],-1),mx=Math.max(a,b);const inner=stripDark(w,(q[0]+q[1])/2,h);const door=inner<.3;R.push({w,t0:q[0],t1:q[1],type:door?'d':'f',flip:b>a?1:0,a,b,inner})}}return R}
+
+// ---- porte tra un muro e il successivo: il muro finisce, poi c'è un vuoto con l'anta, poi di nuovo muro
+function extendEnds(WS,OP,omin,gmax){const R=[];for(const w of WS){const d=w.d||10,h=Math.max(2,d*.3);for(const e of[1,2]){const L=wl(w);const sg=e===2?1:-1,ex=e===2?w.x2:w.x1,ey=e===2?w.y2:w.y1,ux=(w.x2-w.x1)/L*sg,uy=(w.y2-w.y1)/L*sg,nx=-uy,ny=ux;
+ const dk=t=>{let on=0,n=0;for(let o=-h;o<=h;o+=2){const x=Math.round(ex+ux*t+nx*o),y=Math.round(ey+uy*t+ny*o);if(x<0||y<0||x>=W||y>=H)return 1;n++;if(MASK0[y*W+x])on++}return n&&on/n>=.75};
+ let t=3;while(t<gmax&&!dk(t))t++;if(t>=gmax||t<omin)continue;
+ // il muro che segue deve essere pieno per qualche pixel, non una sola riga
+ let run=0;for(let q=t;q<t+10;q++)if(dk(q))run++;if(run<8)continue;
+ const gx=ex+ux*t,gy=ey+uy*t;
+ const sd=(a,b)=>{const hh=d/2+3;let on=0,n=0;for(let tt=0;tt<=t;tt+=2)for(let o=hh;o<=hh+t;o+=2){const x=Math.round(ex+ux*tt+nx*o*a),y=Math.round(ey+uy*tt+ny*o*a);if(x<0||y<0||x>=W||y>=H)continue;n++;if(MASK0[y*W+x])on++}return n?on/n:0};
+ const A=sd(1,0),B=sd(-1,0);if(Math.max(A,B)<.03)continue;
+ // il vuoto non deve già essere coperto da un altro muro
+ let cov=false;for(const o of WS){if(o===w)continue;const l2=wl(o)||1,mx=(ex+gx)/2,my=(ey+gy)/2,tt=Math.max(0,Math.min(1,((mx-o.x1)*(o.x2-o.x1)+(my-o.y1)*(o.y2-o.y1))/(l2*l2))),dd=Math.hypot(mx-o.x1-tt*(o.x2-o.x1),my-o.y1-tt*(o.y2-o.y1));if(dd<d)cov=true}if(cov)continue;
+ const f=OP.concat(R).filter(o=>o.w===w);
+ if(e===2){const L0=L;w.x2=gx;w.y2=gy;R.push({w,t0:L0,t1:L0+t,type:'d',flip:B>A?1:0})}
+ else{for(const o of f){o.t0+=t;o.t1+=t}w.x1=gx;w.y1=gy;R.push({w,t0:0,t1:t,type:'d',flip:B>A?1:0})}}}return R}
+// ---- pulizia: allinea, unisce i tratti, chiude gli angoli
+function wl(w){return Math.hypot(w.x2-w.x1,w.y2-w.y1)}
+function alignW(A,tol){for(const hv of[0,1]){const L=A.filter(w=>hv?Math.abs(w.x1-w.x2)<1e-6:Math.abs(w.y1-w.y2)<1e-6).sort((a,b)=>(hv?a.x1:a.y1)-(hv?b.x1:b.y1));let grp=[];const fl=()=>{if(!grp.length)return;let sw=0,sp=0;for(const w of grp){const l=wl(w);sw+=l;sp+=(hv?w.x1:w.y1)*l}const v=sp/sw;for(const w of grp){if(hv){w.x1=w.x2=v}else{w.y1=w.y2=v}}grp=[]};let last=null;for(const w of L){const v=hv?w.x1:w.y1;if(last!==null&&v-last>tol)fl();grp.push(w);last=v}fl()}}
+function mergeW(A,gap){let ch=true;while(ch){ch=false;for(let i=0;i<A.length&&!ch;i++)for(let j=i+1;j<A.length&&!ch;j++){const a=A[i],b=A[j],hi=Math.abs(a.y1-a.y2)<1e-6,hj=Math.abs(b.y1-b.y2)<1e-6,vi=Math.abs(a.x1-a.x2)<1e-6,vj=Math.abs(b.x1-b.x2)<1e-6;let ok=false,n=null;if(hi&&hj&&Math.abs(a.y1-b.y1)<1e-6){const a0=Math.min(a.x1,a.x2),a1=Math.max(a.x1,a.x2),b0=Math.min(b.x1,b.x2),b1=Math.max(b.x1,b.x2);if(Math.max(a0,b0)-Math.min(a1,b1)<=gap){ok=true;const y=a.y1;n={x1:Math.min(a0,b0),y1:y,x2:Math.max(a1,b1),y2:y,d:Math.max(a.d,b.d)}}}else if(vi&&vj&&Math.abs(a.x1-b.x1)<1e-6){const a0=Math.min(a.y1,a.y2),a1=Math.max(a.y1,a.y2),b0=Math.min(b.y1,b.y2),b1=Math.max(b.y1,b.y2);if(Math.max(a0,b0)-Math.min(a1,b1)<=gap){ok=true;const x=a.x1;n={x1:x,y1:Math.min(a0,b0),x2:x,y2:Math.max(a1,b1),d:Math.max(a.d,b.d)}}}if(ok){A.splice(j,1);A.splice(i,1,n);ch=true}}}}
+function closeW(A,tol){for(const a of A)for(const e of[1,2]){const px=a['x'+e],py=a['y'+e],ox=a['x'+(3-e)],oy=a['y'+(3-e)],ax=px-ox,ay=py-oy,al=Math.hypot(ax,ay)||1;let best=null,bd=tol+1;for(const b of A){if(b===a)continue;const bx=b.x2-b.x1,by=b.y2-b.y1,bl=Math.hypot(bx,by)||1,cr=(ax*by-ay*bx)/(al*bl);if(Math.abs(cr)<.5)continue;const t=((b.x1-ox)*by-(b.y1-oy)*bx)/(ax*by-ay*bx),u=((b.x1-ox)*ay-(b.y1-oy)*ax)/(ax*by-ay*bx);const ix=ox+t*ax,iy=oy+t*ay,d=Math.hypot(ix-px,iy-py),ue=tol/bl;if(d<=tol&&u>=-ue&&u<=1+ue&&d<bd){bd=d;best=[ix,iy]}}if(best){a['x'+e]=best[0];a['y'+e]=best[1]}}}
+function cleanW(W0,gap,tol){let A=W0.map(w=>({...w}));if($('snap').checked)alignW(A,Math.max(8,tol/2));mergeW(A,gap);closeW(A,tol);return A.filter(w=>wl(w)>=tol)}
+$('go').onclick=()=>{if(!gray){st('Scegli prima un\'immagine.');return}st('Analisi in corso…');setTimeout(()=>{const t0=performance.now(),n=makeMask(+$('sens').value),minL=+$('minl').value,dr=dropSmall(Math.max(0,+$('txt').value||0));MASK0=mask.slice();edgeOnly();RAW=hough(minL);let w=pairUp(RAW,minL,+$('dmin').value,+$('dmax').value,+$('dfill').value);if($('snap').checked)w=w.map(snapW);WALLS=dedupe(w,minL);const n0=WALLS.length;if($('cln').checked)WALLS=cleanW(WALLS,+$('gap').value||0,Math.max(12,Math.min(40,minL)));OPS=$('opn').checked?findOps(WALLS,+$('omin').value||28):[];if($('opn').checked)OPS=OPS.concat(extendEnds(WALLS,OPS,+$('omin').value||28,+$('dmaxp').value||130));draw();out();st(WALLS.length+' muri e '+OPS.length+' aperture trovati'+($('cln').checked?' (muri dopo pulizia, da '+n0+')':'')+' ('+RAW.length+' tratti, '+dr+' scritte o oggetti ignorati, '+Math.round(performance.now()-t0)+' ms).')},30)};
+$('sens').oninput=e=>$('sensv').textContent=e.target.value;$('minl').oninput=e=>$('minlv').textContent=e.target.value;$('op').oninput=draw;$('raw').onchange=draw;
+// ---- disegno e modifica
+function draw(){if(!IMG)return;g.clearRect(0,0,W,H);g.globalAlpha=+$('op').value/100;g.drawImage(IMG,0,0,W,H);g.globalAlpha=1;
+ if($('raw').checked){g.strokeStyle='#ffd400';g.lineWidth=1;for(const s of RAW){g.beginPath();g.moveTo(s[0],s[1]);g.lineTo(s[2],s[3]);g.stroke()}}
+ g.lineWidth=4;g.lineCap='round';g.strokeStyle='#ff3b3b';for(const w of WALLS){g.beginPath();g.moveTo(w.x1,w.y1);g.lineTo(w.x2,w.y2);g.stroke()}
+ for(const o of OPS){const w=o.w,L=wl(w),ux=(w.x2-w.x1)/L,uy=(w.y2-w.y1)/L;g.lineWidth=9;g.lineCap='butt';g.strokeStyle=o.type==='d'?'#2ecc71':'#3aa0ff';g.beginPath();g.moveTo(w.x1+ux*o.t0,w.y1+uy*o.t0);g.lineTo(w.x1+ux*o.t1,w.y1+uy*o.t1);g.stroke()}g.lineCap='round';
+ if(drag){g.strokeStyle='#37e';g.beginPath();g.moveTo(drag.a.x,drag.a.y);g.lineTo(drag.b.x,drag.b.y);g.stroke()}
+ g.fillStyle='#3d8';for(const p of calP){g.beginPath();g.arc(p.x,p.y,5,0,7);g.fill()}}
+const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*W/r.width,y:(e.clientY-r.top)*H/r.height}};
+function dseg(w,p){const dx=w.x2-w.x1,dy=w.y2-w.y1,l2=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p.x-w.x1)*dx+(p.y-w.y1)*dy)/l2));return Math.hypot(p.x-w.x1-t*dx,p.y-w.y1-t*dy)}
+c.onpointerdown=e=>{if(!IMG)return;const p=pos(e);if(calP.length<2&&$('cal').dataset.on==='1'){calP.push(p);draw();if(calP.length===2){const px=Math.hypot(calP[1].x-calP[0].x,calP[1].y-calP[0].y)/SC,cm=parseFloat(prompt('Distanza reale tra i due punti, in cm:','100'));if(cm>0){$('scale').value=(cm/px).toFixed(4);$('calh').textContent='Calibrato: '+px.toFixed(0)+' px = '+cm+' cm.';out()}calP=[];$('cal').dataset.on='0';$('cal').textContent='Calibra: tocca due punti noti';draw()}return}
+ const oc=o=>{const w=o.w,L=wl(w),t=(o.t0+o.t1)/2;return{x:w.x1+(w.x2-w.x1)/L*t,y:w.y1+(w.y2-w.y1)/L*t}};if(mode==='del'||mode==='sw'){let ob=null,od=14*(W/c.getBoundingClientRect().width);for(const o of OPS){const q=oc(o),d=Math.hypot(q.x-p.x,q.y-p.y);if(d<od){od=d;ob=o}}if(ob){if(mode==='sw'){ob.type=ob.type==='d'?'f':'d'}else OPS=OPS.filter(o=>o!==ob);draw();out();st(OPS.length+' aperture.');return}}if(mode==='del'){let b=null,bd=12*(W/c.getBoundingClientRect().width);WALLS.forEach(w=>{const d=dseg(w,p);if(d<bd){bd=d;b=w}});if(b){WALLS=WALLS.filter(w=>w!==b);OPS=OPS.filter(o=>o.w!==b);draw();out();st(WALLS.length+' muri.')}}else{drag={a:p,b:p};c.setPointerCapture(e.pointerId)}};
+c.onpointermove=e=>{if(drag){drag.b=pos(e);draw()}};
+c.onpointerup=e=>{if(drag){const d=drag;drag=null;if(Math.hypot(d.b.x-d.a.x,d.b.y-d.a.y)>6){let w={x1:d.a.x,y1:d.a.y,x2:d.b.x,y2:d.b.y,d:10};if($('snap').checked)w=snapW(w);WALLS.push(w);out();st(WALLS.length+' muri.')}draw()}};
+const mb=m=>{mode=m;for(const k of['del','add','sw'])$(k).classList.toggle('p',k===m)};$('del').onclick=()=>mb('del');$('add').onclick=()=>mb('add');$('sw').onclick=()=>mb('sw');
+$('cal').onclick=()=>{if(!IMG)return;calP=[];$('cal').dataset.on='1';$('cal').textContent='Tocca il primo punto…';st('Tocca due punti di cui conosci la distanza (per esempio i lati di una stanza).')};
+// ---- esportazione: pianta minima di Home3Drone (cm, y verso il basso)
+const nid=(()=>{let n=0;return()=>'t'+(++n).toString(36)+Math.random().toString(36).slice(2,4)})();
+function plan(){const k=(+$('scale').value||1)/SC,ts=WALLS.map(w=>w.d).sort((a,b)=>a-b),med=ts.length?ts[ts.length>>1]:10,th=Math.max(10,Math.min(60,Math.round(med*k/5)*5));
+ const ids=new Map(WALLS.map(w=>[w,nid()]));
+ return{v:1,unit:'cm',walls:WALLS.map(w=>({id:ids.get(w),x1:Math.round(w.x1*k),y1:Math.round(w.y1*k),x2:Math.round(w.x2*k),y2:Math.round(w.y2*k),t:th})),openings:OPS.filter(o=>WALLS.includes(o.w)).map(o=>{const L=wl(o.w),wd=Math.max(40,Math.round((o.t1-o.t0)*k/5)*5);return{id:nid(),w:ids.get(o.w),f:Math.max(.02,Math.min(.98,(o.t0+o.t1)/2/L)),wd,type:o.type,flip:o.flip,ante:1}}),rooms:[],devs:[],site:{lat:'',lon:'',north:0}}}
+function out(){$('out').value=WALLS.length?JSON.stringify(plan()):''}
+$('scale').onchange=out;
+$('cp').onclick=async()=>{out();const t=$('out').value;if(!t)return;try{await navigator.clipboard.writeText(t);st('JSON copiato.')}catch(e){$('out').removeAttribute('readonly');$('out').select();st('Seleziona e copia a mano.')}};
+$('dl').onclick=()=>{out();const t=$('out').value;if(!t)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='pianta_da_immagine.json';a.click()};
+window.__tm={ops:()=>OPS,run:()=>$('go').onclick(),walls:()=>WALLS,raw:()=>RAW,plan};
+</script></body></html>

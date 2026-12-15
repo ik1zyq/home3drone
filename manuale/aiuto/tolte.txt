@@ -1,0 +1,210 @@
+Voci tolte dall'aiuto (v.1.1.840) perché ovvie o ripetitive: tenute qui come traccia.
+
+[disegna.md]
+## {}
+@m: letto | armadio | cassettiera | comodino | termosifone | divano | tavolo rettangolare | tavolo quadrato | tavolo rotondo | tavolino basso | tavolino basso rotondo | sedia | poltrona | pouf | sgabello | mobile tv | madia (credenza bassa) | consolle | caminetto | stufa | ripiano | scaffale | libreria | base | pensile | colonna | isola | modulo lavello | piano cottura | modulo lavastoviglie | frigorifero sottopiano | frigorifero a colonna | cappa aspirante | penisola | sgabello alto con schienale | cucina a legna (putagè) | wc | bidet | lavabo | lavabo doppio | doccia | vasca | lavatrice | asciugatrice | schedario | scrivania | mobile a cubi | sedia ufficio | banco da lavoro | paretina attrezzi
+@a: 1
+Inserisce questo arredo: scegli dal menu e poi tocca la pianta. Lo sposti e lo ruoti dopo averlo selezionato; misure, colore e varianti sono nelle proprietà. Piccoli dispositivi (sensori, lampade, display) possono appoggiarsi sopra.
+
+
+[disegna.md]
+## {}
+@m: luce | luce piantana | lampada da scrivania | luce a soffitto | plafoniera | lampadario | faretto incassato | luce a parete | applique esterno | lampione | striscia led
+@a: 1
+Inserisce una luce. Si collega a un'entità luce di Home Assistant: in Live si accende e si spegne come quella reale, con il suo colore e la luminosità. L'altezza e il raggio della luce si impostano nelle proprietà.
+
+
+[disegna.md]
+## {}
+@m: sensore movimento | sensore presenza | sensore temperatura | sensore generico | stazione meteo ws69 | stazione meteo ws90
+@a: 1
+Inserisce un sensore da collegare a un'entità di Home Assistant: in Live mostra lo stato (e per movimento e presenza il cono di rilevamento, per la temperatura il valore). Con «Segui in 3D» la camera 3D vola sull'evento quando scatta.
+
+
+[disegna.md]
+## {}
+@m: interruttore | presa | serratura smart | termostato
+@a: 1
+Inserisce un dispositivo da collegare a un'entità di Home Assistant: in Live interruttore e presa si accendono e spengono con un tocco; serratura smart e termostato mostrano e comandano il loro stato.
+
+
+[disegna.md]
+## {}
+@m: pc desktop | notebook
+@a: 1
+Inserisce un computer da collegare a un'entità per mostrarne lo stato; le impostazioni sono nelle proprietà.
+
+
+[aperture.md]
+## Nome (apertura)
+@s: Nome della porta o finestra, per riconoscerla negli elenchi.
+@m: Nome
+@p: porta|passaggio|finestra|cancello|portone
+Nome libero. Compare negli elenchi (per esempio Segnalazioni) e nei messaggi, così distingui «Porta Limonaia» da un'altra porta. Non cambia il funzionamento.
+
+
+[aperture.md]
+## Pannello
+@s: Porta piena o a vetri.
+@m: Pannello
+@p: porta|passaggio
+Sceglie se l'anta della porta è piena o a vetri. Cambia l'aspetto in 3D.
+
+
+[aperture.md]
+## Impugnatura
+@s: Maniglia o solo pomello.
+@m: Impugnatura
+@p: porta|passaggio
+Maniglia normale oppure solo pomello fisso (porte senza apertura a leva). Cambia l'aspetto in 3D.
+
+
+[aperture.md]
+## Cerniera
+@s: Da che lato sono le cerniere (con una sola anta a battente).
+@m: Cerniera
+@p: porta|passaggio|finestra|cancello|portone
+Sx o Dx: il lato in cui l'anta è incernierata, guardando l'apertura. Si vede nel disegno e nelle animazioni di apertura.
+
+
+[aperture.md]
+## Elimina (apertura)
+@s: Elimina porta, finestra, cancello o portone.
+@m: Elimina
+@p: porta|passaggio|finestra|cancello|portone
+Elimina l'apertura. Il muro torna pieno. Si può annullare con ↶.
+
+[muro.md]
+## Nascondi in Live 2D (muro)
+@s: Non mostra l'elemento nella pianta Live 2D.
+@m: Nascondi in Live 2D
+@p: muro|recinzione|ringhiera|siepe
+Con la casella accesa l'elemento non compare nella pianta 2D in modalità Live (resta in Edit e in 3D). Serve a snellire la pianta.
+
+
+[0piani.md]
+## Nome
+@s: Nome del piano (negli elenchi e nei messaggi).
+@m: Nome
+@p: piano
+Il nome mostrato negli elenchi e nei messaggi (per esempio «Terra», «Primo», «Sottotetto»). È solo un'etichetta: non cambia la posizione del piano.
+
+
+[0vista3d.md]
+## Nomi stanze
+@s: Mostra o nasconde i nomi delle stanze in 3D.
+@m: #rnsw
+Mostra le scritte con il nome delle stanze sospese in 3D. Spento, restano solo le stanze.
+
+
+[0vista3d.md]
+## Stile arredi
+@s: Passa tra arredi neon e pieni.
+@m: #arst
+Compare quando gli arredi sono accesi e alterna lo stile neon (contorni) e pieno (volumi).
+
+
+[0vista3d.md]
+## Ripristina aspetto della pianta
+@s: Cancella le scelte di vista di questo dispositivo.
+@m: #vdefL
+Cancella le impostazioni di vista ricordate su questo dispositivo e torna all'aspetto predefinito salvato nella pianta.
+
+
+[0vista3d.md]
+## Distanza piani
+@s: Quanto si separano i piani nella vista esplosa (metri).
+@m: #exr
+Compare solo con «Vista esplosa»: regola la distanza verticale tra un piano e l'altro, da 0 a 10 m (di partenza 1,5 m).
+
+
+[0vista3d.md]
+## Opacità pavimenti
+@s: Trasparenza dei pavimenti.
+@m: #pvo
+Da molto trasparente (10%) a pieno (100%). Vale per tutti i pavimenti in 3D.
+
+
+[0vista3d.md]
+## Opacità muri
+@s: Quanto sono opachi i muri trasparenti.
+@m: #mwo
+Da quasi invisibili (15%) a quasi pieni (95%). Vale solo con «Muri trasparenti» acceso.
+
+
+[colori.md]
+## Ripristina predefiniti
+@s: Riporta tutti i colori default a quelli originali.
+@m: Ripristina predefiniti
+@p: colori default
+Toglie tutte le tue scelte in questo pannello: i colori default tornano a quelli originali. Gli elementi con colore proprio non sono toccati.
+
+
+[disegna.md, v.1.1.841: voci ovvie]
+## Libera
+@m: libera
+Disegna un contorno a vertici: tocca i punti uno alla volta e chiudi sul primo. Per stanze o aree di forma qualsiasi.
+
+## Lucernario
+@m: lucernario
+Inserisce una finestra nel tetto.
+
+## Camino
+@m: camino
+Inserisce un comignolo sul tetto.
+
+## Balcone
+@m: balcone
+Disegna un balcone: una piattaforma fuori dal muro con ringhiera.
+
+## Porticato
+@m: porticato
+Disegna un porticato o una tettoia appoggiata alla casa.
+
+## Recinzione
+@m: recinzione
+Disegna una recinzione tra due punti: sbarre, rete, siepe o ringhiera, secondo lo stile scelto nelle proprietà.
+
+## Portone Garage
+@m: portone garage
+Inserisce un portone da garage su un muro.
+
+## Palo
+@m: palo
+Inserisce un palo verticale (per esempio per insegne o luci).
+
+## Piscina
+@m: piscina
+Disegna una piscina.
+
+## Stanza di arredi
+@m: camera da letto | soggiorno | cucina | bagno | ufficio | officina
+Raggruppa gli arredi di questo ambiente.
+
+## Audio
+@m: audio
+Raggruppa gli speaker.
+
+## Display immagine
+@m: display immagine
+Inserisce un riquadro che mostra un'immagine (per esempio un quadro o uno schermo) scelta nelle proprietà.
+
+## Televisore
+@m: televisore
+Inserisce un televisore. Si può collegare a un'entità per mostrarne lo stato o un'immagine; le impostazioni sono nelle proprietà.
+
+## Misura
+@m: misura
+Misura la distanza tra due punti sulla pianta: tocca il primo, poi il secondo.
+
+## Incolla
+@m: incolla
+Incolla gli elementi copiati dove tocchi sulla pianta. Scorciatoia: Ctrl+V.
+
+## Duplica
+@m: duplica
+Crea subito una copia dell'elemento selezionato, accanto all'originale. Scorciatoia: Ctrl+D.
+
+## Annulla selezione
+@m: annulla selezione
+Toglie la selezione corrente.

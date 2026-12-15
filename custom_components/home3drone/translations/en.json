@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Home3Drone",
+        "description": "Build your home in 2D and 3D, watch it and control it on the fly: adds Home3Drone to the sidebar. Nothing else to enter."
+      }
+    },
+    "abort": {
+      "already_configured": "Home3Drone is already set up."
+    }
+  }
+}

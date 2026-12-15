@@ -1,0 +1,86 @@
+LICENZA HOME3DRONE PER USO NON COMMERCIALE · versione 1.0
+HOME3DRONE NON-COMMERCIAL LICENSE · version 1.0
+
+Copyright (c) 2026 Roberto Bonetto (IK1ZYQ). Tutti i diritti non concessi qui sotto sono riservati.
+Copyright (c) 2026 Roberto Bonetto (IK1ZYQ). All rights not expressly granted below are reserved.
+
+La versione italiana è quella di riferimento; la versione inglese è una traduzione di cortesia.
+The Italian text is the reference version; the English text is a courtesy translation.
+
+======================================================================
+ITALIANO
+======================================================================
+
+1. Cosa puoi fare
+   Puoi usare, copiare, modificare e condividere questo software e la sua documentazione (il «Software») gratuitamente e per scopi NON COMMERCIALI. Sono scopi non commerciali, ad esempio: l'uso privato nella propria abitazione, l'uso per hobby, lo studio, la ricerca, la didattica, l'uso da parte di associazioni senza scopo di lucro e di enti pubblici per fini non commerciali.
+
+2. Cosa non puoi fare senza autorizzazione scritta
+   Senza una autorizzazione scritta dell'autore NON puoi:
+   a) vendere, noleggiare o concedere in licenza a pagamento il Software o sue copie, o includerlo in un prodotto o servizio venduto o offerto a pagamento;
+   b) offrire a pagamento servizi basati sul Software (installazione, configurazione, assistenza, abbonamenti, servizi in rete);
+   c) usarlo come parte della propria offerta a clienti o ospiti di un'attività economica (per esempio una struttura ricettiva, uno studio professionale, un'impresa) o comunque per ottenere un vantaggio commerciale diretto;
+   d) farlo passare per un tuo lavoro o toglierne il nome dell'autore.
+   Per ottenere una autorizzazione per uso commerciale occorre contattare l'autore.
+
+3. Condizioni
+   a) Conserva in ogni copia o parte sostanziale del Software l'avviso di copyright, il nome dell'autore e questa licenza.
+   b) Se modifichi il Software, indica chiaramente che è stato modificato e da chi.
+   c) Se condividi il Software, originale o modificato, lo fai alle stesse condizioni di questa licenza (incluso il divieto di uso commerciale).
+   d) Non usare il nome dell'autore, il nominativo IK1ZYQ o il nome «Home3Drone» in modo da far credere che un tuo prodotto o servizio sia dell'autore o approvato da lui.
+
+4. Componenti di terzi
+   Il Software contiene o usa componenti di terzi (per esempio three.js e Material Design Icons), che restano sotto le loro licenze, elencate in THIRD_PARTY_NOTICES.md. Questa licenza non limita i diritti che quelle licenze ti danno su quei componenti, e non ti dà diritti su di essi oltre a quelli che già hai.
+
+5. Marchi
+   «Home Assistant» e gli altri nomi di prodotti o aziende citati appartengono ai rispettivi titolari. Il Software è indipendente e non è ufficiale, né approvato da loro.
+
+6. Scopo, nessuna garanzia e limitazione di responsabilità
+   Il Software è stato realizzato a scopo di sperimentazione e per essere condiviso con altri, per puro divertimento. Non è un prodotto commerciale.
+   IL SOFTWARE È FORNITO «COSÌ COM'È», SENZA GARANZIE DI ALCUN TIPO, ESPRESSE O IMPLICITE, COMPRESE QUELLE DI COMMERCIABILITÀ, IDONEITÀ A UNO SCOPO PARTICOLARE E ASSENZA DI VIOLAZIONI. L'autore non garantisce che funzioni, né che funzioni correttamente o senza interruzioni, e non si impegna a correggerlo, aggiornarlo, mantenerlo o fornire assistenza.
+   NEI LIMITI CONSENTITI DALLA LEGGE L'AUTORE NON SI ASSUME ALCUNA RESPONSABILITÀ per l'uso, proprio o improprio, del Software o del suo codice, né per danni diretti o indiretti (a persone, cose, impianti, dati o altro), perdite o pretese che possano derivare dal Software o dal suo impiego, comunque applicato. Chi lo usa lo fa a proprio rischio.
+   Il Software non è progettato per funzioni di sicurezza (allarmi, serrature, rilevazione di fumo, gas o incendio): non usarlo come unico sistema per queste funzioni.
+
+7. Durata
+   La licenza vale finché ne rispetti le condizioni. Se le violi, i diritti concessi cessano; puoi riaverli se la violazione termina e l'autore lo conferma per iscritto.
+
+8. L'autore
+   L'autore resta libero di usare, modificare e distribuire il Software con qualunque licenza, compresa quella commerciale, e di concedere autorizzazioni commerciali ad altri.
+
+======================================================================
+ENGLISH (courtesy translation)
+======================================================================
+
+1. What you may do
+   You may use, copy, modify and share this software and its documentation (the "Software") free of charge for NON-COMMERCIAL purposes. Non-commercial purposes include, for example: private use in your own home, hobby use, study, research, teaching, and use by non-profit associations and public bodies for non-commercial purposes.
+
+2. What you may not do without written permission
+   Without the author's written permission you may NOT:
+   a) sell, rent or license the Software or copies of it for a fee, or include it in a product or service that is sold or offered for a fee;
+   b) offer paid services based on the Software (installation, configuration, support, subscriptions, hosted services);
+   c) use it as part of what a business offers to customers or guests (for example a guest house, a professional practice, a company) or otherwise to obtain a direct commercial advantage;
+   d) present it as your own work or remove the author's name.
+   To obtain permission for commercial use, contact the author.
+
+3. Conditions
+   a) Keep the copyright notice, the author's name and this license in every copy or substantial portion of the Software.
+   b) If you modify the Software, state clearly that it has been modified and by whom.
+   c) If you share the Software, original or modified, you do so under the same terms as this license (including the ban on commercial use).
+   d) Do not use the author's name, the call sign IK1ZYQ or the name "Home3Drone" in a way that suggests your product or service is the author's or is endorsed by him.
+
+4. Third-party components
+   The Software contains or uses third-party components (for example three.js and Material Design Icons), which remain under their own licenses, listed in THIRD_PARTY_NOTICES.md. This license does not limit the rights those licenses give you over those components, and gives you no rights over them beyond those you already have.
+
+5. Trademarks
+   "Home Assistant" and other product or company names mentioned belong to their respective owners. The Software is independent and is neither official nor endorsed by them.
+
+6. Purpose, no warranty and limitation of liability
+   The Software was created for experimentation and to be shared with others, purely for fun. It is not a commercial product.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. The author does not guarantee that it works, or that it works correctly or without interruption, and does not commit to fixing, updating, maintaining it or providing support.
+   TO THE FULLEST EXTENT PERMITTED BY LAW THE AUTHOR ACCEPTS NO LIABILITY for the proper or improper use of the Software or its code, nor for any direct or indirect damages (to people, property, installations, data or otherwise), losses or claims that may arise from the Software or its use, however applied. Anyone using it does so at their own risk.
+   The Software is not designed for safety functions (alarms, locks, smoke, gas or fire detection): do not rely on it as the only system for such functions.
+
+7. Term
+   This license lasts as long as you comply with it. If you violate it, the rights granted end; you may regain them if the violation stops and the author confirms in writing.
+
+8. The author
+   The author remains free to use, modify and distribute the Software under any license, including a commercial one, and to grant commercial permissions to others.
