@@ -15,13 +15,15 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 
 # ---------- versione ----------
-APP_VER = '1.1.935'          # versione di Home3Drone a cui si riferisce il manuale
-MAN_VER = '1.266'              # versione del manuale
+APP_VER = '1.1.937'          # versione di Home3Drone a cui si riferisce il manuale
+MAN_VER = '1.268'              # versione del manuale
 DATA = '15 dicembre 2026'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'Home3Drone_Manuale_d_uso.pdf'
 LOGO = next((p for p in ['/mnt/user-data/outputs/home3drone-repo/assets/logo.png', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'logo.png')] if os.path.exists(p)), None)
 
 CRONOLOGIA = [
+    ('1.268', '15 dicembre 2026', '1.1.937', "3D: la barra del tempo non copre più i pulsanti Comandi in basso né le Segnalazioni: restano accanto alla barra se c'è posto, altrimenti salgono sopra di essa, anche ridimensionando la finestra."),
+    ('1.267', '15 dicembre 2026', '1.1.936', "Cielo 3D: di notte compaiono le stelle principali (circa 250), nella posizione reale per data, ora e luogo del Sito; si spengono in Impostazioni, «Cielo: stelle di notte», o con stelle=0 nell'indirizzo."),
     ('1.266', '15 dicembre 2026', '1.1.935', "Telecamere in Live: il faretto compare nel pannello solo se indicato nel campo Faretto"),
     ('1.265', '15 dicembre 2026', '1.1.934', "Intensità colore stanze (2D): ora è uno slider da 0 a 100 a passi di 5, con anteprima"),
     ('1.264', '15 dicembre 2026', '1.1.933', "Pannello azioni della telecamera: icone al posto delle scritte"),
@@ -556,6 +558,7 @@ def cap_url():
                  ['notte, cielo, pavimenti, muri, contorni, terreno, blocco, barra =0 | 1', 'Accendono (1) o spengono (0) l\'interruttore omonimo del menu 3D (Modalità notte, Cielo, Pavimenti, Muri trasparenti, Contorni, Terreno trasparente, Blocco di terra, Barra del tempo). Accettano anche no, off, spento. Valgono solo per quella pagina e prevalgono su quanto salvato.']], [38*mm, 132*mm], mono_first=True),
           H2('Vista 2D', 'c6c'),
           table([['Parametro', 'Effetto'],
+                 ['stelle=0 | 1', 'Spegne (0) o accende (1) le stelle del cielo notturno in 3D (serve il pulsante Cielo acceso). Prevale sull\'impostazione salvata.'],
                  ['seguipiano=1', 'In Live 2D il piano cambia da solo quando un sensore o una porta con «Segui» scatta su un altro piano (0 = no). Vale per quella pagina e prevale sull\'impostazione salvata.'],
                  ['nomi=0', 'Nasconde i nomi delle stanze in 2D (1 = li mostra). Vale per quella pagina e prevale sull\'impostazione salvata.'],
                  ['icone=100', 'Dimensione delle icone dei dispositivi nella pianta 2D, in % (da 30 a 300).'],
@@ -629,7 +632,7 @@ def cap_3d():
     s += [P("In 3D la casa si vede con i piani, il tetto, il terreno e il cielo. Il pulsante in alto a destra della vista 3D apre il menu delle opzioni:"),
           table([['Opzione', 'Che cosa fa'],
                  ['Vista dall\'alto', 'Porta la camera sopra la pianta; premuta di nuovo torna alla vista inclinata.'],
-                 ['Modalità notte, Cielo, Barra del tempo', 'Giorno e notte, cielo, e la barra per scegliere data e ora (con avvio, arresto e velocità).'],
+                 ['Modalità notte, Cielo, Barra del tempo', 'Giorno e notte, cielo (di notte con le stelle principali, nella posizione vera) e la barra per scegliere data e ora (con avvio, arresto e velocità).'],
                  ['Finestre piccole', 'In una finestra bassa (per esempio la scheda iframe di Home Assistant) i pulsanti dei piani si riducono fino a 30 px e, se sono troppi, scorrono; salgono quando la barra automatica si nasconde. L\'etichetta delle segnalazioni diventa «⚠ N» e si sposta accanto ai pulsanti dei piani; se ci sono anche i pulsanti di comando in basso, sta alla loro stessa altezza e di fianco, senza sovrapporsi.'],
                  ['Barra automatica', 'Solo in Live 3D (acceso di partenza): dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D diventa più grande; un tocco o il mouse la riportano. Non sparisce con un menu aperto. Nell\'indirizzo: barraauto=0 per spegnerla.'],
                  ['Luce reale', 'Spenta (di partenza), in Live la luce è sempre neutra e chiara, anche di sera; accesa, segue il sole e l\'ora vera. Compare solo se il Sito ha latitudine e longitudine. In Edit la luce è sempre neutra.'],

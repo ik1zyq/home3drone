@@ -16,12 +16,13 @@ Se almeno una luce è spenta le accende tutte, altrimenti le spegne tutte. Atten
 ## Cielo
 @s: Mostra il cielo (e il sole) dietro la casa.
 @m: #skbtn
-Accende o spegne il cielo: sfondo, sole e luce del giorno calcolati con la posizione del Sito (latitudine, longitudine, nord), la data e l'ora. Spento, lo sfondo è neutro.
+Accende o spegne il cielo: sfondo, sole e luce del giorno calcolati con la posizione del Sito (latitudine, longitudine, nord), la data e l'ora. Di notte mostra anche le stelle (si spengono in Impostazioni, «Cielo: stelle di notte»). Spento, lo sfondo è neutro.
 
 ## Barra del tempo
 @s: Sceglie data e ora del sole e le fa scorrere.
 @m: #tbsw
-Mostra in basso la barra con data, ora e i comandi per far scorrere il tempo (◀◀, ▶, ■, «Adesso», velocità). Muove il sole e quindi ombre e luce. Spenta, la vista torna all'ora attuale.
+@v: 1.1.937
+Mostra in basso la barra con data, ora e i comandi per far scorrere il tempo (◀◀, ▶, ■, «Adesso», velocità). Muove il sole e quindi ombre e luce. Spenta, la vista torna all'ora attuale. La barra sta in basso a sinistra: i pulsanti Comandi in basso e le Segnalazioni restano accanto alla barra se c'è posto, altrimenti salgono sopra di essa (anche se ridimensioni la finestra).
 
 ## Luce reale
 @s: Fa seguire alla vista 3D il sole e l'ora vera.

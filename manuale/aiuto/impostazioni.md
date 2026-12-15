@@ -68,6 +68,11 @@ Sì (di partenza): in Live i pulsanti dei piani, i pulsanti di Comando e il nome
 @m: #cms | ~in live 3d: il riquadro
 In Live 3D il riquadro della telecamera che compare durante un evento si chiude da solo dopo questi secondi senza che tu lo tocchi. Un doppio tocco lo ingrandisce al massimo, un altro lo riporta com'era. Se lo tocchi resta visibile per questi secondi anche a evento finito. 0 = sparisce quando finisce l'evento.
 
+## Cielo: stelle di notte (3D)
+@m: #stl | ~in 3d, con il pulsante
+@v: 1.1.936
+In 3D, con il pulsante «Cielo» acceso, di notte nel cielo compaiono circa 250 stelle principali, nella posizione vera per data, ora e luogo indicati nel Sito (con la «Barra del tempo» le vedi spostarsi). Hanno il colore proprio (Betelgeuse arancio, Rigel azzurra) e più sono luminose più sono grandi. Di giorno non si vedono, al crepuscolo compaiono prima le più luminose, e le nuvole del meteo le coprono. La camera 3D guarda dall'alto verso la casa: si vede soprattutto la fascia di cielo vicina all'orizzonte. Senza latitudine e longitudine nel Sito il cielo è fisso, di esempio. Sì (di partenza) o No; vale per questo dispositivo. Nell'indirizzo: `stelle=0` (spente) o `stelle=1`, e vince su questa impostazione.
+
 ## Live 2D: segui eventi tra i piani
 @m: #sgp | ~in live 2d: se un sensore
 In Live 2D, se un sensore o una porta con «Segui» scatta su un altro piano, la vista passa a quel piano. Non cambia finché non passano alcuni secondi dal tuo ultimo tocco: il tempo si imposta nel campo qui sotto. Sul pulsante del piano compare un puntino rosso finché l'evento è attivo.
