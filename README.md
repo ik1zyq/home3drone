@@ -17,7 +17,9 @@ Pianta interattiva **2D/3D** per **Home Assistant**: disegni la casa (muri, stan
 Home Assistant 2024.7 o più recente. Per la mappa Zigbee: integrazione **ZHA** e utente amministratore.
 
 ## Installazione
-**Con HACS (repository personalizzato):** HACS → menu ⋮ → *Repository personalizzati* → indirizzo di questo repository, categoria *Integrazione* → scarica → riavvia Home Assistant → *Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Home3Drone*.
+**Con il Marketplace di Home Assistant** (dalla versione 2026.11 di Home Assistant, dove HACS è integrato e si chiama Marketplace): *Impostazioni → Marketplace → Add from link* (in alto a destra), scrivi `ik1zyq/home3drone` e premi *Add*; se chiede il tipo, scegli *Integrazione*. Poi scarica, riavvia Home Assistant e vai in *Impostazioni → Dispositivi e servizi → Aggiungi integrazione → Home3Drone*.
+
+**Con HACS** (versioni di Home Assistant precedenti alla 2026.11, con HACS installato): HACS → menu ⋮ → *Repository personalizzati* → `https://github.com/ik1zyq/home3drone`, tipo *Integrazione* → scarica → riavvia → aggiungi l'integrazione come sopra.
 
 **A mano:** copia la cartella `custom_components/home3drone` in `/config/custom_components/`, riavvia, poi aggiungi l'integrazione come sopra.
 
