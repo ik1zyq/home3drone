@@ -41,7 +41,7 @@ def _registra_pannello(hass: HomeAssistant):
             hass,
             "iframe",
             sidebar_title="Home3Drone",
-            sidebar_icon="mdi:floor-plan",
+            sidebar_icon="mdi:quadcopter",
             frontend_url_path="home3drone",
             config={"url": URL_EDITOR + "/index.html?v=" + VERSIONE},
             require_admin=False,
