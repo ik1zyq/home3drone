@@ -31,6 +31,9 @@ La pianta si salva da sola nella cartella `/config/home3drone/` di Home Assistan
 ## Manuale
 Il manuale d'uso completo è il file `Home3Drone_Manuale_d_uso.pdf` (anche dentro l'app, nel pulsante di aiuto).
 
+https://youtu.be/rIxUQ--1dzE
+
+
 ## Sostieni il progetto
 Home3Drone è gratuito e nato per divertimento. Se ti è utile e ti va di dare una mano, puoi iscriverti al mio canale YouTube: https://www.youtube.com/c/RobertoBonettoik1zyq . È un modo per dirmi «grazie» e non è una condizione per usare il progetto.
 
