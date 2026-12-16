@@ -27,7 +27,8 @@ Mostra in basso la barra con data, ora e i comandi per far scorrere il tempo (�
 ## Luce reale
 @s: Fa seguire alla vista 3D il sole e l'ora vera.
 @m: #lrsw
-Spenta (come parte), in Live la vista 3D usa la stessa luce neutra e chiara dell'Edit, che si vede bene anche di sera; l'ora del giorno non la scurisce. Accesa, in Live la luce segue il sole e l'ora vera, quindi la sera è buio. Compare solo se nel Sito sono indicate latitudine e longitudine. In Edit la luce è sempre neutra, quindi lì non cambia nulla. Con la «Barra del tempo» accesa decidi tu l'ora. Si ricorda come gli altri comandi di questo menu.
+@v: 1.1.938
+Spenta (come parte), in Live la vista 3D usa la stessa luce neutra e chiara dell'Edit, che si vede bene anche di sera; l'ora del giorno non la scurisce. Accesa, in Live la luce segue il sole e l'ora vera, quindi la sera è buio. Compare solo se nel Sito sono indicate latitudine e longitudine. In Edit la luce è sempre neutra, quindi lì non cambia nulla. Con la «Barra del tempo» accesa decidi tu l'ora. Si ricorda come gli altri comandi di questo menu. Con la «Barra del tempo» accesa compare acceso e non cliccabile (la luce è comunque quella reale, all'ora che scegli); spenta la barra, torna com'era.
 
 ## Barra automatica
 @s: In Live 3D la barra in alto si nasconde se non tocchi.
@@ -83,6 +84,18 @@ Scegli un meteo da simulare per vederlo in 3D senza aspettare che accada. «Mete
 @s: Salva la vista attuale come predefinita della pianta.
 @m: #vdefE
 Salva nella pianta l'aspetto attuale (giorno o notte, tetto, arredi, meteo…): sarà quello di partenza per tutti i dispositivi che aprono la pianta, salvo le scelte fatte su un singolo dispositivo.
+
+L'aspetto ha tre livelli, dal più debole al più forte:
+- Aspetto della pianta: quello che salvi con questo pulsante, solo in Edit. Sta dentro la pianta e vale per tutti i dispositivi.
+- Scelte del dispositivo: quello che cambi da un tablet o dal PC resta su quel dispositivo (separato per Live ed Edit e per ogni pianta) e non modifica la pianta né il server.
+- Indirizzo: i parametri come arredi=2 o meteo=spento valgono solo per quella schermata.
+
+Chi è in Live non scrive mai la pianta: le sue scelte restano sul suo dispositivo.
+
+## Ripristina aspetto della pianta
+@s: Cancella le scelte di questo dispositivo e torna all'aspetto della pianta.
+@m: #vdefL
+Compare in Live. Cancella le scelte di vista fatte su questo dispositivo per la pianta aperta e torna all'aspetto salvato nella pianta. Non modifica la pianta.
 
 ## Piani visibili in 3D
 @s: Quali piani mostrare: tutti, solo uno, fino a uno, o vista esplosa.

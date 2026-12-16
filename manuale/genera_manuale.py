@@ -15,13 +15,22 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 
 # ---------- versione ----------
-APP_VER = '1.1.939'          # versione di Home3Drone a cui si riferisce il manuale
-MAN_VER = '1.270'              # versione del manuale
-DATA = '15 dicembre 2026'
+APP_VER = '1.1.948'          # versione di Home3Drone a cui si riferisce il manuale
+MAN_VER = '1.279'              # versione del manuale
+DATA = '16 dicembre 2026'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'Home3Drone_Manuale_d_uso.pdf'
 LOGO = next((p for p in ['/mnt/user-data/outputs/home3drone-repo/assets/logo.png', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'logo.png')] if os.path.exists(p)), None)
 
 CRONOLOGIA = [
+    ('1.279', '16 dicembre 2026', '1.1.948', "Aiuti: finestrella di fianco alla voce, colore viola più evidente"),
+    ('1.278', '16 dicembre 2026', '1.1.947', "Aiuto e manuale: aspetto 3D a tre livelli, dati grezzi, Live non scrive"),
+    ('1.277', '16 dicembre 2026', '1.1.946', "Live non riscrive la pianta sul server"),
+    ('1.276', '16 dicembre 2026', '1.1.945', "Dati grezzi: messaggi a colori e controllo subito con Apri file"),
+    ('1.275', '16 dicembre 2026', '1.1.944', "Dati grezzi: un solo formato, uguale al file in /config/home3drone"),
+    ('1.274', '16 dicembre 2026', '1.1.943', "Speaker: elenco radio senza nomi tagliati"),
+    ('1.273', '16 dicembre 2026', '1.1.942', "Speaker: il pulsante Radio mostra i preferiti di StaRadio"),
+    ('1.272', '15 dicembre 2026', '1.1.941', "Libreria aperta con libri, presa Schuko, telecomando a 4 tasti con tasti visibili"),
+    ('1.271', '15 dicembre 2026', '1.1.940', "Demo senza segnalazioni vere; voci demo/tour con «dati simulati» e «dati reali»; Sfoglia nel Display immagine; testo della finestra di installazione."),
     ('1.270', '15 dicembre 2026', '1.1.939', "Guida (tocca la versione): testata riordinata (titolo e ✕ sulla stessa riga, pulsanti in ordine), nuovo pulsante GitHub e sezione «Progetto e aggiornamenti»; chiarito cosa fa «Cerca aggiornamenti»."),
     ('1.269', '15 dicembre 2026', '1.1.938', "3D: con la Barra del tempo accesa, «Luce reale» si vede acceso e non cliccabile (la luce è comunque quella reale); spenta la barra torna com'era."),
     ('1.268', '15 dicembre 2026', '1.1.937', "3D: la barra del tempo non copre più i pulsanti Comandi in basso né le Segnalazioni: restano accanto alla barra se c'è posto, altrimenti salgono sopra di essa, anche ridimensionando la finestra."),
@@ -626,6 +635,7 @@ def cap_piante():
           P("Un file chiamato " + C('pianta_NOME.json') + ", messo in " + C('config/home3drone/') + ", compare nell'elenco delle piante. Vale anche per un file che contiene direttamente la pianta, senza altro."),
           H2('Dati grezzi della pianta', 'c7d'),
           P("In <b>Impostazioni generali, Dati grezzi della pianta</b> si vede il contenuto (JSON) della pianta aperta. Da lì puoi <b>Copiare</b> il testo, <b>Salvare su file</b>, <b>Aprire un file</b>, <b>Applicare e salvare</b> un testo incollato e <b>Svuotare tutto</b>. È il modo più semplice per fare una copia di sicurezza o per spostare una pianta su un altro Home Assistant."),
+          P("Il testo ha sempre la stessa forma, <b>{\"ts\": …, \"s\": {…}}</b>: <b>s</b> è la pianta e <b>ts</b> l'orario dell'ultima modifica. È la stessa forma dei file <b>pianta_*.json</b> in <b>config/home3drone</b>, quindi puoi incollare qui anche il contenuto di uno di quei file (per esempio un backup). Un testo con un'altra forma viene rifiutato. I messaggi sono a colori: <b>verde</b> se il testo o il file è stato letto bene, <b>rosso</b> se c'è un errore. Con <b>Aprire un file</b> il controllo avviene subito, prima di <b>Applicare e salvare</b>."),
           box([P("<b>Attenzione a «Svuotare tutto» e «Applica e salva»:</b> sostituiscono la pianta aperta. Prima di provarli salva una copia su file.", cell)], 'warn')]
     return s
 
@@ -653,6 +663,7 @@ def cap_3d():
           *B(["<b>Aspetto della pianta.</b> In Edit, con <b>Imposta come aspetto della pianta</b>, si salva dentro la pianta aperta e vale per tutti i dispositivi che la aprono. Ogni pianta ha il suo.",
               "<b>Ritocchi del dispositivo.</b> Quello che cambi da un dispositivo resta su quel dispositivo, <b>per ogni pianta</b> e separatamente per Live ed Edit: cambiando pianta ritrovi i ritocchi di quella pianta, oppure il suo aspetto. <b>Ripristina aspetto della pianta</b> li cancella per la pianta aperta.",
               "<b>Indirizzo.</b> I parametri come " + C('arredi=2') + " o " + C('meteo=spento') + " prevalgono su tutto, solo per quella schermata (vedi " + L('c6b', 'Vista 3D e tablet') + ")."]),
+          box([P("<b>In Live non si scrive.</b> Chi guarda la pianta in Live, anche un tablet con la pagina rimasta aperta, non la salva né la rimanda a Home Assistant: i ritocchi del dispositivo restano sul dispositivo. Solo l'Edit scrive la pianta, e l'aspetto della pianta si salva solo con il pulsante in Edit.", cell)], 'info'),
           H2('Segui allarme: i tempi', 'c8c'),
           P("Quando un sensore, una porta o una telecamera con «Segui in 3D» scatta, la camera <b>1</b> vola sull'evento, <b>2</b> resta ferma almeno la sosta minima, <b>3</b> se il dispositivo è ancora attivo resta ancora, fino alla sosta massima, <b>4</b> torna alla vista di prima. I tempi si impostano nel menu del drone (<b>Impostazioni generali, Drone</b>), gruppo <b>Segui allarme</b>. I valori predefiniti sono già scritti nei campi; se ne svuoti uno vale il predefinito, che compare in grigio chiaro."),
           table([['Campo', 'Predefinito', 'Che cosa regola'],
@@ -666,10 +677,10 @@ def cap_3d():
           P("Nel menu <b>Impostazioni generali, Drone</b> (solo Live 3D) ci sono due modi. <b>Orbita automatica</b>: spunta «Orbita automatica quando non si interagisce» (di partenza è spenta) e il drone gira attorno alla casa dopo i secondi di «Parte dopo» (20 s di partenza) senza tocchi. Si regolano altezza (minimo 1 m), distanza dal centro (vuoto = automatica), tempo di un'oscillazione e ampiezza dell'arco; il pulsante <b>Prova</b> la fa partire subito. I valori si possono anche imporre da indirizzo (vedi " + L('c6e', 'Drone che orbita') + ")."),
           P("<b>Missione con POI</b>: con almeno due POI (punti di vista) il drone vola da uno all'altro al posto dell'orbita. Ti sposti in 3D e premi <b>Aggiungi POI qui</b>; per ogni POI ci sono <b>Vai</b>, <b>Aggiorna qui</b>, le frecce per cambiare l'ordine, la X per eliminarlo e una sosta propria. Si imposta la velocità in m/s (vuota: valgono i secondi per volare da un POI al successivo) e la sosta su ogni POI. Se il punto di vista di un POI è dentro una stanza disegnata, il drone entra dalla porta o finestra esterna più vicina; volando aggira i muri. <b>Prova missione</b> la fa partire dal POI 1 senza aspettare Live e si ferma con un tocco."),
           H2('Demo e tour', 'c8b'),
-          P("Toccando la <b>versione</b> in alto a destra si apre la guida (dopo un aggiornamento si apre prima l'elenco delle novità: toccala di nuovo), con un menu <b>Avvia demo o tour</b>:"),
-          *B(["<b>Volo Drone:</b> giro attorno alla casa con valori simulati.",
-              "<b>Tour a piedi (demo):</b> visita la casa con valori simulati.",
-              "<b>Tour a piedi reale:</b> visita la casa con i valori veri di Home Assistant."]),
+          P("Toccando la <b>versione</b> in alto a destra si apre la guida (dopo un aggiornamento si apre prima l'elenco delle novità: toccala di nuovo), con un menu <b>Avvia una demo o un tour</b>:"),
+          *B(["<b>Demo: volo drone (dati simulati):</b> giro attorno alla casa con valori simulati.",
+              "<b>Demo: tour a piedi (dati simulati):</b> visita la casa con valori simulati.",
+              "<b>Tour a piedi (dati reali):</b> visita la casa con i valori veri di Home Assistant."]),
           P("Si ferma dallo stesso menu.")]
     s += [H2('Rete Zigbee (ZHA)', 'c8z'),
           P("Il pulsante con la rete Zigbee compare quando Home Assistant ha ZHA. <b>Un tocco</b> accende o spegne la rete (il pulsante è colorato quando è accesa); <b>due tocchi</b> aprono il menu con le opzioni, anche a rete spenta. Il singolo tocco parte un quarto di secondo dopo, il tempo di capire se ne arriva un secondo."),

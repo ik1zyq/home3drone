@@ -6,7 +6,7 @@ Apre l'elenco delle piante. Tocca il nome per aprirne una (resti nella vista che
 ## Dati grezzi della pianta
 @m: #dt
 @s: Copia, salva, apri e applica il contenuto della pianta.
-Mostra il contenuto (JSON) della pianta aperta. Da qui puoi copiarlo, salvarlo su file, aprire un file e applicare un testo incollato. È il modo più semplice per fare una copia di sicurezza o spostare la pianta su un altro Home Assistant.
+Mostra il contenuto (JSON) della pianta aperta. Da qui puoi copiarlo, salvarlo su file, aprire un file e applicare un testo incollato. È il modo più semplice per fare una copia di sicurezza o spostare la pianta su un altro Home Assistant. Il testo ha sempre la forma {"ts": …, "s": {…}}, la stessa del file che Home3Drone salva in /config/home3drone: puoi quindi incollare qui anche il contenuto di quel file (per esempio un backup). Un testo senza questa forma non viene accettato.
 
 ## Copia (dati grezzi)
 @m: #cp

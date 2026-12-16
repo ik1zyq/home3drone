@@ -121,7 +121,7 @@ Come entità scegli una qualsiasi di quelle event del telecomando (per esempio q
 
 ## Speaker
 @m: speaker
-Inserisce un altoparlante da collegare a un'entità media player. In Live un doppio tocco apre la finestra dei comandi (play, volume, brano) e il pulsante Radio cerca e avvia una radio sullo speaker. In 3D l'anello alla base si accende quando suona.
+Inserisce un altoparlante da collegare a un'entità media player. In Live un doppio tocco apre la finestra dei comandi (play, volume, brano) e il pulsante Radio, che compare solo se è installato StaRadio (sensore sensor.staradio_preferiti), mostra le radio preferite di StaRadio e ne avvia una sullo speaker. In 3D l'anello alla base si accende quando suona.
 
 ## Display
 @m: display

@@ -66,4 +66,4 @@ def appartamento(seme=0):
     return c
 if __name__=='__main__':
     seme=int(sys.argv[1]) if len(sys.argv)>1 else 0
-    c=appartamento(seme);json.dump(c.out('appartamento'),open('appartamento_esempio.json','w'),indent=1,ensure_ascii=False);print('scritto appartamento_esempio.json (seme %d)'%seme)
+    c=appartamento(seme);json.dump({'ts':1796947200000,'s':c.out('appartamento')},open('appartamento_esempio.json','w'),indent=1,ensure_ascii=False);print('scritto appartamento_esempio.json (seme %d)'%seme)

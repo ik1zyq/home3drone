@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Home3Drone",
-        "description": "Crea la tua casa in 2D e 3D, guardala e controllala al volo: aggiunge Home3Drone nel menu laterale. Non serve inserire altro."
+        "description": "Pianta 2D/3D della tua casa collegata a Home Assistant. La usi dal menu laterale oppure aprendo il suo indirizzo web da un tablet o da un browser, anche senza l'app Home Assistant, come un chiosco. Non serve inserire altro."
       }
     },
     "abort": {

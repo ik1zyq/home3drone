@@ -108,5 +108,5 @@ t.dev('batt',1005,775,'Batteria',eid='sensor.batteria_carica',h=130,bw=60,bd=40)
 out=dict(v=1,unit='cm',**t.d(),
   floors=[{'id':'p0','name':'Piano terra','num':0,'elev':0,'h':270,'d':None},{'id':'p1','name':'Piano 1','num':1,'elev':270,'h':270,'d':u.d()}],
   cur=0,site={'lat':43.77,'lon':11.25,'north':0})
-json.dump(out,open('villa_esempio.json','w'),ensure_ascii=False,separators=(',',':'))
+json.dump({'ts':1796947200000,'s':out},open('villa_esempio.json','w'),ensure_ascii=False,separators=(',',':'))
 print('villa_esempio.json',len(json.dumps(out)),'byte;',len(t.walls),'muri piano terra,',len(u.walls),'piano 1')
