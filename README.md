@@ -25,6 +25,9 @@ Home Assistant 2024.7 o più recente. Per la mappa Zigbee: integrazione **ZHA** 
 
 Dopo l'installazione compare la voce **Home3Drone** nel menu laterale. L'editor è servito anche da `http://IP-di-HA:8123/home3drone_app/index.html`.
 
+### Dopo un aggiornamento
+Il Marketplace di Home Assistant, dopo ogni aggiornamento, ricorda di riavviare. Di norma per Home3Drone **non serve**: basta ricaricare la pagina con **Ctrl+F5** (sul tablet, chiudere e riaprire l'app). Il riavvio serve solo se le note della versione lo dicono espressamente. Riavviare, in ogni caso, non fa danni.
+
 ## Dati
 La pianta si salva da sola nella cartella `/config/home3drone/` di Home Assistant. Immagini senza percorso (display immagine) si cercano in `/config/www/home3drone/`. In *Impostazioni → Dati* puoi salvare, caricare ed esportare la pianta; nella cartella `esempi/` ci sono un appartamento e una villa da caricare per provare, insieme agli script Python (`genera_villa.py`, `genera_case.py`) con cui sono state generate.
 
@@ -37,7 +40,7 @@ Il manuale d'uso completo è il file `Home3Drone_Manuale_d_uso.pdf` (anche dentr
 
 
 ## Sostieni il progetto
-Home3Drone è gratuito e nato per divertimento. Se ti è utile e ti va di dare una mano, puoi iscriverti al mio canale YouTube: https://www.youtube.com/c/RobertoBonettoik1zyq . È un modo per dirmi «grazie» e non è una condizione per usare il progetto.
+❤️ Home3Drone è gratuito e nato per divertimento. Se ti è utile e ti va di dare una mano, puoi iscriverti al mio canale YouTube: https://www.youtube.com/c/RobertoBonettoik1zyq . È un modo per dirmi «grazie» e non è una condizione per usare il progetto.
 
 ## Licenza
 Licenza Home3Drone per uso non commerciale (`LICENSE`, italiano con traduzione inglese). Crediti delle librerie in `THIRD_PARTY_NOTICES.md`. Autore: Roberto Bonetto, IK1ZYQ.
