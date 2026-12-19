@@ -40,7 +40,9 @@ Il manuale d'uso completo è il file `Home3Drone_Manuale_d_uso.pdf` (anche dentr
 
 
 ## Sostieni il progetto
-❤️ Home3Drone è gratuito e nato per divertimento. Se ti è utile e ti va di dare una mano, puoi iscriverti al mio canale YouTube: https://www.youtube.com/c/RobertoBonettoik1zyq . È un modo per dirmi «grazie» e non è una condizione per usare il progetto.
+❤️ Home3Drone è gratuito. Il progetto è stato realizzato per la comunità, con lo spirito di apprendere, costruire e condividere con il prossimo.
+
+Sentiti libero di supportare lo sviluppatore abbonandoti al suo canale YouTube: https://www.youtube.com/channel/UCjcRwyrW7FgjIZdhUF6n3ng/join — o in qualunque altro modo ritieni opportuno. È un modo per dirmi «grazie» e non è una condizione per usare il progetto.
 
 ## Licenza
 Licenza Home3Drone per uso non commerciale (`LICENSE`, italiano con traduzione inglese). Crediti delle librerie in `THIRD_PARTY_NOTICES.md`. Autore: Roberto Bonetto, IK1ZYQ.
