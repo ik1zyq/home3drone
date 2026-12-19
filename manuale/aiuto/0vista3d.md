@@ -35,6 +35,18 @@ Spenta (come parte), in Live la vista 3D usa la stessa luce neutra e chiara dell
 @m: #basw
 Solo in Live 3D, acceso di partenza: dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D occupa tutto lo spazio. Un tocco, il movimento del mouse o un tasto la riportano (il tocco fa anche la sua azione normale). Non sparisce se c'è un menu aperto; sparisce anche quando parte il drone. In Edit e in 2D la barra resta sempre. Spento il pulsante, la barra resta fissa; nell'indirizzo si spegne con barraauto=0. Si ricorda come gli altri comandi di questo menu.
 
+## Orologio
+@s: Scrive l'ora sul cielo della vista 3D.
+@m: #cksw
+A ogni tocco cambia: spento → ora → ora e data. Con la camera bassa, quando il cielo è in vista, la scritta è grande; guardando la casa dall'alto diventa piccola per non coprirla. Non si vede con le viste «Struttura + Zigbee» e «Solo Zigbee». Mostra l'ora vera; se in Edit muovi la barra del sole mostra l'ora simulata. La scelta si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» la salva per tutti. Con l'indirizzo: orologio=ora oppure orologio=data.
+@v: 1.1.952
+
+## Stile orologio
+@s: Scegli colore e aspetto dell'ora (compare solo con l'orologio acceso).
+@m: #cssw
+È una riga di cinque pallini sotto «Orologio», visibile solo con l'orologio acceso. Tocca il pallino dello stile che vuoi, in ordine: classico (bianco), neon (azzurro luminoso), ambra (giallo-arancio, cifre regolari), scuro (cifre scure, per i cieli chiari) e automatico (metà chiaro e metà scuro: scuro col cielo di giorno, chiaro di notte o a cielo spento). Posizione e grandezza restano automatiche. Si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» lo salva per tutti. Con l'indirizzo: orologiostile=neon (anche classico, ambra, scuro, automatico).
+@v: 1.1.953
+
 ## Tetto
 @s: Tetto nascosto, visibile o trasparente (a ogni tocco passa al successivo).
 @m: #rmsw

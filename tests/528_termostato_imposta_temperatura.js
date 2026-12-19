@@ -1,0 +1,31 @@
+// v.1.1.955: tocco lungo sul termostato (climate) in Live: pannello con − e + che imposta la temperatura
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const pg=await (await b.newContext({viewport:{width:1100,height:800}})).newPage();let ko=0;const T=(c,m)=>{console.log((c?'OK   ':'KO   ')+m);if(!c)ko=1};const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+const S0={v:1,walls:[{id:'a',x1:0,y1:0,x2:800,y2:0,t:20},{id:'b',x1:800,y1:0,x2:800,y2:600,t:20},{id:'c',x1:800,y1:600,x2:0,y2:600,t:20},{id:'d',x1:0,y1:600,x2:0,y2:0,t:20}],openings:[],rooms:[],devs:[{id:'t1',type:'term',x:300,y:300,h:150,eid:'climate.sala'},{id:'t2',type:'term',x:600,y:300,h:150,eid:'climate.fisso'},{id:'t3',type:'term',x:300,y:450,h:150,eid:'sensor.temp'},{id:'r1',type:'arr',ak:'termo',av:'r',x:150,y:150,h:60,eid:'climate.sala'}]};
+await pg.addInitScript(s=>{localStorage.setItem('pianta-v1',JSON.stringify(s))},S0);
+await pg.goto('file:///mnt/user-data/outputs/index.html?edit');await pg.waitForTimeout(900);
+await pg.evaluate(()=>{const mk=(s,a)=>({state:s,attributes:a,last_changed:'t0',last_updated:'t0'});window.HST={'climate.sala':mk('heat',{current_temperature:19.4,temperature:21,min_temp:7,max_temp:30,target_temp_step:.5,hvac_action:'heating',supported_features:1}),'climate.fisso':mk('heat',{current_temperature:20,supported_features:0}),'sensor.temp':mk('20',{})};window.CALLS=[];window.haConn=()=>({states:window.HST,callWS:async()=>[],callService:async(d,s,x)=>{window.CALLS.push([d,s,x])}});});
+const pos=id=>pg.evaluate(id=>{const r=svg.getBoundingClientRect(),g=S.devs.find(d=>d.id===id);return{x:r.left+(g.x-view.x)*view.s,y:r.top+(g.y-view.y)*view.s}},id);
+const hold=async id=>{const p=await pos(id);await pg.mouse.move(p.x,p.y);await pg.mouse.down();await pg.waitForTimeout(900);await pg.mouse.up();await pg.waitForTimeout(300)};
+const dbl=async id=>{const p=await pos(id);await pg.mouse.dblclick(p.x,p.y);await pg.waitForTimeout(300)};
+/* Edit: nessun pannello */
+await hold('t1');T(!await pg.$('#lpn'),'Edit: tocco lungo non apre il pannello');
+await pg.evaluate(()=>{if(!liveMode)toggleLive();render()});await pg.waitForTimeout(500);
+await hold('t1');T(!!await pg.$('#lpn'),'Live: tocco lungo sul termostato apre il pannello');
+let tx=await pg.evaluate(()=>document.querySelector('#lpn').innerText.replace(/\n/g,' | '));T(/21/.test(tx)&&/19,4/.test(tx)&&/scaldando/.test(tx),'mostra impostata 21, ora 19,4, sta scaldando ('+tx+')');
+await pg.click('#lpn button[aria-label=Più]');await pg.click('#lpn button[aria-label=Più]');
+tx=await pg.evaluate(()=>document.querySelector('#lpn').innerText);T(/22/.test(tx),'due + subito: 22 mostrato');
+T((await pg.evaluate(()=>CALLS.length))===0,'nessuna chiamata prima della pausa (un solo invio alla fine)');
+await pg.waitForTimeout(1000);
+let c=await pg.evaluate(()=>CALLS);T(c.length===1&&c[0][0]==='climate'&&c[0][1]==='set_temperature'&&c[0][2].entity_id==='climate.sala'&&c[0][2].temperature===22,'un solo climate.set_temperature a 22 ('+JSON.stringify(c)+')');
+await pg.click('#lpn button[aria-label=Meno]');await pg.waitForTimeout(1000);c=await pg.evaluate(()=>CALLS);T(c.length===2&&c[1][2].temperature===21.5,'meno: 21,5 (passo 0,5)');
+await pg.evaluate(()=>{HST['climate.sala'].attributes.max_temp=22;HST['climate.sala'].attributes.temperature=22});await pg.waitForTimeout(2800);
+await pg.click('#lpn button[aria-label=Più]');await pg.waitForTimeout(1000);c=await pg.evaluate(()=>CALLS);T(c.length===3&&c[2][2].temperature===22,'non supera il massimo dell\'entità (22)');
+await pg.click('#lpn button[aria-label=Chiudi]');T(!await pg.$('#lpn'),'✕ chiude');
+await dbl('t1');T(!!await pg.$('#lpn'),'Live: doppio clic col mouse sul termostato apre il pannello');await pg.click('#lpn button[aria-label=Chiudi]');
+await dbl('r1');T(!!await pg.$('#lpn'),'Live: doppio clic sul termosifone (arredo) apre il pannello');await pg.click('#lpn button[aria-label=Chiudi]');
+await hold('r1');T(!!await pg.$('#lpn'),'Live: tocco lungo sul termosifone apre il pannello');await pg.click('#lpn button[aria-label=Chiudi]');
+await hold('t2');T(!await pg.$('#lpn'),'entità senza impostazione: nessun pannello (avviso)');
+await hold('t3');T(!await pg.$('#lpn'),'termostato su entità non climate: nessun pannello');
+T(errs.length===0,'nessun errore '+errs);await b.close();process.exit(ko)})();

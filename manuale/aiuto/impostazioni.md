@@ -84,7 +84,7 @@ Con «segui eventi tra i piani» acceso: la vista cambia piano da sola solo se d
 ## Collegamento a Home Assistant
 @m: #hab
 @s: Indirizzo e token per usare la pagina fuori da Home Assistant.
-Serve solo se apri la pagina fuori da Home Assistant (per esempio su un tablet a muro): inserisci l'indirizzo e il token di accesso a lungo termine. Dentro Home Assistant non serve.
+Serve solo se apri la pagina fuori da Home Assistant (per esempio su un tablet a muro): inserisci l'indirizzo e il token di accesso a lungo termine. Dentro Home Assistant non serve. Con il token, in Edit la pianta si salva sul server come dentro Home Assistant; in Live viene solo letta.
 
 ## Indirizzo (Home Assistant)
 @m: #hau

@@ -33,3 +33,9 @@ Misura quanto tempo richiede ogni parte dell'app per disegnare un fotogramma 3D 
 @m: Copia
 @c: #perfd
 Copia tutto il testo del rapporto, per incollarlo in un messaggio quando chiedi aiuto sulle prestazioni. Se il dispositivo non lo permette, il testo viene selezionato e lo copi dal menu.
+
+## Segnalazioni in pianta e in 3D
+@m: #sgn
+@s: Contatore e elenco dei segnali: batteria bassa, entità non disponibili.
+Il contatore in basso mostra quanti segnali ci sono (batteria bassa, entità non disponibile) e un tocco apre l'elenco, con «Vai» per raggiungerli. In pianta e in 3D i segnali (il «?», la batteria) si aprono in Live con un doppio tocco, così il dito che ruota o sposta la vista partendo da un segnale non lo apre per sbaglio. In Edit basta un tocco.
+@v: 1.1.950

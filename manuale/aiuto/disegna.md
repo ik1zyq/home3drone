@@ -80,6 +80,16 @@ Inserisce un hub che esegue uno script di Home Assistant: in Live un doppio tocc
 @m: luci
 Raggruppa i vari tipi di luce. Ogni luce si collega a un'entità luce di Home Assistant: in Live si accende e si spegne come quella reale, con il suo colore e la luminosità. Altezza e raggio della luce si impostano nelle proprietà.
 
+## Applique esterno su/giù
+@m: applique esterno su/giù
+@s: Applique da muro che illumina in alto e in basso, con una sola entità.
+@v: 1.1.964
+L'applique da esterno che fa luce verso l'alto e verso il basso lungo il muro.
+
+Come si inserisce: scegli «Applique esterno su/giù» e tocca la pianta vicino al muro. Si appoggia al muro più vicino, dal lato in cui l'hai messa.
+
+Si collega a una sola entità luce di Home Assistant, che accende o spegne insieme la luce in su e quella in giù. In 3D, quando è accesa, sul muro la luce esce dalle due fessure e si apre a ventaglio verso l'alto e verso il basso (attorno al corpo non c'è alone), e la luce è proiettata davvero: un fascio verso il basso e uno verso l'alto illuminano il muro, il pavimento e il soffitto vicini. Con le ombre attive proietta ombra solo il fascio verso il basso. Altezza, raggio, intensità e colore si regolano nel pannello.
+
 ## Faretto esterno
 @m: faretto esterno
 @s: Proiettore da muro: illumina verso l'esterno, in avanti e in basso.
@@ -93,6 +103,7 @@ Come si regola, nel pannello del faretto:
 - Raggio luce: fin dove arriva il fascio (predefinito 12 m).
 - Inclinazione verso il basso: 35° di partenza. Più è alta, più il fascio cade vicino al muro; più è bassa, più il fascio arriva lontano.
 - Intensità e colore.
+- Direzione: la maniglia (pallino che compare quando lo selezioni, in 2D e in 3D) gira il faretto. Con la direzione impostata il faretto sta sul lato del muro verso cui guarda: se lo vuoi sulla faccia esterna, gira la maniglia verso l'esterno e poi trascinalo vicino al muro, anche dal lato interno. Senza direzione guarda dal lato in cui l'hai messo, come prima.
 
 Cosa vedi: in Edit 2D e 3D il simbolo e il modello del faretto. In Live, come tutte le luci, si accende e si spegne come l'entità di Home Assistant collegata: in 3D illumina il terreno con un fascio direzionale e un alone, in 2D disegna un settore di luce davanti al muro.
 
@@ -104,7 +115,7 @@ Raggruppa i sensori (movimento, presenza, temperatura, meteo, generico) e le tel
 
 ## Telecamera
 @m: telecamera
-Inserisce una telecamera da collegare a un'entità camera. In Live 3D, quando rileva qualcosa, accanto alla telecamera compare un riquadro con l'immagine (doppio tocco per ingrandirlo). Direzione, campo e portata si impostano nelle proprietà.
+Inserisce una telecamera da collegare a un'entità camera. In Live 3D, quando rileva qualcosa, accanto alla telecamera compare un riquadro con l'immagine (doppio tocco per ingrandirlo). Il riquadro si sposta dove vuoi: trascinalo con il mouse o con il dito (se l'immagine è ingrandita, tieni premuto mezzo secondo finché il bordo si illumina, poi sposta). A dimensione massima (doppio tocco) il riquadro resta centrato e non si sposta; in basso a destra compaiono i pulsanti del faretto e della sirena (se la telecamera li ha: una sirena «non disponibile» in Home Assistant, cioè non a bordo, non compare; la sirena chiede conferma e, se supporta la durata come Reolink, suona 6 secondi e si ferma da sola) e la X di chiusura. In 3D Live resta sotto la barra in alto quando questa è visibile. Non resta memorizzato: alla riapertura torna alla posizione automatica. Direzione, campo e portata si impostano nelle proprietà.
 
 ## Comandi
 @m: comandi
@@ -121,7 +132,7 @@ Come entità scegli una qualsiasi di quelle event del telecomando (per esempio q
 
 ## Speaker
 @m: speaker
-Inserisce un altoparlante da collegare a un'entità media player. In Live un doppio tocco apre la finestra dei comandi (play, volume, brano) e il pulsante Radio, che compare solo se è installato StaRadio (sensore sensor.staradio_preferiti), mostra le radio preferite di StaRadio e ne avvia una sullo speaker. In 3D l'anello alla base si accende quando suona.
+Inserisce un altoparlante da collegare a un'entità media player. In Live un doppio tocco apre la finestra dei comandi (play, volume, brano) e il pulsante Radio, che compare solo se è installato StaRadio (sensore sensor.staradio_preferiti), mostra le radio preferite di StaRadio e ne avvia una sullo speaker. In 3D l'anello alla base si accende quando suona. Quando suona (non in pausa), sopra il simbolo, in 2D e in 3D, compaiono tre barrette verdi che salgono e scendono, come in StaRadio: con le barrette il puntino acceso/spento non compare; in 3D le barrette stanno sempre in piedi e rivolte alla camera, e se lo speaker è dietro un muro o un tetto si nascondono (dietro un muro trasparente sbiadiscono). In Edit, nel pannello «Icone dispositivi», puoi scegliere «Barrette verdi» (predefinita), «Onde blu» o «Nessuna animazione».
 
 ## Display
 @m: display
