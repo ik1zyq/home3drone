@@ -135,7 +135,7 @@ Home Assistant **2024.7** o più recente. Per la mappa Zigbee: integrazione **ZH
 
 **A mano:** copia la cartella `custom_components/home3drone` in `/config/custom_components/`, riavvia, poi aggiungi l'integrazione come sopra.
 
-Dopo l'installazione compare la voce **Home3Drone** nel menu laterale. L'editor è servito anche da `http://IP-di-HA:8123/home3drone_app/index.html`.
+Dopo l'installazione compare la voce **Home3Drone** nel menu laterale. L'editor è raggiungibile anche scrivendo, dopo l'indirizzo del tuo Home Assistant, `/home3drone_app/index.html`: per esempio `http://IP-di-HA:8123/home3drone_app/index.html`, dove `IP-di-HA` e la porta (8123 è quella standard) sono quelli che usi tu, compreso un indirizzo esterno o `https`.
 
 ### Dopo un aggiornamento
 
