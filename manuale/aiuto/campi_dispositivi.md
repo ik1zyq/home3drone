@@ -62,11 +62,11 @@ Con Alt il passo è di 1 cm. «Direzione» è il verso in cui guarda lo schermo 
 La maniglia blu (punta) cambia direzione e portata, le arancioni l'apertura (con Alt 1° alla volta). Direzione 0° = verso l'alto, in senso orario. «Apertura verticale» e «Inclinazione» valgono solo in 3D (0° = orizzontale, 90° = verso il basso; vuoto = 25°, citofono 8°).
 
 ## Telecamera: figure e immagine
-@s: Sagoma neon nel cono e immagine accanto alla telecamera.
-@m: Figura persona|Figura auto|Visualizza cam
+@s: Figura neon (solo in 3D) nel cono e immagine accanto alla telecamera.
+@m: Figura persona|Figura auto|Figura animale|Visualizza cam
 @p: telecamera|campanello
 @v: 1.1.935
-Con «Persona» o «Veicolo» attivi mostra la sagoma neon (persona rossa 175 cm, auto azzurra 450 cm) nel cono, a metà della portata, in 2D e 3D; l'auto non compare se la telecamera è dentro una stanza. «Visualizza cam» (spenta di base): in Live 3D, durante un rilevamento, accanto alla telecamera compare l'immagine dell'entità camera scelta in «ID/entità». In Live (2D e 3D) un doppio tocco sulla telecamera apre o chiude l'immagine a mano, anche senza rilevamento; un tocco lungo apre le azioni: il faretto (solo se indicato in questo campo) e la sirena dello stesso dispositivo di Home Assistant, quando c'è (la sirena chiede conferma). Il riquadro dell'immagine ha una X in alto a destra per chiuderlo.
+Con «Persona» o «Veicolo» attivi mostra in 3D la figura neon (persona rossa 175 cm in cammino, auto SUV verde 450 cm, tutte a forme piene e rivolte verso la telecamera) nel cono, a metà della portata; «Figura animale» mostra il cane giallo, e serve l'entità «Animale» (la casella resta spenta finché non la indichi); in 3D, quando per quel rilevamento c'è la figura, il simbolo con la scritta non si vede più e resta solo la figura (negli altri casi, come «Movimento», il simbolo resta); in 2D non compare, lì restano cono, simbolo e onde; l'auto non compare se la telecamera è dentro una stanza. «Visualizza cam» (spenta di base): in Live 3D, durante un rilevamento, accanto alla telecamera compare l'immagine dell'entità camera scelta in «ID/entità». In Live (2D e 3D) un doppio tocco sulla telecamera apre o chiude l'immagine a mano, anche senza rilevamento; un tocco lungo apre le azioni: il faretto (solo se indicato in questo campo) e la sirena dello stesso dispositivo di Home Assistant, quando c'è (la sirena chiede conferma). Il riquadro dell'immagine ha una X in alto a destra per chiuderlo.
 
 ## Telecamera: luce bianca
 @s: Entità light della luce della telecamera (faretto).

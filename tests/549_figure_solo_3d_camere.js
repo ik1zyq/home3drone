@@ -1,0 +1,31 @@
+// v.1.1.994 - le figure (persona/auto) esistono solo in 3D e solo per le telecamere; in 2D nessuna sagoma; i sensori di presenza non hanno figura (Chrome, 3D vero)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{
+ const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const S0={v:1,walls:[{id:'w1',x1:0,y1:0,x2:800,y2:0,t:20,h:270},{id:'w2',x1:800,y1:0,x2:800,y2:600,t:20,h:270},{id:'w3',x1:800,y1:600,x2:0,y2:600,t:20,h:270},{id:'w4',x1:0,y1:600,x2:0,y2:0,t:20,h:270}],openings:[],rooms:[{id:'r1',name:'Sala',pts:[{x:0,y:0},{x:800,y:0},{x:800,y:600},{x:0,y:600}]}],devs:[{id:'m2',type:'pir',x:200,y:200,fg:'p',fxa:'s',eid:'binary_sensor.movimento'},{id:'c1',type:'cam',x:700,y:500,cdir:270,fg:'p',fgv:1,eid:'camera.x'}]};
+ const pg=await b.newPage({viewport:{width:1100,height:800}});const logs=[];pg.on('pageerror',e=>logs.push(e.message));pg.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED/.test(m.text()))logs.push(m.text())});
+ await pg.route('**/*',r=>{const u=r.request().url();if(u.startsWith('file:')||u.startsWith('data:'))r.continue();else r.abort()});
+ await pg.addInitScript(s=>{localStorage.setItem('pianta-v1',JSON.stringify(s))},S0);
+ await pg.goto('file:///mnt/user-data/outputs/index.html');await pg.waitForTimeout(1200);
+ if(await pg.evaluate(()=>typeof liveMode!=='undefined'&&liveMode))await pg.evaluate(()=>toggleLive());
+ const r=await pg.evaluate(async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms));
+  o.fgSvgRimossa=typeof fgSvg==='undefined';
+  FXP.m2=Date.now()+60000;CSIM.c1={k:['p'],t:Date.now()+60000};render();await w(400);
+  o.svg2d=document.body.innerHTML.includes('data-fg="');
+  o.fgOnPir=fgOn(S.devs[0],'p');o.fgOnCam=fgOn(S.devs[1],'p');
+  sel={k:'g',id:'m2'};panel();await w(300);o.uiPir=/Figura persona/.test(document.getElementById('pn').innerHTML);
+  sel={k:'g',id:'c1'};panel();await w(300);const h=document.getElementById('pn').innerHTML;o.uiCam=/Figura persona/.test(h);o.testoCam=/In 2D le figure non compaiono/.test(h);
+  sel=null;toggle3D();await w(2500);
+  o.on3=on3;o.soloCam=v3.fg.every(e=>e.g.type==='cam');o.figurePir=v3.fg.filter(e=>e.g.id==='m2').length;
+  const e=v3.fg.find(x=>x.g.id==='c1'&&x.k==='p');o.cam3d=!!e;o.oggetti=e.G.children.length;o.matcap=e.fm.type==='MeshMatcapMaterial';
+  await w(1500);o.a=+e.a.toFixed(2);o.vis=e.G.visible;
+  const P=e.G.position;v3.t.set(P.x,90,P.z);v3.d=330;v3.th=.9;v3.ph=.7;draw3();return o});
+ await pg.waitForTimeout(900);await pg.screenshot({path:'fg3d_camera.png'});
+ let ok=true;const t=(n,c)=>{console.log((c?'OK  ':'KO  ')+n);if(!c)ok=false};
+ t('la funzione della sagoma 2D non esiste piu',r.fgSvgRimossa);t('in 2D nessuna sagoma, anche con sensore e telecamera attivi',!r.svg2d);
+ t('sensore di presenza: nessuna figura, anche se il dato e rimasto nella pianta',r.fgOnPir===false);t('telecamera con persona rilevata: figura accesa',r.fgOnCam===true);
+ t('pannello sensore senza «Figura persona»',!r.uiPir);t('pannello telecamera con «Figura persona» e nota «In 2D le figure non compaiono»',r.uiCam&&r.testoCam);
+ t('3D vero attivo',r.on3);t('in 3D figure solo per le telecamere',r.soloCam&&r.figurePir===0);t('figura persona 3D della telecamera: 2 oggetti, matcap',r.cam3d&&r.oggetti===2&&r.matcap);t('figura visibile con rilevamento',r.vis&&r.a>0.5);
+ t('nessun errore JS',!logs.length);
+ console.log(JSON.stringify(r),logs.join('|'));console.log(ok?'TUTTO OK':'KO');await b.close();
+})();

@@ -1,0 +1,8 @@
+// v.1.1.1007 - la finestra «Copia questo indirizzo» del link YouTube sta sopra la finestra delle Novità (prima restava dietro, z-index 60 contro 70)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const pg=await b.newPage({viewport:{width:900,height:900},colorScheme:'dark'});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file://'+(process.env.CASAMIA_HTML||'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(900);let ko=0;const t=(c,m)=>{console.log((c?'OK ':'KO ')+m);if(!c)ko=1};
+const r=await pg.evaluate(async()=>{window.open=()=>null;openNews();await new Promise(r=>setTimeout(r,200));const a=[...document.querySelectorAll('#newsd a')].find(x=>/YouTube/.test(x.textContent));const o={link:!!a};a.click();await new Promise(r=>setTimeout(r,150));const bx=document.getElementById('ytbox');o.box=!!bx;if(bx){const q=bx.getBoundingClientRect(),el=document.elementFromPoint(q.left+q.width/2,q.top+20);o.onTop=bx.contains(el);o.val=(bx.querySelector('input')||{}).value}return o});
+t(r.link,'il link «canale YouTube» è nella finestra delle Novità');t(r.box,'al clic compare la finestra con l\'indirizzo da copiare');t(r.onTop,'la finestra è sopra quella delle Novità (visibile e cliccabile)');t(/youtube\.com\/channel\//.test(r.val||''),'contiene l\'indirizzo del canale');
+t(!errs.length,'nessun errore JS '+errs.join('|'));console.log(ko?'KO':'TUTTO OK');await b.close()})();

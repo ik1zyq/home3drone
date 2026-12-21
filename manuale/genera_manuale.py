@@ -15,13 +15,32 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 
 # ---------- versione ----------
-APP_VER = '1.1.989'          # versione di Home3Drone a cui si riferisce il manuale
-MAN_VER = '1.319'              # versione del manuale
-DATA = '18 dicembre 2026'
+APP_VER = '1.1.1007'          # versione di Home3Drone a cui si riferisce il manuale
+MAN_VER = '1.338'              # versione del manuale
+DATA = '20 dicembre 2026'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'Home3Drone_Manuale_d_uso.pdf'
 LOGO = next((p for p in ['/mnt/user-data/outputs/home3drone-repo/assets/logo.png', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'logo.png')] if os.path.exists(p)), None)
 
 CRONOLOGIA = [
+    ('1.338', '21 dicembre 2026', '1.1.1007', "Novità: la finestrella con l'indirizzo YouTube da copiare compare sopra la finestra delle Novità"),
+    ('1.337', '21 dicembre 2026', '1.1.1006', "Rete Zigbee: il riquadro al passaggio del mouse indica il dispositivo (per nome) quando più dispositivi sono sullo stesso nodo"),
+    ('1.336', '21 dicembre 2026', '1.1.1005', "Rete Zigbee: il valore LQI compare su tutte le linee dello stesso nodo (hub e coordinatore)"),
+    ('1.335', '21 dicembre 2026', '1.1.1004', "Pannello della scala: «Altezza (dislivello)» con Auto su una riga con il pannello stretto"),
+    ('1.334', '21 dicembre 2026', '1.1.1003', "Pannello Proprietà: date dell'addobbo del Pino su due righe; con il pannello stretto ✕, unità e pulsanti non escono dal bordo"),
+    ('1.333', '21 dicembre 2026', '1.1.1002', "Sezione «Altro» nel menu dei dispositivi (ripetitore e coordinatore Zigbee); linee Zigbee da tutti i dispositivi collegati allo stesso nodo; «Z» sul ripetitore in 3D"),
+    ('1.332', '21 dicembre 2026', '1.1.1001', "Nuovo dispositivo «Coordinatore Zigbee» (tipo Sonoff/SMLIGHT): scatola con antenna e spia, da collegare al nodo coordinator"),
+    ('1.331', '21 dicembre 2026', '1.1.1000', "Nuovo dispositivo «Ripetitore Zigbee»: modulo con spia (verde/rossa/grigia) e simbolo a maglia, posizionabile anche in altezza"),
+    ('1.330', '21 dicembre 2026', '1.1.999', "Rete Zigbee: menu aperto sopra la finestra di ricerca; con Zigbee2MQTT il messaggio «padre non trovato» è più chiaro"),
+    ('1.329', '21 dicembre 2026', '1.1.998', "Rete Zigbee anche con Zigbee2MQTT (pulsante «Aggiorna mappa», tempi e limiti spiegati)"),
+    ('1.328', '21 dicembre 2026', '1.1.997', "Casella «Figura animale» per il cane; in 3D, con la figura, il simbolo del rilevamento non si vede più"),
+    ('1.327', '21 dicembre 2026', '1.1.996', "Proporzioni delle figure 3D più giuste: cane a grandezza reale, SUV più alto e meno largo"),
+    ('1.326', '21 dicembre 2026', '1.1.995', "Auto SUV verde e cane giallo in 3D, a forme piene come la persona; il cane compare da solo con l'entità «Animale»"),
+    ('1.325', '21 dicembre 2026', '1.1.994', "Le figure (persona, auto) si vedono solo in 3D e solo per le telecamere; i sensori di presenza non hanno più la figura"),
+    ('1.324', '20 dicembre 2026', '1.1.993', "Figura della persona in 2D come quella in 3D: forme piene, in cammino, di profilo"),
+    ('1.323', '20 dicembre 2026', '1.1.992', "Figura della persona in 3D più bella: forme piene, in cammino, rivolta verso la telecamera"),
+    ('1.322', '20 dicembre 2026', '1.1.991', "Capitolo 6: l'indirizzo vale con qualsiasi porta, anche esterno o https"),
+    ('1.321', '20 dicembre 2026', '1.1.991', "Pannello Sottofondo: campi allineati"),
+    ('1.320', '19 dicembre 2026', '1.1.990', "Invito a sostenere: link diretto all'abbonamento al canale"),
     ('1.319', '18 dicembre 2026', '1.1.989', "Link canale YouTube nel pannello di Home Assistant"),
     ('1.318', '18 dicembre 2026', '1.1.988', "Nuove icone lampada da scrivania e articolata; testo di invito rivisto; link YouTube piu robusto"),
     ('1.317', '18 dicembre 2026', '1.1.987', "Speaker: niente puntino con le barrette; barrette 3D in piedi e nascoste dietro i muri"),
@@ -584,8 +603,10 @@ def cap_ha():
 
 def cap_url():
     s = [H1('6. Uso con indirizzo (URL)', 'c6')]
-    s += [P("Aggiungendo dei <b>parametri</b> all'indirizzo della pagina si decide come si apre. È pensato soprattutto per i <b>tablet a muro</b> e per le schede della dashboard. L'indirizzo base è:"),
+    s += [P("Aggiungendo dei <b>parametri</b> all'indirizzo della pagina si decide come si apre. È pensato soprattutto per i <b>tablet a muro</b> e per le schede della dashboard. L'indirizzo base si ottiene scrivendo, dopo l'indirizzo del tuo Home Assistant, " + C('/home3drone_app/index.html') + ". Per esempio:"),
           tree('http://IP-DI-HOME-ASSISTANT:8123/home3drone_app/index.html'),
+          Spacer(1, 4),
+          P("Qui " + C('IP-DI-HOME-ASSISTANT') + " e la porta (la 8123 è quella standard) sono quelli che usi tu: va bene anche un indirizzo esterno o " + C('https') + ", con o senza porta."),
           Spacer(1, 4),
           P("Il primo parametro si scrive dopo un punto interrogativo " + C('?') + ", gli altri si aggiungono con " + C('&') + ". Sono tutti facoltativi. Dentro la pagina, toccando la <b>versione</b> in alto a destra, si apre una guida con gli indirizzi pronti: toccandone uno lo copi."),
           box([P("<b>Dal menu laterale non si possono aggiungere parametri.</b> Per usarli apri l'indirizzo diretto, oppure mettilo in una scheda Pagina web della dashboard.", cell)]),
@@ -730,18 +751,28 @@ def cap_3d():
               "<b>Demo: tour a piedi (dati simulati):</b> visita la casa con valori simulati.",
               "<b>Tour a piedi (dati reali):</b> visita la casa con i valori veri di Home Assistant."]),
           P("Si ferma dallo stesso menu.")]
-    s += [H2('Rete Zigbee (ZHA)', 'c8z'),
-          P("Il pulsante con la rete Zigbee compare quando Home Assistant ha ZHA. <b>Un tocco</b> accende o spegne la rete (il pulsante è colorato quando è accesa); <b>due tocchi</b> aprono il menu con le opzioni, anche a rete spenta. Il singolo tocco parte un quarto di secondo dopo, il tempo di capire se ne arriva un secondo."),
+    s += [H2('Rete Zigbee (ZHA e Zigbee2MQTT)', 'c8z'),
+          P("Il pulsante con la rete Zigbee compare quando Home Assistant ha ZHA oppure Zigbee2MQTT (l'app riconosce da sola quale usi). <b>Un tocco</b> accende o spegne la rete (il pulsante è colorato quando è accesa); <b>due tocchi</b> aprono il menu con le opzioni, anche a rete spenta. Il singolo tocco parte un quarto di secondo dopo, il tempo di capire se ne arriva un secondo."),
           *B(["<b>Struttura + Zigbee:</b> muri e aperture restano pieni, tutto il resto (stanze, arredi, luci, piscina) si nasconde.",
               "<b>Solo Zigbee:</b> nasconde anche la struttura; restano i nodi, le loro porte e finestre (solo l'infisso) e la rete. Gli arredi 3D si spengono (tornano come erano uscendo), non ci sono più i nomi delle stanze né gli effetti dei sensori (onde, pulsazioni, aree di presenza, coni delle telecamere, onde degli speaker). Sono sospesi l'inseguimento eventi della camera-drone e i pallini di evento sui piani; le segnalazioni di batteria bassa e «non disponibile» restano, ma solo per i dispositivi Zigbee; gli altri dispositivi (telecamere comprese) non rispondono al tocco e l'orologio 3D si nasconde. Lo stesso vale con «Struttura + Zigbee».",
               "<b>Animazione live:</b> quando un nodo cambia stato si illumina per 3 secondi con il percorso fino al coordinator. Una seconda casella la estende agli aggiornamenti di valore (spesso frequenti: temperatura, potenza); una terza, «Scurisci il resto della rete», scurisce un poco i collegamenti e i nodi che non fanno parte del percorso acceso. Se il percorso passa da un nodo non inserito in nessuna pianta, il tratto è tratteggiato e compare l'avviso arancione «Manca in pianta: nome».",
               "<b>Cerca nella rete Zigbee:</b> con la rete accesa compare una finestra (riducibile con il «–»): in 2D in alto al centro, sotto la barra dei menu; in 3D in basso al centro con il campo «Nome o entità». I nodi trovati, per nome, modello, IEEE, entità o nome sulla pianta, hanno un anello magenta con una piccola lente, in 2D e in 3D; sotto il campo l'elenco dei trovati con il piano, e in 2D un tocco porta su quel piano e lo centra. La ricerca non si ricorda: si azzera chiudendo l'app.",
-              "<b>Nodi e collegamenti:</b> in fondo al menu c'è la legenda dei colori (LQI: da 150 in su ottimo, 80–149 buono, 30–79 debole, sotto 30 critico) e l'elenco dei nodi ZHA, «solo da inserire sulla pianta» oppure tutti, con le entità di ciascuno e, a parte, le entità clima che non appartengono a ZHA (per esempio Zigbee2MQTT o Tuya: la mappa legge solo ZHA). Toccando una linea della rete si apre la finestra con LQI e dettagli dei due dispositivi."]),
+              "<b>Nodi e collegamenti:</b> in fondo al menu c'è la legenda dei colori (LQI: da 150 in su ottimo, 80–149 buono, 30–79 debole, sotto 30 critico) e l'elenco dei nodi Zigbee, «solo da inserire sulla pianta» oppure tutti, con le entità di ciascuno e, a parte, le entità clima che non appartengono alla rete (per esempio Tuya: la mappa legge ZHA e Zigbee2MQTT). Toccando una linea della rete si apre la finestra con LQI e dettagli dei due dispositivi."]),
+          P("<b>Ripetitore Zigbee:</b> tra i dispositivi (sezione «Altro») c'è anche il «Ripetitore Zigbee», per esempio quelli IKEA. Si posiziona liberamente, anche in altezza. Non ha comandi: nel 3D è un piccolo modulo bianco con una spia, <b>verde</b> se il suo nodo Zigbee è online, <b>rossa</b> se è offline, <b>grigia</b> se non è collegato a un nodo; in 2D ha il simbolo a maglia della rete Zigbee. Per collegarlo scegli un'entità del ripetitore nel pannello (update, button o sensor) oppure usa «Collega a nodo Zigbee…»."),
+          P("<b>Coordinatore Zigbee:</b> stessa sezione «Altro». Rappresenta la chiavetta o la scatola che fa da coordinatore (per esempio Sonoff o SMLIGHT): scatola con antenna e spia, posizionabile anche in altezza, senza comandi. Nel pannello non c'è il campo ID/entità: usa «Collega a nodo Zigbee…» e scegli il nodo «coordinator». Se anche l'Hub è collegato allo stesso nodo, le linee della rete partono da entrambi."),
           H2('Che cosa è in tempo reale e che cosa è una stima', 'c8zr'),
           table([['Dato', 'Com\'è'],
                  ['Stati dei sensori (acceso/spento, movimento, valori)', '<b>Tempo reale.</b> Arrivano da Home Assistant al momento del cambio; l\'animazione li controlla ogni mezzo secondo (ritardo massimo circa 0,5 s). Il ritardo vero dipende dal dispositivo: molti sensori a batteria comunicano solo quando cambia qualcosa o a intervalli lunghi.'],
-                 ['Collegamenti, LQI e padre dei nodi', '<b>Fotografia.</b> Letti da ZHA circa ogni 60 secondi; ZHA stessa aggiorna le tabelle dei vicini lentamente. La forza dei collegamenti non è «live».'],
-                 ['Percorso illuminato dall\'animazione', '<b>Stima.</b> ZHA non dice la strada reale di un messaggio: Home3Drone usa il padre del sensore e poi il minor numero di salti sui collegamenti noti. Il messaggio vero può aver preso un altro ripetitore.']], [62*mm, 108*mm])]
+                 ['Collegamenti, LQI e padre dei nodi (Zigbee2MQTT)', '<b>Fotografia, solo a richiesta.</b> Sono quelli dell\'ultima scansione, che parte solo premendo «Aggiorna mappa»; non si aggiornano da soli. Nodi e stato online/offline si rileggono circa ogni 60 secondi.'],
+                 ['Collegamenti, LQI e padre dei nodi (ZHA)', '<b>Fotografia.</b> Letti da ZHA circa ogni 60 secondi; ZHA stessa aggiorna le tabelle dei vicini lentamente. La forza dei collegamenti non è «live».'],
+                 ['Percorso illuminato dall\'animazione', '<b>Stima.</b> ZHA non dice la strada reale di un messaggio: Home3Drone usa il padre del sensore e poi il minor numero di salti sui collegamenti noti. Il messaggio vero può aver preso un altro ripetitore.']], [62*mm, 108*mm]),
+          H2('Zigbee2MQTT: «Aggiorna mappa»', 'c8zm'),
+          P("Con Zigbee2MQTT il menu Zigbee ha in più una sezione con il pulsante <b>Aggiorna mappa</b> (con ZHA non serve e non compare). Le tabelle dei vicini non sono già pronte in Home Assistant: bisogna chiedere a Zigbee2MQTT una scansione della rete, e solo allora si vedono i collegamenti con l'LQI. Finché non la premi, i nodi compaiono ma le linee no."),
+          *B(["<b>Tempi:</b> da pochi secondi a qualche minuto; i dispositivi spenti o scomparsi la rallentano. Mentre va, il pulsante dice «Scansione in corso»; se Zigbee2MQTT non risponde entro 5 minuti compare un avviso.",
+              "<b>Carico:</b> la scansione interroga i router uno alla volta e carica un po' la rete: falla quando serve (dopo aver spostato un router o aggiunto un dispositivo), non di continuo.",
+              "<b>Fotografia:</b> non si ripete da sola; sotto il pulsante c'è l'ora dell'ultima scansione. È ricordata solo su quel browser: un tablet o un altro PC devono fare la propria.",
+              "<b>Dispositivi a batteria:</b> sensori e telecomandi che dormono spesso non compaiono nei collegamenti (li vede solo il router che li ha come figli) e possono restare senza padre. I dispositivi offline non disegnano collegamenti.",
+              "<b>Requisiti:</b> integrazione MQTT di Home Assistant con Zigbee2MQTT collegato e un utente amministratore. L'app usa il prefisso standard «zigbee2mqtt» degli argomenti MQTT."])]
     s += [H2('Prestazioni e dispositivi lenti', 'c8p'),
           P("Home3Drone si adatta da solo ai dispositivi lenti, senza impostazioni: il disegno 3D parte una sola volta per fotogramma; le ombre si ridisegnano solo quando cambiano scena, luci o vista (e al massimo ogni 0,9 secondi per gli oggetti animati); le scritte dietro le strutture si ricalcolano più di rado se costano molto; gli aggiornamenti Live aspettano mentre muovi la vista (al massimo 5 secondi) e, dopo un aggiornamento costoso, si distanziano; i piccoli pezzi fermi di dispositivi e arredi si fondono in blocchi, con meno chiamate di disegno."),
           P("Per misurare, tocca la versione in alto a destra e nella guida premi <b>Diagnostica sviluppatore</b> (dati tecnici, non serve all'uso normale). Il rapporto mostra dispositivo, scena (oggetti, chiamate di disegno, shader, unione dei pezzi), tempi di ricostruzione e disegno, i tempi dell'ultimo passaggio da 2D a 3D e le attività che hanno bloccato il browser nell'ultimo minuto. <b>Misura in uso</b> muove la vista da sola (rotazione, zoom, spostamento) e dà i fotogrammi al secondo per gesto; <b>Dove va il tempo</b> elenca quanto costa ogni funzione in un fotogramma; <b>Copia</b> copia il rapporto."),
@@ -862,7 +893,7 @@ def cuore(sz=7*mm):
     d = Drawing(sz, sz)
     d.add(Polygon([ (v + 17)*f if i % 2 == 0 else (v + 18)*f for i, v in enumerate(pts) ], fillColor=colors.HexColor('#e03131'), strokeColor=colors.HexColor('#e03131'), strokeWidth=.3))
     return d
-_sup = Table([[cuore(), P('<b>Questo progetto &egrave; stato realizzato per la comunit&agrave;, con lo spirito di imparare, costruire e condividere con il prossimo.</b><br/>Sentiti libero di supportare lo sviluppatore abbonandoti al suo <link href="https://www.youtube.com/c/RobertoBonettoik1zyq" color="#1e5bd8"><u>canale YouTube</u></link>, o in qualunque altro modo ritieni opportuno &mdash; grazie!', ParagraphStyle('sup', parent=base, fontSize=11, leading=15))]], colWidths=[14*mm, 156*mm])
+_sup = Table([[cuore(), P('<b>Questo progetto &egrave; stato realizzato per la comunit&agrave;, con lo spirito di imparare, costruire e condividere con il prossimo.</b><br/>Sentiti libero di supportare lo sviluppatore abbonandoti al suo <link href="https://www.youtube.com/channel/UCjcRwyrW7FgjIZdhUF6n3ng/join" color="#1e5bd8"><u>canale YouTube</u></link>, o in qualunque altro modo ritieni opportuno &mdash; grazie!', ParagraphStyle('sup', parent=base, fontSize=11, leading=15))]], colWidths=[14*mm, 156*mm])
 _sup.setStyle(TableStyle([('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#fdeceb')), ('BOX', (0,0), (-1,-1), .8, colors.HexColor('#e03131')), ('VALIGN', (0,0), (-1,-1), 'MIDDLE'), ('LEFTPADDING', (0,0), (-1,-1), 8), ('RIGHTPADDING', (0,0), (-1,-1), 8), ('TOPPADDING', (0,0), (-1,-1), 8), ('BOTTOMPADDING', (0,0), (-1,-1), 8)]))
 story += [Spacer(1, 16), KeepTogether(_sup)]
 doc.multiBuild(story)

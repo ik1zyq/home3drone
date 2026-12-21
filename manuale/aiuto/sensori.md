@@ -4,7 +4,7 @@
 @p: sensore movimento|sensore presenza|sensore generico
 Va scelta un'entità binary_sensor (movimento, presenza, contatto…). In Live un pallino arancione compare accanto al simbolo quando il sensore è attivo, grigio quando è a riposo. Se scegli l'entità e il Nome è vuoto, prende il nome dell'entità.
 
-L'effetto e la figura (se li hai attivati qui sotto) compaiono solo finché il sensore è attivo.
+L'effetto (se l'hai attivato qui sotto) compare solo finché il sensore è attivo.
 
 ## Sensore temperatura: ID/entità
 @s: Entità sensor: il valore compare accanto al simbolo.
@@ -33,6 +33,18 @@ Accetta entità switch, light, binary_sensor ed event. In Live un pallino mostra
 @p: presa
 Va scelta un'entità switch. In Live un pallino mostra se la presa è accesa.
 
+## Ripetitore Zigbee: ID/entità
+@s: Facoltativa: un'entità del ripetitore (update, button, sensor) per riconoscere il nodo Zigbee.
+@m: ID/entità
+@p: ripetitore
+Il ripetitore Zigbee (per esempio quelli IKEA), nella sezione «Altro» del menu, si posiziona liberamente, anche in altezza. Non ha comandi: la spia 3D e il pallino in Live seguono lo stato del suo nodo Zigbee (verde online, rosso offline, grigio se non è collegato). Per collegarlo scegli un'entità del ripetitore oppure usa «Collega a nodo Zigbee…» nel pannello.
+
+## Coordinatore Zigbee: nodo
+@s: Il coordinatore si collega al suo nodo con «Collega a nodo Zigbee…».
+@m: Nodo Zigbee
+@p: coordinatore
+Il coordinatore Zigbee (per esempio Sonoff o SMLIGHT) si posiziona liberamente, anche in altezza. Non ha comandi: la spia 3D e il pallino in Live seguono lo stato del suo nodo (verde online, rosso offline, grigio se non è collegato). Non ha il campo ID/entità: nel pannello usa «Collega a nodo Zigbee…» e scegli il nodo «coordinator», anche se l'Hub è già collegato allo stesso nodo. Se più dispositivi (per esempio hub e coordinatore) sono collegati allo stesso nodo, le linee della rete partono da tutti.
+
 ## Serratura: ID/entità
 @s: Entità lock: lo stato compare accanto al simbolo.
 @m: ID/entità
@@ -43,7 +55,7 @@ Va scelta un'entità lock. In Live accanto al simbolo compare lo stato (chiusa, 
 @s: Entità climate: mostra la temperatura attuale.
 @m: ID/entità
 @p: termostato
-Va scelta un'entità climate. In Live accanto al simbolo compare la temperatura attuale misurata, non quella impostata.
+Va scelta un'entità climate. In Live accanto al simbolo compare la temperatura attuale misurata, non quella impostata. Per impostare la temperatura, in Live fai doppio tocco (o doppio clic) oppure tieni premuto sul termostato: si apre un pannello con − e + (usa passo, minimo e massimo dell'entità); la richiesta parte a Home Assistant poco dopo l'ultimo tocco. Non c'è se l'entità non permette di impostare la temperatura.
 
 ## Telecamera: ID/entità
 @s: Entità camera della telecamera.
@@ -56,7 +68,7 @@ Va scelta un'entità climate. In Live accanto al simbolo compare la temperatura 
 @m: Persona|Veicolo|Animale|Movimento|Suonato
 @p: telecamera|campanello
 @c: label
-Ogni tipo ha il suo binary_sensor (quelli della tua telecamera, per esempio «Persona rilevata»); l'elenco propone prima quelli che hanno il nome giusto. Quando scatta, in Live compare il simbolo del tipo davanti alla telecamera e, se attivi le figure, anche la sagoma.
+Ogni tipo ha il suo binary_sensor (quelli della tua telecamera, per esempio «Persona rilevata»); l'elenco propone prima quelli che hanno il nome giusto. Quando scatta, in Live compare il simbolo del tipo davanti alla telecamera; in 3D, se per quel tipo hai attivato la figura, al posto del simbolo vedi la figura.
 
 «Segui in 3D» accanto a ciascun tipo è attivo solo dopo aver scelto l'entità: la camera 3D va a guardare quando quel tipo viene rilevato.
 
@@ -65,7 +77,7 @@ Ogni tipo ha il suo binary_sensor (quelli della tua telecamera, per esempio «Pe
 @m: Persona|Veicolo|Animale|Movimento|Suonato
 @p: telecamera|campanello
 @c: !label
-Simula per qualche secondo quel rilevamento per vedere come appare in pianta e in 3D (simboli e figura), senza aspettare che scatti davvero.
+Simula per qualche secondo quel rilevamento per vedere come appare in pianta e in 3D (simboli e, in 3D, figura), senza aspettare che scatti davvero.
 
 ## Effetto in Live 2D
 @s: Disegna in 2D l'area in cui il sensore è attivo.
