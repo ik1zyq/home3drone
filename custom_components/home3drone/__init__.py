@@ -30,6 +30,25 @@ def _leggi_versione():
 VERSIONE = _leggi_versione()
 
 VUOTA = {"ts": 0, "s": {"v": 1, "walls": [], "openings": [], "rooms": [], "devs": []}}
+PIANTA_MAX = 5 * 1024 * 1024  # 5 MB: una pianta vera pesa poche decine di KB
+MSG_ADMIN = "Solo gli amministratori di Home Assistant possono modificare le piante"
+
+
+def _admin(request):
+    """True solo se chi chiama è un utente amministratore di Home Assistant (sicurezza: gli altri possono solo leggere)."""
+    u = request.get("hass_user")
+    return bool(u is not None and getattr(u, "is_admin", False))
+
+
+def _pianta_valida(d):
+    """La pianta deve avere la forma {ts, s:{walls:[...], openings:[...]}}: altro non viene salvato."""
+    return (
+        isinstance(d, dict)
+        and "ts" in d
+        and isinstance(d.get("s"), dict)
+        and isinstance(d["s"].get("walls"), list)
+        and isinstance(d["s"].get("openings"), list)
+    )
 
 
 def _registra_pannello(hass: HomeAssistant):
@@ -207,8 +226,18 @@ class Home3DroneDataView(HomeAssistantView):
             return self.json_message("Errore lettura file", 500)
 
     async def post(self, request):
+        if not _admin(request):
+            return self.json_message(MSG_ADMIN, 403)
         try:
-            data = await request.json()
+            raw = await request.read()
+            if len(raw) > PIANTA_MAX:
+                return self.json_message("Pianta troppo grande", 413)
+            try:
+                data = json.loads(raw.decode("utf-8"))
+            except (ValueError, UnicodeDecodeError):
+                return self.json_message("Il contenuto non è un JSON valido", 400)
+            if not _pianta_valida(data):
+                return self.json_message("Il contenuto non è una pianta di Home3Drone", 400)
             await self._hass.async_add_executor_job(_scrivi, self._path(request), data)
             return self.json_message("Salvato con successo")
         except Exception as e:
@@ -216,6 +245,8 @@ class Home3DroneDataView(HomeAssistantView):
             return self.json_message("Errore scrittura file", 500)
 
     async def delete(self, request):
+        if not _admin(request):
+            return self.json_message(MSG_ADMIN, 403)
         try:
             definitiva = request.query.get("definitiva") == "1"
             copia = await self._hass.async_add_executor_job(
@@ -275,6 +306,8 @@ class Home3DronePlansView(HomeAssistantView):
 
     async def post(self, request):
         """Rinomina la pianta predefinita (campo predefinita) oppure sceglie quale pianta è predefinita (campo scegli)."""
+        if not _admin(request):
+            return self.json_message(MSG_ADMIN, 403)
         try:
             body = await request.json()
             if body.get("scegli") is not None:
@@ -337,6 +370,8 @@ class Home3DroneImageView(HomeAssistantView):
         self._dir = img_dir
 
     async def post(self, request):
+        if not _admin(request):
+            return self.json_message(MSG_ADMIN, 403)
         try:
             body = await request.json()
             nome = _img_nome(body.get("nome"))
