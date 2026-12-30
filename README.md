@@ -22,7 +22,7 @@ Il drone vero non è compreso: devi accontentarti della simulazione. 🙂
 
 [![Guarda il video di presentazione su YouTube](https://img.youtube.com/vi/Rem7VIclBIo/hqdefault.jpg)](https://youtu.be/Rem7VIclBIo)
 
-📺 **Corso video:** [Home 3Drone - Le guide sintetiche, la playlist completa](https://www.youtube.com/playlist?list=PLHN8pfNsE6WQ)
+📺 **Corso video - tutta la playlist:** [Home 3Drone - Le guide sintetiche, la playlist completa](https://www.youtube.com/playlist?list=PLHN8pfNsE6WQ)
 
 <table>
 <tr>
@@ -56,8 +56,6 @@ Il drone vero non è compreso: devi accontentarti della simulazione. 🙂
 <td width="33%"><a href="https://youtu.be/r-vSR_BnROE"><img src="https://img.youtube.com/vi/r-vSR_BnROE/mqdefault.jpg" alt="Video 17"></a><br><sub>Video 17</sub></td>
 </tr>
 </table>
-
-📺 **Corso video:** [Home 3Drone - Le guide sintetiche, la playlist completa](https://www.youtube.com/playlist?list=PLHN8pfNsE6WQ)
 
 ## Perché
 
