@@ -17,7 +17,12 @@ Il drone vero non è compreso: devi accontentarti della simulazione. 🙂
 
 ## Video
 
+https://github.com/user-attachments/assets/b15119f0-16dd-4e6b-866d-81e55712cb26
+
+
 [![Guarda il video di presentazione su YouTube](https://img.youtube.com/vi/Rem7VIclBIo/hqdefault.jpg)](https://youtu.be/Rem7VIclBIo)
+
+📺 **Corso video:** [Home 3Drone - Le guide sintetiche, la playlist completa](https://www.youtube.com/playlist?list=PLHN8pfNsE6WQ)
 
 ## Perché
 
