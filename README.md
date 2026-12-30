@@ -7,6 +7,10 @@
 
 <p align="center"><b>Disegna la tua casa · Collegala a Home Assistant · Volaci sopra</b></p>
 
+## Sigla
+
+https://github.com/user-attachments/assets/b15119f0-16dd-4e6b-866d-81e55712cb26
+
 <p align="center"><img src="img/00_hero.jpg" alt="Home3Drone: la casa in 3D, in Live, di notte" width="900"></p>
 
 Pianta interattiva **2D/3D** per **Home Assistant**: disegni la casa (muri, stanze, piani, tetti, arredi, dispositivi) e la vedi dal vivo con lo stato reale delle tue entità: luci, sensori, telecamere, energia e allarmi sul disegno, con un drone virtuale che vola dove succede qualcosa. Si usa in **Edit** (su PC, per disegnare) e in **Live** (su tablet a muro, telefono o TV, per guardare e comandare).
@@ -14,10 +18,6 @@ Pianta interattiva **2D/3D** per **Home Assistant**: disegni la casa (muri, stan
 Il drone vero non è compreso: devi accontentarti della simulazione. 🙂
 
 > Progetto personale, nato per divertimento e realizzato in *vibe coding* con Claude. Uso **non commerciale**, nessuna garanzia: leggi `LICENSE` e `AUTORE_E_LICENZA.md`.
-
-## Video
-
-https://github.com/user-attachments/assets/b15119f0-16dd-4e6b-866d-81e55712cb26
 
 
 [![Guarda il video di presentazione su YouTube](https://img.youtube.com/vi/Rem7VIclBIo/hqdefault.jpg)](https://youtu.be/Rem7VIclBIo)
