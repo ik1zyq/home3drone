@@ -24,6 +24,41 @@ Il drone vero non è compreso: devi accontentarti della simulazione. 🙂
 
 📺 **Corso video:** [Home 3Drone - Le guide sintetiche, la playlist completa](https://www.youtube.com/playlist?list=PLHN8pfNsE6WQ)
 
+<table>
+<tr>
+<td width="33%"><a href="https://youtu.be/KZZG5RabZZ0"><img src="https://img.youtube.com/vi/KZZG5RabZZ0/mqdefault.jpg" alt="Video 0"></a><br><sub>Video 0</sub></td>
+<td width="33%"><a href="https://youtu.be/MSpsyuwfw-s"><img src="https://img.youtube.com/vi/MSpsyuwfw-s/mqdefault.jpg" alt="Video 1"></a><br><sub>Video 1</sub></td>
+<td width="33%"><a href="https://youtu.be/h780vPeQ3AI"><img src="https://img.youtube.com/vi/h780vPeQ3AI/mqdefault.jpg" alt="Video 2"></a><br><sub>Video 2</sub></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://youtu.be/aUU1l3pW3vI"><img src="https://img.youtube.com/vi/aUU1l3pW3vI/mqdefault.jpg" alt="Video 3"></a><br><sub>Video 3</sub></td>
+<td width="33%"><a href="https://youtu.be/Wa5vPRg0VgE"><img src="https://img.youtube.com/vi/Wa5vPRg0VgE/mqdefault.jpg" alt="Video 4"></a><br><sub>Video 4</sub></td>
+<td width="33%"><a href="https://youtu.be/q9mUbbV-cRQ"><img src="https://img.youtube.com/vi/q9mUbbV-cRQ/mqdefault.jpg" alt="Video 5"></a><br><sub>Video 5</sub></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://youtu.be/hKHIp_Q-wps"><img src="https://img.youtube.com/vi/hKHIp_Q-wps/mqdefault.jpg" alt="Video 6"></a><br><sub>Video 6</sub></td>
+<td width="33%"><a href="https://youtu.be/8dGiY_tr0cM"><img src="https://img.youtube.com/vi/8dGiY_tr0cM/mqdefault.jpg" alt="Video 7"></a><br><sub>Video 7</sub></td>
+<td width="33%"><a href="https://youtu.be/4XVCAivjjVQ"><img src="https://img.youtube.com/vi/4XVCAivjjVQ/mqdefault.jpg" alt="Video 8"></a><br><sub>Video 8</sub></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://youtu.be/JXdO3-CDT_g"><img src="https://img.youtube.com/vi/JXdO3-CDT_g/mqdefault.jpg" alt="Video 9"></a><br><sub>Video 9</sub></td>
+<td width="33%"><a href="https://youtu.be/hAqQDmMCJcQ"><img src="https://img.youtube.com/vi/hAqQDmMCJcQ/mqdefault.jpg" alt="Video 10"></a><br><sub>Video 10</sub></td>
+<td width="33%"><a href="https://youtu.be/oIKk98G3ILA"><img src="https://img.youtube.com/vi/oIKk98G3ILA/mqdefault.jpg" alt="Video 11"></a><br><sub>Video 11</sub></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://youtu.be/RL7zyI95GIY"><img src="https://img.youtube.com/vi/RL7zyI95GIY/mqdefault.jpg" alt="Video 12"></a><br><sub>Video 12</sub></td>
+<td width="33%"><a href="https://youtu.be/N-BJNNVZa6E"><img src="https://img.youtube.com/vi/N-BJNNVZa6E/mqdefault.jpg" alt="Video 13"></a><br><sub>Video 13</sub></td>
+<td width="33%"><a href="https://youtu.be/AfHoC2GXFTw"><img src="https://img.youtube.com/vi/AfHoC2GXFTw/mqdefault.jpg" alt="Video 14"></a><br><sub>Video 14</sub></td>
+</tr>
+<tr>
+<td width="33%"><a href="https://youtu.be/mLFuQntlRjI"><img src="https://img.youtube.com/vi/mLFuQntlRjI/mqdefault.jpg" alt="Video 15"></a><br><sub>Video 15</sub></td>
+<td width="33%"><a href="https://youtu.be/0-g_P6TLsWQ"><img src="https://img.youtube.com/vi/0-g_P6TLsWQ/mqdefault.jpg" alt="Video 16"></a><br><sub>Video 16</sub></td>
+<td width="33%"><a href="https://youtu.be/r-vSR_BnROE"><img src="https://img.youtube.com/vi/r-vSR_BnROE/mqdefault.jpg" alt="Video 17"></a><br><sub>Video 17</sub></td>
+</tr>
+</table>
+
+📺 **Corso video:** [Home 3Drone - Le guide sintetiche, la playlist completa](https://www.youtube.com/playlist?list=PLHN8pfNsE6WQ)
+
 ## Perché
 
 Per tenere sotto controllo le cose che contano, le interfacce testuali e semigrafiche non mi bastavano mai e finivano per riempire il tablet di roba, fino a non sapere più dove guardare.
