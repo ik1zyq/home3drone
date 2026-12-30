@@ -19,6 +19,7 @@ Il drone vero non è compreso: devi accontentarti della simulazione. 🙂
 
 > Progetto personale, nato per divertimento e realizzato in *vibe coding* con Claude. Uso **non commerciale**, nessuna garanzia: leggi `LICENSE` e `AUTORE_E_LICENZA.md`.
 
+⭐ Se Home3Drone ti è utile, metti una stella a questo progetto con il pulsante **Star** in alto a destra: costa un clic e mi aiuta a farlo conoscere. Serve un account GitHub gratuito.
 
 [![Guarda il video di presentazione su YouTube](https://img.youtube.com/vi/Rem7VIclBIo/hqdefault.jpg)](https://youtu.be/Rem7VIclBIo)
 
@@ -199,6 +200,8 @@ Il manuale d'uso completo è il file `Home3Drone_Manuale_d_uso.pdf` (anche dentr
 ❤️ Home3Drone è gratuito. Il progetto è stato realizzato per la comunità, con lo spirito di apprendere, costruire e condividere con il prossimo.
 
 Sentiti libero di supportare lo sviluppatore abbonandoti al suo canale YouTube: https://www.youtube.com/channel/UCjcRwyrW7FgjIZdhUF6n3ng/join — o in qualunque altro modo ritieni opportuno. È un modo per dirmi «grazie» e non è una condizione per usare il progetto.
+
+⭐ Se Home3Drone ti è utile, metti una stella a questo progetto con il pulsante **Star** in alto a destra: costa un clic e mi aiuta a farlo conoscere. Serve un account GitHub gratuito.
 
 ## Licenza
 Licenza Home3Drone per uso non commerciale (`LICENSE`, italiano con traduzione inglese). Crediti delle librerie in `THIRD_PARTY_NOTICES.md`. Autore: Roberto Bonetto, IK1ZYQ.
