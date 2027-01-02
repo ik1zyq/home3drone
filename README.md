@@ -1,3 +1,5 @@
+<p align="center">🇮🇹 Italiano · 🇬🇧 <a href="README_EN.md">English</a></p>
+
 <p align="center"><img src="assets/logo.png" alt="Home3Drone" width="420"></p>
 
 <h1 align="center">Home3Drone</h1>
@@ -161,6 +163,7 @@ Da sapere, perché è una funzione **sperimentale**:
 - Dispositivi collegati alle entità di Home Assistant: luci, sensori, telecamere, serrature, speaker, fotovoltaico e batteria, display, antifurto e altro.
 - Live: stati in tempo reale, doppio tocco per comandare, meteo, sole e luna reali, volo del drone che segue gli allarmi e tour in casa (anche in demo).
 - **Mappa della rete Zigbee (ZHA), funzione sperimentale**: collegamenti tra router, coordinator e sensori, con la qualità del segnale (LQI), in 2D e in 3D. Tocca un collegamento per i dettagli. Serve ZHA e un utente amministratore; senza ZHA la funzione resta nascosta.
+- **Italiano e inglese**: interfaccia, guida in linea e manuale in entrambe le lingue.
 
 ## Requisiti
 
