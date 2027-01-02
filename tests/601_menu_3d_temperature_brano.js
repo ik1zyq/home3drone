@@ -1,0 +1,25 @@
+// v.1.1.1069 - menu 3D: interruttori «Temperature» e «Brano in riproduzione» sotto il nome della stanza
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const ctx=await b.newContext({viewport:{width:1100,height:800}});const pg=await ctx.newPage();let ko=0;const t=(c,m)=>{console.log((c?'OK ':'FAIL ')+m);if(!c)ko=1};const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+ await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+ const S0={v:1,walls:[{id:'a',x1:0,y1:0,x2:800,y2:0,t:20},{id:'b',x1:800,y1:0,x2:800,y2:600,t:20},{id:'c',x1:800,y1:600,x2:0,y2:600,t:20},{id:'d',x1:0,y1:600,x2:0,y2:0,t:20}],openings:[],rooms:[{id:'r1',name:'Salotto',nf:1,pts:[{x:20,y:20},{x:780,y:20},{x:780,y:580},{x:20,y:580}]}],devs:[]};
+ await pg.addInitScript(s=>{if(!sessionStorage.getItem('i')){sessionStorage.setItem('i','1');localStorage.clear();localStorage.setItem('pianta-v1',JSON.stringify(s))}},S0);
+ const url='file:///mnt/user-data/outputs/'+(process.env.H||'index.html');
+ await pg.goto(url);await pg.waitForTimeout(1000);
+ await pg.addScriptTag({path:'/mnt/user-data/outputs/three.min.js'});
+ await pg.evaluate(()=>{window.roomTempTxt=()=>'21,5°';window.roomSpkTxt=()=>'\u266a Prova';window.__rt=[];const o=window.rnTex;window.rnTex=function(a,b,c,d){window.__rt.push([a,c,d]);return o.apply(this,arguments)};if(liveMode)toggleLive()});
+ await pg.click('#b3 button[data-m="3d"]');await pg.waitForTimeout(1500);
+ const last=async()=>pg.evaluate(()=>{const l=window.__rt;return l.length?l[l.length-1]:null});
+ const btn=async()=>pg.evaluate(()=>['rnsw','rntsw','rnssw'].map(i=>{const e=document.getElementById(i);return e?e.textContent+(e.classList.contains('on')?':on':':off'):'-'}).join('|'));
+ t(await btn()==='Nomi stanze:on|Temperature:on|Brano in riproduzione:on','menu 3D: tre interruttori accesi ('+await btn()+')');
+ let l=await last();t(l&&l[0]==='Salotto'&&l[1]==='21,5°'&&l[2].includes('Prova'),'Edit 3D: nome, temperatura e brano sotto il nome');
+ await pg.evaluate(()=>{window.__rt.length=0;document.getElementById('rntsw').click()});await pg.waitForTimeout(500);
+ l=await last();t(l&&l[1]===''&&l[2].includes('Prova'),'Temperature spento: resta il brano');
+ await pg.evaluate(()=>{window.__rt.length=0;document.getElementById('rnssw').click()});await pg.waitForTimeout(500);
+ l=await last();t(l&&l[0]==='Salotto'&&l[1]===''&&l[2]==='','Brano spento: resta solo il nome');
+ await pg.evaluate(()=>{window.__rt.length=0;document.getElementById('rntsw').click()});await pg.waitForTimeout(500);
+ l=await last();t(l&&l[1]==='21,5°'&&l[2]==='','Temperature riacceso, brano spento');
+ t(await pg.evaluate(()=>localStorage.getItem('home3drone.temp3d')==='1'&&localStorage.getItem('home3drone.brano3d')==='0'),'le scelte sono salvate sul dispositivo');
+ const p2=await ctx.newPage();await p2.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});await p2.goto(url);await p2.waitForTimeout(1000);
+ t(await p2.evaluate(()=>RN3.t===true&&RN3.s===false),'riaprendo l\'app le scelte si ricordano');
+ t(!errs.length,'nessun errore JS '+errs.join('|'));await b.close();process.exit(ko)})();

@@ -1,0 +1,27 @@
+// v.1.1.1064 - menu galleggiante 2D: interruttori «Temperature» e «Brano in riproduzione» sotto il nome della stanza
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const ctx=await b.newContext({viewport:{width:1300,height:900}});const pg=await ctx.newPage();const logs=[];pg.on('pageerror',e=>logs.push(e.message));
+ await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+ await pg.addInitScript(()=>{try{if(!sessionStorage.getItem('pv')){localStorage.clear();sessionStorage.setItem('pv','1')}}catch(e){}});
+ const url='file:///mnt/user-data/outputs/'+(process.env.H||'index.html');
+ await pg.goto(url);await pg.waitForTimeout(1200);
+ let ko=0;const t=(c,m)=>{console.log((c?'OK ':'FAIL ')+m);if(!c)ko++};
+ await pg.evaluate(()=>{if(liveMode)toggleLive();S.walls=[];S.openings=[];S.devs=[];S.rooms=[{id:'r1',name:'Salotto',pts:[{x:0,y:0},{x:500,y:0},{x:500,y:400},{x:0,y:400}],sg:1}];roomTempTxt=()=>'21,5°';roomSpkTxt=()=>'\u266a Prova brano';render()});
+ const has=async(x)=>pg.evaluate(x=>svg.innerHTML.includes(x),x);
+ const btn=async()=>pg.evaluate(()=>[...document.querySelectorAll('#vm2 button')].map(x=>x.textContent+(x.classList.contains('on')?':on':':off')).join('|'));
+ t(await btn()==='Nomi stanze:on|Temperature:on|Brano in riproduzione:on','menu 2D: tre interruttori, tutti accesi ('+await btn()+')');
+ t(await has('21,5°')&&await has('Prova brano'),'Edit 2D: temperatura e brano sotto il nome');
+ await pg.click('#vg2');await pg.click('#vm2 button[data-k=t]');await pg.waitForTimeout(150);
+ t(!(await has('21,5°')),'Temperature spento: sparisce in Edit 2D');
+ await pg.evaluate(()=>{toggleLive()});await pg.waitForTimeout(300);
+ t(await has('Prova brano'),'Live 2D: brano in riproduzione sotto il nome');
+ t(!(await has('21,5°')),'Live 2D: con Temperature spento la temperatura non c\'è');
+ await pg.evaluate(()=>{document.querySelector('#vm2 button[data-k=s]').click()});await pg.waitForTimeout(150);
+ t(!(await has('Prova brano')),'Brano spento: sparisce in Live 2D');
+ t(await has('Salotto'),'il nome resta');
+ await pg.evaluate(()=>{document.querySelector('#vm2 button[data-k=t]').click()});await pg.waitForTimeout(150);
+ t(await has('21,5°')&&!(await has('Prova brano')),'Temperature riacceso, brano ancora spento');
+ t(await pg.evaluate(()=>localStorage.getItem('home3drone.temp2d')==='1'&&localStorage.getItem('home3drone.brano2d')==='0'),'le scelte sono salvate sul dispositivo');
+ const p2=await ctx.newPage();await p2.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});await p2.goto(url);await p2.waitForTimeout(1200);
+ t(await p2.evaluate(()=>RN2.t===true&&RN2.s===false),'aprendo di nuovo l\'app le scelte si ricordano');
+ t(!logs.length,'nessun errore JS '+logs.join('|'));await b.close();process.exit(ko?1:0)})();

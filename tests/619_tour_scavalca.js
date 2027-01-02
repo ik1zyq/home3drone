@@ -1,0 +1,21 @@
+// v.1.6.0 - tour a piedi: dove il percorso attraversa auto, batteria, cespuglio o un cancello chiuso, il tratto si divide e l'occhio sale e scende (dati inventati)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader']});let ko=0;const t=(c,m)=>{console.log((c?'OK ':'FAIL ')+m);if(!c)ko++};
+const pg=await b.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file:///mnt/user-data/outputs/index.html?edit');await pg.waitForTimeout(900);
+await pg.addScriptTag({path:'/mnt/user-data/outputs/three.min.js'}).catch(()=>{});
+await pg.click('text=3D').catch(()=>{});await pg.waitForTimeout(1500);
+const r=await pg.evaluate(()=>{const o={};S.walls.length=0;S.openings.length=0;S.devs.length=0;
+ S.devs.push({id:'c',type:'auto',x:500,y:0,rot:0,bw:460,bd:180,h:145});
+ o.auto=tourHopSplit(0,{x:0,y:0},{x:1000,y:0}).map(q=>q.hop||0);o.mancata=tourHopSplit(0,{x:0,y:300},{x:1000,y:300}).length;
+ S.devs.length=0;S.walls.push({id:'w1',x1:500,y1:-600,x2:500,y2:600,t:20});S.openings.push({id:'g1',type:'c',w:'w1',f:.5,wd:150,eid:'cover.a',h:160});
+ window.liveInfo=()=>({on:false});o.chiuso=tourHopSplit(0,{x:0,y:0},{x:1000,y:0}).map(q=>q.hop||0);
+ window.liveInfo=()=>({on:true});o.aperto=tourHopSplit(0,{x:0,y:0},{x:1000,y:0}).length;
+ const e=k=>{TOUR.ez=undefined;tourFl({k:'w',fi:0,hop:145,a:{},b:{}},k);return Math.round(TOUR.ez-fwBase(0))};o.occhio=[0,.5,1].map(e);const pt=k=>{TOUR.pitch=0;TOUR.ez=undefined;tourFl({k:'w',fi:0,hop:145,a:{},b:{}},k);return +TOUR.pitch.toFixed(2)};o.pitch=[0,.5,1].map(pt);TOUR.pitch=0;tourFl({k:'w',fi:0,a:{},b:{}},.5);o.pitchNoHop=TOUR.pitch;return o});
+t(r.auto.length===3&&r.auto[0]===0&&r.auto[1]===145&&r.auto[2]===0,'auto: cammina, scavalca (145 cm), cammina');
+t(r.mancata===1,'auto non sul percorso: nessuna divisione');
+t(r.chiuso.length===3&&r.chiuso[1]===160,'cancello chiuso: scavalca (160 cm)');
+t(r.aperto===1,'cancello aperto: passa normalmente');
+t(r.occhio[0]===0&&r.occhio[1]===145&&r.occhio[2]===0,'occhio: sale e riscende '+r.occhio.join('/'));
+t(r.pitch[0]===0&&r.pitch[1]===.3&&r.pitch[2]===0&&r.pitchNoHop===0,'sguardo: si abbassa (0,3 rad) sopra l\'ostacolo e torna dritto '+r.pitch.join('/'));t(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(ko?1:0)})();

@@ -1,0 +1,25 @@
+// v.1.6.0 - tour a piedi: aggira auto/alberi, cancello chiuso = muro, e se non c'è altra strada non attraversa i muri (dati inventati)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let ko=0;const t=(c,m)=>{console.log((c?'OK ':'FAIL ')+m);if(!c)ko++};
+const pg=await b.newPage();const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file:///mnt/user-data/outputs/index.html?edit');await pg.waitForTimeout(900);
+const r=await pg.evaluate(()=>{const o={};const reset=()=>{S.walls.length=0;S.openings.length=0;S.devs.length=0};
+ const inCar=(P,a)=>{let n=0;const pts=[a,...P];for(let i=1;i<pts.length;i++)for(let k=0;k<=30;k++){const x=pts[i-1].x+(pts[i].x-pts[i-1].x)*k/30,y=pts[i-1].y+(pts[i].y-pts[i-1].y)*k/30;if(Math.abs(x-500)<230&&Math.abs(y)<90)n++}return n};
+ const walls=(P,a)=>{let n=0;const pts=[a,...P];for(let i=1;i<pts.length;i++)if(tourHit(0,pts[i-1],pts[i]))n++;return n};
+ reset();S.walls.push({id:'w',x1:-200,y1:900,x2:1200,y2:900,t:20});S.devs.push({id:'c',type:'auto',x:500,y:0,rot:0,bw:460,bd:180});
+ let a={x:0,y:0},P=tourPath(0,a,{x:1000,y:0});o.auto=inCar(P,a);
+ reset();S.walls.push({id:'t',x1:-200,y1:-600,x2:1200,y2:-600,t:20},{id:'u',x1:-200,y1:600,x2:1200,y2:600,t:20},{id:'l',x1:-200,y1:-600,x2:-200,y2:600,t:20},{id:'r',x1:1200,y1:-600,x2:1200,y2:600,t:20},{id:'m',x1:500,y1:-600,x2:500,y2:600,t:20});
+ S.openings.push({id:'g',type:'c',w:'m',f:.5,wd:150});S.devs.push({id:'c',type:'auto',x:500,y:0,rot:90,bw:400,bd:200});
+ a={x:0,y:300};P=tourPath(0,a,{x:1000,y:300});o.muriAutoBloccaGate=walls(P,a);
+ S.devs.length=0;S.openings.length=0;S.openings.push({id:'g1',type:'c',w:'m',f:.5,wd:150,eid:'cover.a'},{id:'g2',type:'c',w:'m',f:.5,wd:150,eid:'cover.b'});
+ S.openings.length=0;S.walls.length=0;S.walls.push({id:'w1',x1:500,y1:-5000,x2:500,y2:5000,t:20});
+ S.openings.push({id:'g1',type:'c',w:'w1',f:.5,wd:150,eid:'cover.a'},{id:'g2',type:'c',w:'w1',f:.8,wd:150,eid:'cover.b'});
+ const st={g1:false,g2:true};window.liveInfo=x=>({on:st[x.id]});
+ const cross=P=>{const pts=[{x:0,y:0},...P];for(let i=1;i<pts.length;i++){const p=pts[i-1],c=pts[i];if((p.x-500)*(c.x-500)<0)return Math.round(p.y+(500-p.x)/(c.x-p.x)*(c.y-p.y))}return null};
+ o.gChiuso=cross(tourPath(0,{x:0,y:0},{x:1000,y:0}));st.g1=true;o.gAperto=cross(tourPath(0,{x:0,y:0},{x:1000,y:0}));return o});
+t(r.auto===0,'l\'auto in mezzo al percorso viene aggirata');
+t(r.muriAutoBloccaGate===0,'auto che chiude l\'unico varco: il percorso non attraversa i muri');
+t(r.gChiuso>2000,'cancello chiuso: passa dall\'altro cancello aperto (y='+r.gChiuso+')');
+t(r.gAperto===0,'cancello aperto: passa da lì (y='+r.gAperto+')');
+t(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(ko?1:0)})();

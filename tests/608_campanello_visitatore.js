@@ -1,0 +1,24 @@
+// v.1.4.0: campanello: rilevamento «Visitatore» (prima «Suonato») prima di «Movimento»; scritta lampeggiante VISITATORE in 2D e 3D
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});let ko=0;const ck=(c,m)=>{console.log((c?'OK ':'KO ')+m);if(!c)ko=1};
+const S={v:1,floors:[{id:'p0',name:'Terra',elev:0}],walls:[{id:'a',x1:0,y1:0,x2:800,y2:0,t:20},{id:'b',x1:800,y1:0,x2:800,y2:600,t:20},{id:'c',x1:800,y1:600,x2:0,y2:600,t:20},{id:'d',x1:0,y1:600,x2:0,y2:0,t:20}],openings:[],rooms:[{id:'r1',name:'Ingresso',nf:1,pts:[{x:20,y:20},{x:780,y:20},{x:780,y:580},{x:20,y:580}]}],devs:[{id:'c1',type:'cam',bell:true,x:400,y:300,h:130,name:'Campanello prova',det:{b:'binary_sensor.prova_visitatore'},dfw:{b:true}},{id:'c2',type:'cam',x:200,y:300,h:250,name:'Cam prova',det:{m:'binary_sensor.prova_mov'}}]};
+const pg=await b.newPage({viewport:{width:1100,height:700}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(s=>{if(!sessionStorage.i){sessionStorage.i=1;localStorage.clear();localStorage.setItem('pianta-v1',JSON.stringify(s))}},S);
+await pg.goto('file://'+(process.env.H0||'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(1200);await pg.addScriptTag({path:'/mnt/user-data/outputs/three.min.js'});
+const R=await pg.evaluate(async()=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),o={};
+ o.ordine=CK.join(',');o.nome=CN.b;
+ if(!liveMode)toggleLive();sel={k:'g',id:'c1'};ms=[];toggleLive();panel();o.pannello=[...document.getElementById('pn').querySelectorAll('button')].map(x=>x.textContent.trim()).filter(t=>['Persona','Veicolo','Animale','Visitatore','Movimento','Suonato'].includes(t)).join(',');o.etichette=(document.getElementById('pn').innerText.match(/Visitatore|Suonato/g)||[]).join(',');
+ toggleLive();sel=null;render();
+ const st={'binary_sensor.prova_visitatore':{state:'off',attributes:{}},'binary_sensor.prova_mov':{state:'off',attributes:{}}};window.haConn=()=>({states:st,callService:()=>Promise.resolve()});FZ.t=0;
+ o.prima=(document.getElementById('svg').innerHTML.match(/VISITATORE/g)||[]).length;
+ st['binary_sensor.prova_visitatore'].state='on';render();o.dopo2d=(document.getElementById('svg').innerHTML.match(/VISITATORE/g)||[]).length;o.anim2d=/VISITATORE<animate/.test(document.getElementById('svg').innerHTML);o.nomeSimbolo=/>Visitatore</.test(document.getElementById('svg').innerHTML);
+ st['binary_sensor.prova_mov'].state='on';render();o.misto=(document.getElementById('svg').innerHTML.match(/>Movimento</g)||[]).length;st['binary_sensor.prova_mov'].state='off';
+ toggle3D();await w(2500);await w(800);o.dopo3d=document.querySelector('#vsl .vsx')?document.querySelector('#vsl .vsx').textContent:null;o.n3d=document.querySelectorAll('#vsl .vsx').length;
+ st['binary_sensor.prova_visitatore'].state='off';await w(700);o.spenta3d=!document.getElementById('vsl');return o});
+console.log(JSON.stringify(R));
+ck(R.ordine==='p,v,a,b,m','ordine dei rilevamenti: visitatore prima di movimento');ck(R.nome==='Visitatore','nome «Visitatore»');
+ck(R.pannello==='Persona,Veicolo,Animale,Visitatore,Movimento'||/Visitatore/.test(R.etichette),'pannello: Visitatore, mai Suonato ('+R.pannello+' | '+R.etichette+')');ck(!/Suonato/.test(R.etichette),'nessun «Suonato» nel pannello');
+ck(R.prima===0,'2D: nessuna scritta a campanello a riposo');ck(R.dopo2d===1&&R.anim2d,'2D: scritta VISITATORE lampeggiante quando suona');ck(!R.nomeSimbolo,'2D: niente nome ripetuto sotto la campana');
+ck(R.misto===1,'2D: con movimento attivo il nome «Movimento» resta');ck(R.dopo3d==='VISITATORE'&&R.n3d===1,'3D: scritta VISITATORE sopra il campanello');ck(R.spenta3d,'3D: sparisce quando smette');
+ck(errs.length===0,'nessun errore '+errs);await b.close();process.exit(ko)})();

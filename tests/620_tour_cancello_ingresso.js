@@ -1,0 +1,28 @@
+// v.1.6.0 - tour reale: cancello d'ingresso chiuso (stato noto) = lo si scavalca; aperto o sconosciuto = come prima; demo = si apre da solo (dati inventati)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let ko=0;const t=(c,m)=>{console.log((c?'OK ':'FAIL ')+m);if(!c)ko++};
+const pg=await b.newPage({viewport:{width:1100,height:800}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{try{localStorage.clear()}catch(e){}});
+await pg.goto('file:///mnt/user-data/outputs/index.html');await pg.waitForTimeout(1200);
+if(await pg.evaluate(()=>liveMode))await pg.evaluate(()=>toggleLive());
+const o=await pg.evaluate(()=>{const o={};
+  const R=(id,n,pts)=>({id,name:n,rc:1,pts:pts.map(([x,y])=>({x,y}))}),W=(id,a,b,c,d,k)=>({id,x1:a,y1:b,x2:c,y2:d,t:20,...(k?{kind:'fence',t:10}:{})});
+  S.walls=[W('t',0,0,800,0),W('r',800,0,800,600),W('b',800,600,0,600),W('l',0,600,0,0),W('m1',400,300,400,600),W('m2',0,300,400,300),W('m3',400,300,800,300),W('f',-300,-900,500,-900,1)];
+  S.rooms=[R('A','Ingresso',[[0,300],[400,300],[400,600],[0,600]]),R('B','Salotto',[[400,300],[800,300],[800,600],[400,600]]),R('C','Cucina',[[0,0],[400,0],[400,300],[0,300]]),R('D','Bagno',[[400,0],[800,0],[800,300],[400,300]])];
+  S.openings=[{id:'o1',w:'b',f:.75,wd:90,type:'d',dk:'e'},{id:'o2',w:'m1',f:.5,wd:80,type:'d'},{id:'o3',w:'m2',f:.5,wd:80,type:'d'},{id:'o4',w:'m3',f:.5,wd:80,type:'d'},{id:'o5',w:'r',f:.5,wd:90,type:'d',dk:'e'},{id:'g1',w:'f',f:.5,wd:300,type:'c',h:230,eid:'cover.cancello'}];
+  S.devs=[{id:'a1',type:'arr',ak:'divano',x:600,y:450},{id:'l1',type:'luce',x:200,y:100}];
+  const e=tourEntrance(),sum=pl=>({hops:pl.segs.filter(s=>s.hop).map(s=>s.hop),open:pl.segs.some(s=>s.open&&s.open.id==='g1'),wait:pl.segs.some(s=>s.wait===3000)});
+  window.liveInfo=()=>({on:false});o.chiuso=sum(tourPlan(e.fi,e.d));
+  const hs=tourPlan(e.fi,e.d).segs.find(s=>s.hop),gp=tourWallPt(FD(0),S.openings[5]);const dx=hs.b.x-hs.a.x,dy=hs.b.y-hs.a.y,u=Math.max(0,Math.min(1,((gp.x-hs.a.x)*dx+(gp.y-hs.a.y)*dy)/(dx*dx+dy*dy||1)));o.hopSuGate=Math.hypot(hs.a.x+dx*u-gp.x,hs.a.y+dy*u-gp.y)<15&&u>.2&&u<.8;
+  window.liveInfo=()=>({on:true});o.aperto=sum(tourPlan(e.fi,e.d));
+  window.liveInfo=()=>null;o.sconosciuto=sum(tourPlan(e.fi,e.d));
+  window.liveInfo=()=>({on:false});TOURDM=true;o.demo=sum(tourPlan(e.fi,e.d));TOURDM=false;
+  return o});
+t(o.chiuso.hops.length===2&&o.chiuso.hops.every(h=>h===230),'cancello chiuso: due scavalcamenti di 230 cm (andata e ritorno)');
+t(o.hopSuGate===true,'lo scavalcamento è centrato sul cancello');
+t(!o.chiuso.open&&!o.chiuso.wait,'cancello chiuso: non si apre da solo e non aspetta');
+t(o.aperto.hops.length===0&&o.aperto.open,'cancello aperto: come prima (nessun scavalcamento)');
+t(o.sconosciuto.hops.length===0&&o.sconosciuto.open,'stato sconosciuto: come prima');
+t(o.demo.hops.length===0&&o.demo.open,'demo: il cancello si apre da solo, nessun scavalcamento');
+t(!errs.length,'nessun errore '+errs.join('|'));await b.close();process.exit(ko?1:0)})();

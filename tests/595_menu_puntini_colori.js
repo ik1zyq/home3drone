@@ -1,0 +1,28 @@
+// v.1.1.1059 - menu «⋯» (Copia, Incolla, Predefinito) su tutte le righe colore: Colori default e proprietà elementi
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const pg=await (await b.newContext({viewport:{width:1300,height:900}})).newPage();const logs=[];pg.on('pageerror',e=>logs.push(e.message));
+ await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+ await pg.addInitScript(()=>{try{localStorage.clear()}catch(e){}});
+ await pg.goto('file://'+(process.env.H?'/mnt/user-data/outputs/'+process.env.H:'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(1200);
+ await pg.evaluate(()=>{if(liveMode)toggleLive();S.walls=[{id:'w1',x1:0,y1:0,x2:600,y2:0,t:20}];S.openings=[{id:'o1',w:'w1',f:.5,wd:90,type:'d',col:'#112233'}];sel=null;setTool('colori')});
+ let ko=0;const t=(c,m)=>{console.log((c?'OK ':'FAIL ')+m);if(!c)ko++};
+ const q=s=>pg.evaluate(s);
+ t(await q(()=>!document.querySelector('#pn .hxp')&&![...document.querySelectorAll('#pn button')].some(x=>x.textContent==='Copia'||x.textContent==='Incolla')),'Colori default: niente più Copia/Incolla in vista');
+ t(await q(()=>document.querySelectorAll('#pn .gr1 .gm').length>=6),'Colori default: ogni riga colore ha «⋯»');
+ await pg.evaluate(()=>{LASTCOL='';lastColSet('#123456')});
+ await pg.click('#pn .gr1 .gm');await pg.waitForTimeout(150);
+ t(await q(()=>[...document.querySelectorAll('#gmenu button')].map(x=>x.textContent).join()==='Copia,Incolla,Predefinito'),'menu: Copia, Incolla, Predefinito');
+ await pg.click('#gmenu button:nth-child(2)');await pg.waitForTimeout(200);
+ t(await q(()=>S.site&&S.site.dw==='#123456'),'Incolla applica l\'ultimo colore a Muri (3D)');
+ await pg.click('#pn .gr1 .gm');await pg.click('#gmenu button:nth-child(3)');await pg.waitForTimeout(200);
+ t(await q(()=>!S.site||S.site.dw===undefined),'Predefinito toglie il colore');
+ await pg.evaluate(()=>{sel={k:'o',id:'o1'};setTool('sel');panel();});await pg.waitForTimeout(200);
+ t(await q(()=>{const m=document.querySelector('#pn .hxm');return !!m&&!document.querySelector('#pn .hxp')}),'proprietà porta: «⋯» al posto di Copia/Incolla');
+ await pg.click('#pn .pn-sh:has-text("Aspetto")');await pg.waitForTimeout(250);await pg.evaluate(()=>{lastColSet('#abcdef')});
+ await pg.click('#pn .hxm');await pg.waitForTimeout(150);
+ t(await q(()=>[...document.querySelectorAll('#gmenu button')].map(x=>x.textContent).join()==='Copia,Incolla'),'proprietà: menu Copia, Incolla');
+ await pg.click('#gmenu button:nth-child(2)');await pg.waitForTimeout(250);
+ t(await q(()=>S.openings[0].col==='#abcdef'),'Incolla cambia il colore della porta');
+ await pg.click('#pn .hxm');await pg.waitForTimeout(100);await pg.mouse.click(5,5);await pg.waitForTimeout(150);
+ t(await q(()=>!document.getElementById('gmenu')),'clic fuori chiude il menu');
+ t(!logs.length,'nessun errore JS '+logs.join('|'));await b.close();process.exit(ko?1:0)})();
