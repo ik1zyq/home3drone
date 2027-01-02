@@ -1,0 +1,32 @@
+// v.1.1.1020 - prese, interruttori e altri dispositivi con entità switch: in Live il doppio tocco chiede conferma (casella «Chiedi conferma», di partenza accesa); le luci no
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const pg=await b.newPage({viewport:{width:1000,height:700}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file://'+(process.env.H||'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(900);let ko=0;const t=(c,m)=>{console.log((c?'OK ':'KO ')+m);if(!c)ko=1};
+const r=await pg.evaluate(async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms));const calls=[];
+ const st={'switch.p':{state:'on',attributes:{friendly_name:'Schuko 1'}},'switch.i':{state:'off',attributes:{}},'switch.a':{state:'off',attributes:{}},'light.l':{state:'off',attributes:{}}};
+ window.haConn=()=>({states:st,callService(d,s,x){calls.push(d+'.'+s+':'+x.entity_id);return Promise.resolve()},callWS(){return Promise.resolve([])}});
+ S.walls=[{id:'w',x1:0,y1:0,x2:600,y2:0,t:20,h:270}];
+ S.devs=[{id:'p',type:'presa',x:100,y:12,h:30,eid:'switch.p',name:'Schuko'},{id:'i',type:'int',x:200,y:12,h:110,eid:'switch.i'},{id:'a',type:'arr',ak:'bagno',av:'t',x:300,y:200,rot:0,eid:'switch.a'},{id:'l',type:'luce',x:400,y:100,h:230,eid:'light.l'},{id:'n',type:'presa',x:500,y:12,h:30,eid:'switch.p',nc:1}];
+ if(!liveMode)toggleLive();
+ const dbl=g=>{DT.id=null;liveTap(g);liveTap(g)};
+ const dlg=()=>{const p=document.querySelector('body > div[style*="inset: 0px"] p');return p?p.textContent:null};
+ dbl(S.devs[0]);o.p=[dlg(),calls.length];{const b=document.querySelector('body > div[style*="inset: 0px"] p b'),l2=b.parentNode.nextSibling;o.col=[getComputedStyle(b).color,parseFloat(getComputedStyle(l2).fontSize),parseFloat(getComputedStyle(b.parentNode).fontSize)]}
+ const bt=[...document.querySelectorAll('body > div[style*="inset: 0px"] button')];o.btns=bt.map(x=>x.textContent);
+ bt.find(x=>/Sì/.test(x.textContent)).click();o.pOk=calls.slice();
+ calls.length=0;dbl(S.devs[1]);o.i=[dlg(),calls.length];[...document.querySelectorAll('body > div[style*="inset: 0px"] button')].find(x=>/Annulla|No/.test(x.textContent)||true);document.querySelectorAll('body > div[style*="inset: 0px"]').forEach(x=>x.remove());o.iAnn=calls.length;
+ calls.length=0;dbl(S.devs[2]);o.a=[dlg(),calls.length];document.querySelectorAll('body > div[style*="inset: 0px"]').forEach(x=>x.remove());
+ calls.length=0;dbl(S.devs[3]);o.l=[dlg(),calls.slice()];
+ calls.length=0;dbl(S.devs[4]);o.n=[dlg(),calls.slice()];
+ toggleLive();sel={k:'g',id:'p'};panel();await w(200);const pn=document.getElementById('pn');o.campo=/Chiedi conferma prima di accendere/.test(pn.innerText);o.chk=(pn.querySelector('input[onchange*="setNc"]')||{}).checked;
+ const li=pn.innerText.indexOf('ID/entit'),ci=pn.innerText.indexOf('Chiedi conferma');o.ordine=li>=0&&ci>li;
+ setNc(false);o.nc=S.devs[0].nc;sel={k:'g',id:'l'};panel();await w(200);o.campoLuce=/Chiedi conferma prima di accendere/.test(document.getElementById('pn').innerText);
+ sel={k:'g',id:'a'};panel();await w(200);o.campoArr=/Chiedi conferma prima di accendere/.test(document.getElementById('pn').innerText);
+ return o});
+t(r.p[0]==='Spegnere «Schuko»?Entità: Schuko 1'&&r.p[1]===0,'presa accesa: chiede con il Nome in pianta su una riga e il nome dell\'entità sulla seconda, senza comandare subito '+JSON.stringify(r.p));
+t(r.col&&r.col[0]==='rgb(90, 180, 255)'&&r.col[1]<r.col[2],'Nome in azzurro e nome entità più piccolo '+JSON.stringify(r.col));
+t(r.btns.some(x=>/Sì, spegni/.test(x)),'pulsante «Sì, spegni» '+JSON.stringify(r.btns));t(r.pOk.length===1&&/switch\.toggle:switch\.p/.test(r.pOk[0]),'dopo il Sì parte il comando '+JSON.stringify(r.pOk));
+t(/Accendere/.test(r.i[0])&&r.i[1]===0&&r.iAnn===0,'interruttore spento: chiede «Accendere…» e annullando non comanda');t(/Accendere/.test(r.a[0])&&r.a[1]===0,'apparecchio con switch: chiede conferma');
+t(r.l[0]===null&&r.l[1].length===1,'luce: nessuna conferma, comando subito '+JSON.stringify(r.l));t(r.n[0]===null&&r.n[1].length===1,'casella tolta: comando subito '+JSON.stringify(r.n));
+t(r.campo&&r.chk===true,'pannello: casella «Chiedi conferma…» accesa di partenza');t(r.ordine,'è sotto il campo ID/entità');t(r.nc===1,'togliendo la casella si salva g.nc');t(!r.campoLuce,'luce: nessun campo');t(r.campoArr,'apparecchio con switch: campo presente');
+t(!errs.length,'nessun errore JS '+errs.join('|'));console.log(JSON.stringify(r));console.log(ko?'KO':'TUTTO OK');await b.close()})();

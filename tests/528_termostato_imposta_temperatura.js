@@ -27,5 +27,5 @@ await dbl('t1');T(!!await pg.$('#lpn'),'Live: doppio clic col mouse sul termosta
 await dbl('r1');T(!!await pg.$('#lpn'),'Live: doppio clic sul termosifone (arredo) apre il pannello');await pg.click('#lpn button[aria-label=Chiudi]');
 await hold('r1');T(!!await pg.$('#lpn'),'Live: tocco lungo sul termosifone apre il pannello');await pg.click('#lpn button[aria-label=Chiudi]');
 await hold('t2');T(!await pg.$('#lpn'),'entità senza impostazione: nessun pannello (avviso)');
-await hold('t3');T(!await pg.$('#lpn'),'termostato su entità non climate: nessun pannello');
+await hold('t3');T(!await pg.$('#lpn button[aria-label=Più]'),'termostato su entità non climate: nessun pannello con + e − (dal 1.1.1047 al tocco lungo si vedono le ultime 24 ore)');await pg.keyboard.press('Escape');
 T(errs.length===0,'nessun errore '+errs);await b.close();process.exit(ko)})();

@@ -1,0 +1,27 @@
+// v.1.1.1009 - presa: campo «Entità potenza (W)», etichetta in watt sopra la presa in 2D e 3D (solo con consumo > 5 W)
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const pg=await b.newPage({viewport:{width:1000,height:700}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file://'+(process.env.H||'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(900);let ko=0;const t=(c,m)=>{console.log((c?'OK ':'KO ')+m);if(!c)ko=1};
+const r=await pg.evaluate(async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms));
+ const st={'switch.schuko':{state:'on',attributes:{}},'sensor.sch_w':{state:'850',attributes:{unit_of_measurement:'W'}}};
+ window.haConn=()=>({states:st,callService(){},callWS(){return Promise.resolve([])}});
+ S.walls=[{id:'w',x1:0,y1:0,x2:600,y2:0,t:20,h:270},{id:'w2',x1:600,y1:0,x2:600,y2:400,t:20,h:270},{id:'w3',x1:600,y1:400,x2:0,y2:400,t:20,h:270},{id:'w4',x1:0,y1:400,x2:0,y2:0,t:20,h:270}];
+ S.devs=[{id:'p',type:'presa',x:150,y:12,h:30,name:'Schuko',eid:'switch.schuko',pwe:'sensor.sch_w'},{id:'q',type:'presa',x:300,y:12,h:30,name:'Senza',eid:'switch.schuko'}];
+ if(liveMode)toggleLive();render();
+ const dots=()=>[...document.querySelectorAll('#svg circle')].map(c=>c.getAttribute('fill')).filter(f=>f==='#e8890c'||f==='#e8590c'||f==='#9aa4b0');
+ const st2=()=>{const x=[...document.querySelectorAll('#svg text')].find(q=>/^850 W$/.test(q.textContent));return x?[x.getAttribute('fill'),x.getAttribute('stroke'),x.getAttribute('paint-order'),!!document.querySelector('#svg rect[rx][fill="#e8890c"]')]:null};
+ const tags=()=>[...document.querySelectorAll('#svg text')].map(x=>x.textContent).filter(x=>/ (W|kW)$/.test(x));
+ o.w850=tags();o.stile=st2();o.dotOn=dots().filter(f=>f==='#e8890c').length;st['switch.schuko']={state:'off',attributes:{}};render();o.dotOff=dots().filter(f=>f==='#e8890c').length;st['switch.schuko']={state:'on',attributes:{}};render();st['sensor.sch_w']={state:'3',attributes:{unit_of_measurement:'W'}};render();o.w3=tags();
+ st['sensor.sch_w']={state:'1,2'.replace(',','.'),attributes:{unit_of_measurement:'kW'}};render();o.kw=tags();
+ st['sensor.sch_w']={state:'12000',attributes:{unit_of_measurement:'W'}};render();o.big=tags();
+ st['sensor.sch_w']={state:'850',attributes:{unit_of_measurement:'W'}};render();
+ sel={k:'g',id:'p'};panel();await w(200);o.campo=/Entità potenza/.test(document.getElementById('pn').innerText);o.eid=/ID\/entit/i.test(document.getElementById('pn').innerText);o.raw=/g\.type|\x27\+/.test(document.getElementById('pn').innerText);o.sopra=/appare sopra la presa/.test(document.getElementById('pn').innerText);
+ sel={k:'g',id:'q'};panel();await w(200);o.campoQ=/Entità potenza/.test(document.getElementById('pn').innerText);
+ toggle3D();await w(2500);fill3();v3.t.set(150,30,12);v3.d=100;draw3();await w(300);o.pwl=(v3.pwl||[]).length;o.vis=(v3.pwl||[]).map(e=>e.sp.visible);v3.d=700;draw3();await w(300);o.far=(v3.pwl||[]).map(e=>e.sp.visible);v3.d=100;draw3();await w(300);o.near2=(v3.pwl||[]).map(e=>e.sp.visible);
+ st['sensor.sch_w']={state:'2',attributes:{unit_of_measurement:'W'}};fill3();draw3();o.pwl2=(v3.pwl||[]).length;return o});
+t(JSON.stringify(r.w850)==='["850 W"]','2D: «850 W» solo sulla presa con entità potenza '+JSON.stringify(r.w850));
+t(r.dotOn===2&&r.dotOff===0,'pallino acceso delle prese arancione come la scritta dei watt (acceso '+r.dotOn+', spento '+r.dotOff+')');t(r.stile&&r.stile[0]==='#e8890c'&&r.stile[1]==='var(--bg)'&&r.stile[2]==='stroke'&&r.stile[3]===false,'2D: stesso stile degli apparecchi (testo #e8890c, contorno sfondo, niente riquadro) '+JSON.stringify(r.stile));t(r.w3.length===0,'2D: sotto i 5 W niente scritta');t(JSON.stringify(r.kw)==='["1200 W"]','kW convertiti in W '+JSON.stringify(r.kw));t(JSON.stringify(r.big)==='["12,0 kW"]','oltre 10000 W si scrive in kW '+JSON.stringify(r.big));
+t(r.campo&&r.campoQ,'pannello presa: campo «Entità potenza»');t(!r.raw&&r.sopra,'pannello: testo «appare sopra la presa» senza codice visibile');t(r.eid,'resta anche il campo ID/entità (switch)');
+t(r.pwl===1&&r.vis[0]===true,'3D: una sola etichetta, visibile da vicino '+r.pwl+' '+JSON.stringify(r.vis));t(r.near2[0]===true&&r.far[0]===false,'3D: da lontano (oltre 6 m) la scritta non si disegna '+JSON.stringify(r.far));t(r.pwl2===0,'3D: presa ferma (2 W) senza etichetta');
+t(!errs.length,'nessun errore JS '+errs.join('|'));console.log(JSON.stringify(r));console.log(ko?'KO':'TUTTO OK');await b.close()})();

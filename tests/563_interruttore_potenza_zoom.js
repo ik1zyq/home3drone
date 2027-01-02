@@ -1,0 +1,24 @@
+// v.1.1.1016 - interruttore con «Entità potenza (W)» (2D e 3D); scritta dei watt in 2D che segue lo zoom come quella del termostato
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const pg=await b.newPage({viewport:{width:1000,height:700}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file://'+(process.env.H||'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(900);let ko=0;const t=(c,m)=>{console.log((c?'OK ':'KO ')+m);if(!c)ko=1};
+const r=await pg.evaluate(async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms));
+ const st={'switch.i':{state:'on',attributes:{}},'sensor.iw':{state:'420',attributes:{unit_of_measurement:'W'}}};
+ window.haConn=()=>({states:st,callService(){},callWS(){return Promise.resolve([])}});
+ S.walls=[{id:'w',x1:0,y1:0,x2:600,y2:0,t:20,h:270},{id:'w2',x1:600,y1:0,x2:600,y2:400,t:20,h:270},{id:'w3',x1:600,y1:400,x2:0,y2:400,t:20,h:270},{id:'w4',x1:0,y1:400,x2:0,y2:0,t:20,h:270}];
+ S.devs=[{id:'i',type:'int',x:150,y:12,h:110,eid:'switch.i',pwe:'sensor.iw'},{id:'r',type:'int',tl:1,x:300,y:12,h:110,eid:'switch.i'},{id:'t',type:'term',x:450,y:12,h:150}];
+ if(liveMode)toggleLive();render();
+ const tag=()=>{const x=[...document.querySelectorAll('#svg text')].find(q=>/420 W/.test(q.textContent));return x?x.getBoundingClientRect().height:0};
+ o.tag=[...document.querySelectorAll('#svg text')].map(x=>x.textContent).filter(x=>/ W$/.test(x));
+ const hs=[];for(const s of[.35,.7,1.4,3,6,12]){view.s=s;render();hs.push(Math.round(tag()))}o.hs=hs;
+ view.s=1;render();
+ sel={k:'g',id:'i'};panel();await w(200);o.campo=/Entità potenza/.test(document.getElementById('pn').innerText);o.sopra=/appare sopra l'interruttore/.test(document.getElementById('pn').innerText);
+ sel={k:'g',id:'r'};panel();await w(200);o.campoR=/Entità potenza/.test(document.getElementById('pn').innerText);
+ toggle3D();await w(2500);fill3();v3.t.set(150,110,12);v3.d=80;draw3();await w(300);o.pwl=(v3.pwl||[]).length;o.vis=(v3.pwl||[]).map(e=>e.sp.visible);return o});
+t(JSON.stringify(r.tag)==='["420 W"]','2D: «420 W» solo sull\'interruttore con entità potenza (non sul telecomando né sul termostato) '+JSON.stringify(r.tag));
+const h=r.hs;t(h[0]>0&&h.every((v,i)=>i===0||v>=h[i-1]),'2D: altezza della scritta sullo schermo non cala con lo zoom, cresce piano '+JSON.stringify(h));
+t(h[0]<=18&&h[1]<=20,'2D: da lontano resta piccola e leggibile (≈11 px) '+h[0]+','+h[1]);t(h[5]<=260,'2D: molto vicino non diventa enorme '+h[5]);
+t(r.campo&&r.sopra,'pannello interruttore: campo con testo «appare sopra l\'interruttore»');t(!r.campoR,'telecomando 4 tasti: nessun campo');
+t(r.pwl===1&&r.vis[0]===true,'3D: etichetta watt sull\'interruttore, da vicino '+r.pwl+' '+JSON.stringify(r.vis));
+t(!errs.length,'nessun errore JS '+errs.join('|'));console.log(JSON.stringify(r));console.log(ko?'KO':'TUTTO OK');await b.close()})();

@@ -39,7 +39,7 @@ await pg.click('#cksw');await pg.waitForTimeout(2200);const mem=await pg.evaluat
 ck(mem.some(m=>/"ck":1/.test(m)),'si ricorda sul dispositivo ('+mem.join('|')+')');
 ck(!pg.errs.length,'nessun errore JS '+pg.errs.join('|'));await pg.close();
 /* parametro indirizzo */
-for(const [q,exp] of [['?orologio=ora',1],['?orologio=data',2],['?orologio=spento',0]]){const p2=await open(q);const x=await st(p2);ck(x&&x.ck===exp&&(exp?x.disp==='flex':x.disp==='none'),q+' → livello '+exp);await p2.close()}
+for(const [q,exp] of [['?clock=time',1],['?clock=date',2],['?clock=off',0]]){const p2=await open(q);const x=await st(p2);ck(x&&x.ck===exp&&(exp?x.disp==='flex':x.disp==='none'),q+' → livello '+exp);await p2.close()}
 /* aspetto della pianta: in Edit si imposta e vale per tutti (S.vista) */
 pg=await open('?edit=1');if(!await pg.isVisible('#cksw')){await pg.evaluate(()=>document.getElementById('vg').click());await pg.waitForTimeout(300)}await pg.click('#cksw');await pg.waitForTimeout(200);await pg.evaluate(()=>{vdefSet();vdefSet()});await pg.waitForTimeout(300);
 const sv=await pg.evaluate(()=>S.vista&&S.vista.ck);ck(sv===1,'Edit: «Imposta come aspetto della pianta» salva l\'orologio (S.vista.ck='+sv+')');await pg.close();

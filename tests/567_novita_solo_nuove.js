@@ -1,0 +1,22 @@
+// v.1.1.1025 - finestra Novità: dopo un aggiornamento mostra solo le versioni nuove dall'ultima vista (max 5); «Tutte le novità» e il pulsante Novità nelle Istruzioni aprono l'elenco completo
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});const pg=await b.newPage({viewport:{width:1000,height:700}});const errs=[];pg.on('pageerror',e=>errs.push(e.message));
+await pg.route('**/*',r=>{const u=r.request().url();u.startsWith('file:')||u.startsWith('data:')?r.continue():r.abort()});
+await pg.addInitScript(()=>{localStorage.clear()});await pg.goto('file://'+(process.env.H||'/mnt/user-data/outputs/index.html'));await pg.waitForTimeout(900);let ko=0;const t=(c,m)=>{console.log((c?'OK ':'KO ')+m);if(!c)ko=1};
+const r=await pg.evaluate(async()=>{const o={},w=ms=>new Promise(r=>setTimeout(r,ms));
+ const rows=()=>[...document.querySelectorAll('#newsd > div > div:nth-child(2) > div')].map(x=>x.textContent.split(' · ')[0]);
+ const btns=()=>[...document.querySelectorAll('#newsd button')].map(x=>x.textContent);
+ const cl=()=>{const d=document.getElementById('newsd');if(d)d.remove()};
+ o.tot=NEWS.length;
+ localStorage.setItem(KEY+'_news',NEWS[3][0]);openNews();o.a=rows();o.ab=btns();cl();
+ localStorage.setItem(KEY+'_news','1.0.0');openNews();o.b=rows();o.bb=btns();
+ [...document.querySelectorAll('#newsd button')].find(x=>/Tutte/.test(x.textContent)).click();o.c=rows();o.cb=btns();cl();
+ localStorage.setItem(KEY+'_news',NEWS[0][0]);openNews();o.d=rows();cl();
+ localStorage.setItem(KEY+'_news',NEWS[3][0]);openNews(true);o.e=rows();cl();
+ return o});
+t(r.a.length===3&&r.a[0]===r.a[0]&&r.ab.includes('Tutte le novità'),'vista fino alla 4ª: mostra le 3 nuove con il pulsante «Tutte le novità» '+JSON.stringify([r.a,r.ab]));
+t(r.b.length===5&&r.bb.includes('Tutte le novità'),'ultima versione vista non più in elenco: massimo 5 '+JSON.stringify(r.b));
+t(r.c.length===r.tot&&!r.cb.includes('Tutte le novità'),'«Tutte le novità»: elenco completo senza il pulsante '+r.c.length+'/'+r.tot);
+t(r.d.length===r.tot,'già aggiornata: elenco completo '+r.d.length);
+t(r.e.length===r.tot,'openNews(true): elenco completo '+r.e.length);
+t(errs.length===0,'nessun errore JS '+errs.join('|'));console.log(JSON.stringify(r));await b.close();process.exit(ko)})();
