@@ -10,6 +10,16 @@ Durante le due demo le segnalazioni vere (batterie basse, entità non disponibil
 
 Nel tour la camera si ferma al centro di ogni stanza e guarda solo dove c'è qualcosa (arredi, dispositivi, finestre). Nella barra del tour in basso ci sono i comandi stanza precedente, pausa, stanza successiva e «■ Esci», più un cursore che regola la velocità (in m/s).
 
+## Preparare la pianta per il tour
+@s: Cosa serve nella pianta perché il tour a piedi parta e faccia un bel giro.
+Vale per il tour demo e per quello con dati reali.
+- **Ingresso**: serve una porta impostata come «Portoncino» su un muro esterno, con una stanza normale disegnata fino al muro da una sola parte (dentro). Le stanze segnate come area, portico, balcone o piscina non contano. Senza un ingresso valido compare «Nessun portoncino…».
+- **Più portoncini**: vale quello con la spunta «Ingresso del Tour in casa»; se nessuno ce l'ha, il tour ne sceglie uno da solo (non si può dire quale): meglio spuntarlo. Si guardano prima i piani più bassi.
+- **Partenza**: il tour parte da 10 m fuori dal cancello con la spunta «Partenza del Tour in casa»; senza spunta usa il cancello più vicino che sia ad almeno 4 m dalla porta. Senza cancelli parte a 10 m davanti alla porta.
+- **Ostacoli all'esterno**: auto, batteria, alberi (il tronco), cespugli e pali vengono aggirati se c'è spazio di lato.
+- **Scavalcamento**: se un ostacolo sbarra del tutto il passaggio, o un cancello è chiuso, il tour sale sopra e ridiscende, rallentando e abbassando un poco lo sguardo. Nel tour demo il cancello si apre da solo; nel tour con dati reali non comanda mai i dispositivi veri, quindi un cancello chiuso lo scavalca.
+- **Giro in casa**: visita le stanze con almeno un elemento (arredi, dispositivi, finestre) passando dalle porte, sale dalle scale ai piani di sopra e esce dalla porta verso l'esterno più comoda.
+
 ## Diagnostica sviluppatore
 @s: Dati tecnici per capire perché la vista 3D è lenta; non serve all'uso normale.
 @m: Diagnostica sviluppatore

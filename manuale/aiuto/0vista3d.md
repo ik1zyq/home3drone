@@ -33,19 +33,30 @@ Spenta (come parte), in Live la vista 3D usa la stessa luce neutra e chiara dell
 ## Barra automatica
 @s: In Live 3D la barra in alto si nasconde se non tocchi.
 @m: #basw
-Solo in Live 3D, acceso di partenza: dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D occupa tutto lo spazio. Un tocco, il movimento del mouse o un tasto la riportano (il tocco fa anche la sua azione normale). Non sparisce se c'è un menu aperto; sparisce anche quando parte il drone. In Edit e in 2D la barra resta sempre. Spento il pulsante, la barra resta fissa; nell'indirizzo si spegne con barraauto=0. Si ricorda come gli altri comandi di questo menu.
+Solo in Live 3D, acceso di partenza: dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D occupa tutto lo spazio. Un tocco, il movimento del mouse o un tasto la riportano (il tocco fa anche la sua azione normale). Non sparisce se c'è un menu aperto; sparisce anche quando parte il drone. In Edit e in 2D la barra resta sempre. Spento il pulsante, la barra resta fissa; nell'indirizzo si spegne con autobar=0. Si ricorda come gli altri comandi di questo menu.
+
+## Altezza camera in Live
+@s: In Live mostra o nasconde la casella «Altezza» della camera.
+@m: #hqsw
+La casella con l'altezza della camera dal suolo, sotto il pulsante 3D, in Edit c'è sempre. In Live compare di partenza (acceso); spegnendo questo pulsante in Live sparisce. Si nasconde da sola se si sovrappone a un altro elemento. Si ricorda finché non ricarichi la pagina.
 
 ## Orologio
 @s: Scrive l'ora sul cielo della vista 3D.
 @m: #cksw
-A ogni tocco cambia: spento → ora → ora e data. Con la camera bassa, quando il cielo è in vista, la scritta è grande; guardando la casa dall'alto diventa piccola per non coprirla. Non si vede con le viste «Struttura + Zigbee» e «Solo Zigbee». Mostra l'ora vera; se in Edit muovi la barra del sole mostra l'ora simulata. La scelta si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» la salva per tutti. Con l'indirizzo: orologio=ora oppure orologio=data.
+A ogni tocco cambia: spento → ora → ora e data. Con la camera bassa, quando il cielo è in vista, la scritta è grande; guardando la casa dall'alto diventa piccola per non coprirla. Non si vede con le viste «Struttura + Zigbee» e «Solo Zigbee». Mostra l'ora vera; se in Edit muovi la barra del sole mostra l'ora simulata. La scelta si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» la salva per tutti. Con l'indirizzo: clock=time oppure clock=date.
 @v: 1.1.952
 
 ## Stile orologio
-@s: Scegli colore e aspetto dell'ora (compare solo con l'orologio acceso).
+@s: Scegli colore e aspetto dell'ora e della temperatura (compare solo con l'orologio o la temperatura accesi).
 @m: #cssw
-È una riga di cinque pallini sotto «Orologio», visibile solo con l'orologio acceso. Tocca il pallino dello stile che vuoi, in ordine: classico (bianco), neon (azzurro luminoso), ambra (giallo-arancio, cifre regolari), scuro (cifre scure, per i cieli chiari) e automatico (metà chiaro e metà scuro: scuro col cielo di giorno, chiaro di notte o a cielo spento). Posizione e grandezza restano automatiche. Si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» lo salva per tutti. Con l'indirizzo: orologiostile=neon (anche classico, ambra, scuro, automatico).
+È una riga di cinque pallini sotto «Orologio» e «Temperatura», visibile solo se uno dei due è acceso. Tocca il pallino dello stile che vuoi, in ordine: classico (bianco), neon (azzurro luminoso), ambra (giallo-arancio, cifre regolari), scuro (cifre scure, per i cieli chiari) e automatico (metà chiaro e metà scuro: scuro col cielo di giorno, chiaro di notte o a cielo spento). Posizione e grandezza restano automatiche. Si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» lo salva per tutti. Con l'indirizzo: clockstyle=neon (anche classic, amber, dark, auto).
 @v: 1.1.953
+
+## Temperatura
+@s: Scrive la temperatura esterna sul cielo della vista 3D, accanto all'ora o da sola.
+@m: #tpsw
+A ogni tocco passa da spenta ad accesa. La temperatura compare a destra dell'ora, più piccola, e la data resta centrata sotto l'ora; se l'orologio è spento compare da sola, nello stesso punto e con lo stesso stile. Il valore è quello della stazione meteo disegnata in pianta (la sua entità di temperatura); se in pianta non c'è, o la sua entità non risponde, è quello dell'entità weather scelta nelle impostazioni del meteo (se è in °F viene convertito in °C). Il dato viene da Home Assistant, quindi si vede in Live: se nessuna delle due fonti ha un valore non compare niente. In Edit la scritta «--°» serve solo a vedere dove va. Non si vede con le viste «Struttura + Zigbee» e «Solo Zigbee». La scelta si ricorda su questo dispositivo; in Edit «Imposta come aspetto della pianta» la salva per tutti. Con l'indirizzo: temperature=1 (oppure 0).
+@v: 1.1.1037
 
 ## Tetto
 @s: Tetto nascosto, visibile o trasparente (a ogni tocco passa al successivo).
@@ -68,19 +79,19 @@ Attiva le ombre degli arredi. Ha effetto solo con gli arredi pieni (con il neon 
 In Live, quando un dispositivo segnala un evento (per esempio un movimento) la camera 3D va a vederlo, con una pausa tra due eventi dello stesso dispositivo. Funziona solo in Live. Spento, la camera resta dove l'hai messa. Si ricorda su questo dispositivo: spegnilo una volta sul telefono e ci resta.
 
 ## Terreno trasparente
-@s: Rende il terreno trasparente per vedere sotto.
+@s: Terreno trasparente per vedere i piani interrati (con Cielo acceso).
 @m: #gtbtn
-Rende il terreno trasparente. Con il terreno pieno i muri di un seminterrato restano sotto il suolo e da sopra se ne vedono solo i bordi; trasparente, si vedono interi.
+Rende il terreno trasparente. Con il terreno pieno i muri di un seminterrato restano sotto il suolo e da sopra se ne vedono solo i bordi; trasparente, si vedono interi. Serve solo se c'è almeno un piano sotto il suolo (quota negativa) e si vede solo con il Cielo acceso, perché il terreno è parte del cielo. Se guardi un solo piano sotto il suolo («Fino al piano scelto» o «Solo il piano scelto», in Live come in Edit), il terreno resta trasparente anche con l'interruttore spento, altrimenti quel piano non si vedrebbe. Con «Tutti» e con la vista esplosa decide l'interruttore. Per vedere la differenza scegli un piano a quota zero o sopra.
 
 ## Blocco di terra
-@s: Mostra il blocco di terra sotto la casa.
+@s: Blocco di terra attorno ai piani interrati.
 @m: #sbbtn
-Mostra o nasconde il blocco di terra sotto la casa. Non compare nella vista esplosa dei piani.
+Mostra o nasconde il blocco di terra attorno ai piani sotto il suolo (quota negativa). Senza piani interrati non c'è niente da mostrare e l'interruttore non cambia nulla. Non compare nella vista esplosa dei piani.
 
 ## Meteo
 @s: Meteo in 3D: spento, leggero o pieno.
 @m: #wxsw
-Ogni tocco cambia livello: spento, leggero o pieno. Mostra pioggia, nuvole e simili in 3D in base all'entità meteo di Home Assistant (campo qui sotto) oppure a una prova. «Leggero» è più economico per i dispositivi lenti.
+Ogni tocco cambia livello: spento, leggero o pieno. Mostra pioggia, nuvole e simili in 3D in base all'entità meteo di Home Assistant (campo qui sotto) oppure a una prova. «Leggero» è più economico per i dispositivi lenti. Pioggia, neve e grandine cadono sopra la casa, entro l'ingombro dei muri più un margine del 40% (almeno 3 m per lato), dal suolo a 40 m. Da lontano i puntini diventano più piccoli e trasparenti, ma restano sopra la casa.
 
 ## Entità meteo
 @s: Entità meteo di Home Assistant da usare (weather.…).
@@ -100,7 +111,7 @@ Salva nella pianta l'aspetto attuale (giorno o notte, tetto, arredi, meteo…): 
 L'aspetto ha tre livelli, dal più debole al più forte:
 - Aspetto della pianta: quello che salvi con questo pulsante, solo in Edit. Sta dentro la pianta e vale per tutti i dispositivi.
 - Scelte del dispositivo: quello che cambi da un tablet o dal PC resta su quel dispositivo (separato per Live ed Edit e per ogni pianta) e non modifica la pianta né il server.
-- Indirizzo: i parametri come arredi=2 o meteo=spento valgono solo per quella schermata.
+- Indirizzo: i parametri come furniture=2 o weather=off valgono solo per quella schermata.
 
 Chi è in Live non scrive mai la pianta: le sue scelte restano sul suo dispositivo.
 

@@ -78,12 +78,16 @@ Mostra la versione in uso. Toccandola si apre la guida: in alto il titolo con la
 ## Vista 2D
 @m: #vg2
 @s: Opzioni di visualizzazione della pianta 2D.
-Apre le opzioni di visualizzazione della pianta 2D. Oggi contiene Nomi stanze, che mostra o nasconde il nome delle stanze sul pavimento, in Edit e in Live. La scelta resta su quel dispositivo.
+Apre le opzioni di visualizzazione della pianta 2D. Contiene tre interruttori: Nomi stanze, Temperature e Brano in riproduzione. La scelta resta su quel dispositivo.
 
 ## Nomi stanze
 @m: nomi stanze
 Mostra o nasconde il nome delle stanze scritto sul pavimento. Una singola stanza può nascondere il proprio nome con la casella «Nome sul pavimento» nelle sue proprietà.
 
+## Temperature e Brano in riproduzione
+@m: temperature|brano in riproduzione
+Mostrano o nascondono, sotto il nome di ogni stanza nella pianta 2D, la temperatura (se in stanza c'è un sensore di temperatura) e il brano in riproduzione (se in stanza c'è uno speaker che sta suonando e la stanza ha la casella attiva). Il brano si vede in Live e in Edit. Sono indipendenti: puoi tenere la temperatura e togliere il brano, o il contrario. Se i Nomi stanze sono spenti, non si vede nulla di tutto questo. Lo stesso vale nel menu della vista 3D, con interruttori propri e indipendenti da quelli del 2D. La scelta resta su quel dispositivo.
+
 ## Larghezza del pannello
 @m: #pnrs
-Trascina per allargare o restringere il pannello delle proprietà. Doppio clic: torna alla larghezza di partenza.
+Trascina per allargare o restringere il pannello delle proprietà. Doppio clic: torna alla larghezza di partenza. Allargandolo si allargano anche i campi di testo lunghi (Nome, ID/entità, testo fisso, immagine, file del sottofondo); i campi numerici restano della loro misura.

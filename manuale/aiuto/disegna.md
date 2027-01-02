@@ -74,7 +74,7 @@ Raggruppa tutti i dispositivi collegabili a Home Assistant: hub, luci, sensori e
 
 ## Hub domotico
 @m: hub domotico
-Inserisce un hub che esegue uno script di Home Assistant: in Live un doppio tocco lancia lo script collegato. Il led diventa verde a script eseguito, rosso se non parte o non risponde entro 8 secondi; si può chiedere conferma prima di eseguire.
+Inserisce un hub che esegue uno script di Home Assistant: in Live un doppio tocco lancia lo script collegato. Il led diventa verde a script eseguito, rosso se non parte o non risponde entro 8 secondi; si può chiedere conferma prima di eseguire. Sotto lo script, «+ Dato» aggiunge righe con nome e valore (per esempio nome = Notte): lo script le riceve come variabili, come nei Pulsanti di comando script.
 
 ## Luci
 @m: luci
@@ -132,7 +132,7 @@ Come entità scegli una qualsiasi di quelle event del telecomando (per esempio q
 
 ## Speaker
 @m: speaker
-Inserisce un altoparlante da collegare a un'entità media player. In Live un doppio tocco apre la finestra dei comandi (play, volume, brano) e il pulsante Radio, che compare solo se è installato StaRadio (sensore sensor.staradio_preferiti), mostra le radio preferite di StaRadio e ne avvia una sullo speaker. In 3D l'anello alla base si accende quando suona. Quando suona (non in pausa), sopra il simbolo, in 2D e in 3D, compaiono tre barrette verdi che salgono e scendono, come in StaRadio: con le barrette il puntino acceso/spento non compare; in 3D le barrette stanno sempre in piedi e rivolte alla camera, e se lo speaker è dietro un muro o un tetto si nascondono (dietro un muro trasparente sbiadiscono). In Edit, nel pannello «Icone dispositivi», puoi scegliere «Barrette verdi» (predefinita), «Onde blu» o «Nessuna animazione».
+Inserisce un altoparlante da collegare a un'entità media player. In Live un doppio tocco, oppure un tocco lungo, apre la finestra dei comandi (play, volume, brano) e il pulsante Radio, che compare solo se è installato StaRadio (sensore sensor.staradio_preferiti), mostra le radio preferite di StaRadio e ne avvia una sullo speaker. In 3D l'anello alla base si accende quando suona. Quando suona (non in pausa), sopra il simbolo, in 2D e in 3D, compaiono tre barrette verdi che salgono e scendono, come in StaRadio: con le barrette il puntino acceso/spento non compare; in 3D le barrette stanno sempre in piedi e rivolte alla camera, e se lo speaker è dietro un muro o un tetto si nascondono (dietro un muro trasparente sbiadiscono). In Edit, nel pannello «Icone dispositivi», puoi scegliere «Barrette verdi» (predefinita), «Onde blu» o «Nessuna animazione».
 
 ## Display
 @m: display
@@ -179,3 +179,8 @@ Chiude tutti i gruppi. Dopo, il menu torna a funzionare «a fisarmonica»: apren
 Raccoglie le misure della stazione meteo (temperatura, umidità, pressione, vento, pioggia, luce) da entità di Home Assistant: ogni misura si collega a una sua entità nel pannello.
 
 Scegli il modello che hai davvero: WS69 ha il pluviometro con il braccio, l'anemometro a coppe e la banderuola; WS90 è un unico corpo con l'anemometro a ultrasuoni. Cambia solo il disegno in pianta e in 3D.
+
+## Mobile a cubi: fondo aperto
+@s: Toglie il pannello posteriore: si vede dall'altra parte.
+@m: Fondo aperto (si vede dall'altra parte)
+Sul «Mobile a cubi» (Arredi → Soggiorno), spunta «Fondo aperto» per togliere il pannello posteriore: in 3D si vede attraverso le celle, come in uno scaffale a giorno. Di partenza il fondo c'è. Non cambia nulla in 2D.

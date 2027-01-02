@@ -89,6 +89,12 @@ Collega l'apertura a un sensore di Home Assistant (binary_sensor di porta/finest
 
 Se l'entità non è disponibile (per esempio un contatto Zigbee senza batteria) l'apertura compare tra le Segnalazioni con un «!».
 
+## Colore da aperta
+@s: Colore di questa apertura quando risulta aperta in Live.
+@m: Colore da aperta
+@p: porta|passaggio|finestra|cancello|portone
+Compare solo se l'apertura è collegata a un'entità. È il colore con cui l'apertura si accende quando è aperta (in 2D alone e pallino, in 3D neon, anche per le finestre). «Auto» usa il colore della categoria scelto nei colori default (Impostazioni, Colori) e, se non c'è, il rosso. Con un colore scelto qui, questa apertura ignora quello della categoria.
+
 ## Stato invertito
 @s: Scambia aperto e chiuso se il sensore lavora al contrario.
 @m: Stato invertito

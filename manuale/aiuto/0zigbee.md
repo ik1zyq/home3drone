@@ -16,6 +16,7 @@ Cosa aspettarsi, in breve:
 - Non è in tempo reale. Nodi e stato online/offline si rileggono da ZHA al massimo ogni minuto; collegamenti e LQI sono una fotografia delle tabelle dei vicini di ZHA, anche di diversi minuti fa. L'app non chiede a ZHA di rifare la scansione: se hai spostato un router o aggiunto un dispositivo, aspetta o aggiorna la topologia da Home Assistant.
 - Con Zigbee2MQTT i collegamenti e l'LQI non si rileggono da soli: sono quelli dell'ultima scansione, che parte solo quando premi «Aggiorna mappa» nel menu Zigbee (vedi la scheda «Aggiorna mappa»). L'elenco dei dispositivi e lo stato online/offline si aggiornano invece circa ogni minuto.
 - Il percorso mostrato dall'animazione è probabile, non quello reale: ZHA non dice da dove è passato ogni messaggio.
+- Per questo l'«Animazione live» e la sezione «Zigbee2MQTT» del menu portano la dicitura «sperimentale»: sono funzioni in prova. Il percorso è una stima fatta sui collegamenti noti, e la scansione con Zigbee2MQTT è stata provata solo su un impianto di prova, non su tutte le installazioni.
 - L'LQI non è uguale nelle due direzioni: sulla linea c'è il valore migliore. Un valore basso conta davvero solo se il dispositivo non ha altre strade.
 - Offline non vuol dire guasto: i dispositivi a batteria che dormono (per esempio i telecomandi) possono risultare non disponibili per ore.
 - Serve un utente amministratore di Home Assistant: con un utente normale ZHA non restituisce i dati e la rete non compare.
@@ -99,6 +100,10 @@ Colore delle linee tra i router (il numero è l'LQI, la qualità del collegament
 - rosso, sotto 30: critico.
 
 Come leggere l'LQI: il segnale tra due dispositivi non è uguale nelle due direzioni (A può vedere B bene e B vedere A male). Sulla linea compare il valore migliore dei due. Un valore basso non vuol dire per forza un problema: conta se il dispositivo ha altre strade. Un dispositivo con un solo collegamento debole è invece un punto fragile della rete.
+
+Segnale con Zigbee2MQTT: nella scheda di un dispositivo compare «LQI n (ricevuto … fa)», preso dall'ultimo messaggio che il dispositivo ha mandato a Zigbee2MQTT (campo linkquality, da 0 a 255), e «Ultimo contatto» si aggiorna da solo. Il valore compare dopo il primo messaggio del dispositivo, quindi un sensore a batteria che parla di rado può restare senza segnale per un po'. Zigbee2MQTT non manda l'RSSI in dBm, perciò con Z2M c'è solo l'LQI. L'app ascolta i messaggi dei dispositivi con un solo nome, senza barre (se un nome contiene «/» quel dispositivo non è coperto).
+
+Segnale «(non misurato)»: nella scheda di un dispositivo a batteria (per esempio un telecomando) può comparire «LQI 0 · RSSI −100 dBm (non misurato)» anche se il dispositivo funziona e ha parlato da poco. Quei due valori sono quelli che ZHA ha salvato, non li calcola l'app, e non descrivono il collegamento reale: in una prova su un telecomando IKEA il registro dettagliato di ZHA mostrava pacchetti con LQI tra 16 e 92 mentre ZHA teneva 0 e −100. Che cosa fare: in Home Assistant abilita le entità LQI e RSSI del dispositivo (di solito sono disattivate); sullo stesso telecomando, dopo averle abilitate, la scheda ha mostrato i valori veri (LQI 28, RSSI −93, uguali a quelli dei pacchetti). È un'osservazione su un solo dispositivo, non una regola dimostrata. Contano solo i valori diversi da 0 e −100.
 
 Dati scartati: le tabelle dei vicini dei dispositivi offline sono vecchie, quindi non si disegnano; i dispositivi che non esistono più in ZHA (fantasmi) si ignorano.
 

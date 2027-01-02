@@ -1,0 +1,2222 @@
+[
+ {
+  "it": "Avvia una demo o un tour",
+  "t": "Start a demo or a tour",
+  "s": "Drone flight or walk through the house, with simulated or real values.",
+  "x": "Three ways to make the house run by itself (Live 3D only):\n- **Demo: drone flight (simulated data)**: a continuous loop around the house, alternately getting closer and rising. A tap does not stop it: you exit with “■ Exit” in the “Demo · Drone Flight” bar at the bottom, or from here. In the same bar a slider adjusts the flight speed (in m/s).\n- **Demo: walking tour (simulated data)**: a walk at 160 cm. It starts outside, enters through the front door and visits the rooms of the floor going through the doors; the values on the furniture are simulated and the doors and gate open on arrival.\n- **Walking tour (real data)**: the same route, but with the real Home Assistant data.\n\nDuring the two demos the real alerts (low batteries, unavailable entities) do not appear: only the simulated ones are shown. When the demo ends they come back.\n\nIn the tour the camera stops at the center of each room and looks only where there is something (furniture, devices, windows). In the tour bar at the bottom there are the controls previous room, pause, next room and “■ Exit”, plus a slider that adjusts the speed (in m/s).\n\n"
+ },
+ {
+  "it": "Preparare la pianta per il tour",
+  "t": "Preparing the plan for the tour",
+  "s": "What the plan needs so the walking tour starts and makes a good round.",
+  "x": "Applies to the demo tour and to the one with real data.\n- **Entrance**: you need a door set as “Front door” on an exterior wall, with a normal room drawn up to the wall on one side only (inside). Rooms marked as area, porch, balcony or pool do not count. Without a valid entrance the message “No front door: …” appears.\n- **More than one front door**: the one with the “Home tour entrance” tick is used; if none has it, the tour picks one by itself (it cannot be said which): better to tick it. The lowest floors are checked first.\n- **Start**: the tour starts 10 m outside the gate with the “Home tour starting point” tick; without a tick it uses the nearest gate that is at least 4 m from the door. With no gates it starts 10 m in front of the door.\n- **Obstacles outside**: cars, batteries, trees (the trunk), bushes and poles are walked around if there is room at the side.\n- **Climbing over**: if an obstacle blocks the way completely, or a gate is closed, the tour climbs over and comes down again, slowing down and lowering the view a little. In the demo tour the gate opens by itself; in the tour with real data it never commands the real devices, so it climbs over a closed gate.\n- **Round of the house**: it visits the rooms with at least one element (furniture, devices, windows) going through the doors, goes up the stairs to the upper floors and leaves by the most convenient door to the outside.\n\n"
+ },
+ {
+  "it": "Diagnostica sviluppatore",
+  "t": "Developer diagnostics",
+  "s": "Technical data to find out why the 3D view is slow; not needed for normal use.",
+  "x": "Opens a window that measures how much the 3D view costs on your device, so you can decide where to optimize based on numbers and not on feelings. The 3D view must be open to take the measurements.\n\n"
+ },
+ {
+  "it": "Misura in uso",
+  "t": "Measure in use",
+  "s": "Moves the camera by itself and measures the frame rate.",
+  "x": "For about twelve seconds the app rotates, zooms and moves the view by itself (four seconds each: do not touch), measuring the frames per second of each gesture. It reports the fps, the typical time, the worst and how many hitches exceed 50 ms. Below 30 fps in a gesture the view feels slow. Since it is always the same, it is used to compare before and after a change.\n\n"
+ },
+ {
+  "it": "Dove va il tempo",
+  "t": "Where the time goes",
+  "s": "Shows which functions cost the most in every frame.",
+  "x": "Measures how much time each part of the app takes to draw a 3D frame and shows the most expensive ones, then makes a second three-second profile while the view rotates. If the app's time is much less than the frame's, the rest is outside the code: graphics card, browser compositing, number of pixels. Do not touch during the measurement.\n\n"
+ },
+ {
+  "it": "Copia (prestazioni)",
+  "t": "Copy (performance)",
+  "s": "Copies the report so you can send it.",
+  "x": "Copies all the text of the report, to paste it into a message when you ask for help about performance. If the device does not allow it, the text is selected and you copy it from the menu.\n\n"
+ },
+ {
+  "it": "Segnalazioni in pianta e in 3D",
+  "t": "Alerts on the floor plan and in 3D",
+  "s": "Counter and list of alerts: low battery, unavailable entities.",
+  "x": "The counter at the bottom shows how many alerts there are (low battery, unavailable entity) and a tap opens the list, with “Go” to reach them. On the floor plan and in 3D the alerts (the “?”, the battery) open in Live with a double tap, so a finger that rotates or moves the view starting from an alert does not open it by mistake. In Edit a single tap is enough."
+ },
+ {
+  "it": "Piano (pannello)",
+  "t": "Floor (panel)",
+  "s": "Name, number, elevation and height of the current floor.",
+  "x": "The panel describes the floor you are looking at (the one highlighted among the floor buttons). From here you rename it, change its height position, add others above or below, move it, duplicate it or delete it.\n\nEach floor has its own plan (walls, rooms, devices); in 3D the floors are stacked according to their elevation.\n\n"
+ },
+ {
+  "it": "Numero",
+  "t": "Number",
+  "s": "Floor number on the button (0 = ground, negative = basement).",
+  "x": "Floor number: 0 for the ground floor, 1, 2… for the floors above, −1 for a semi-basement, −2… for the basements. If the name is one of the automatic ones (“Ground floor”, “Floor 1”, “Semi-basement”, “Basement 2”…) changing the number updates the name by itself; a name you chose by hand is left alone. The real height is the elevation.\n\n"
+ },
+ {
+  "it": "Quota",
+  "t": "Elevation",
+  "s": "Height of the floor above the ground, in cm.",
+  "x": "Height of the floor of this level relative to the ground (0 = ground level). In 3D it moves the whole floor up or down. When you add or move floors the elevations are recalculated by stacking them (elevation of the floor below + its height); changing it by hand is for height differences or half floors, and if you go past another floor the order is rearranged by itself.\n\n"
+ },
+ {
+  "it": "Altezza",
+  "t": "Height",
+  "s": "Interior height of the floor, in cm.",
+  "x": "Height of the walls of this floor, from the floor to the ceiling (cm). It ranges from 150 to 600 cm. It changes the height of the walls in 3D; the elevation of the floors above does not update by itself until you add or move a floor, so after changing it check the elevation of those above.\n\n"
+ },
+ {
+  "it": "Piano sopra / sotto",
+  "t": "Floor above / below",
+  "s": "Adds a new floor above or below the current one.",
+  "x": "Creates a new floor above or below the current one, with the same height, and selects it. The perimeter walls of the neighboring floor are copied into it (so the outline is already ready); the rest starts empty and the existing floors are not touched. The name follows the number (Floor 1, Semi-basement…).\n\n"
+ },
+ {
+  "it": "Sposta su / giù",
+  "t": "Move up / down",
+  "s": "Changes the order of the floor relative to the others.",
+  "x": "Swaps the current floor with the one above or below, and the elevations are recalculated to keep them stacked. It is useful if you created them in the wrong order. The automatic names follow the new number.\n\n"
+ },
+ {
+  "it": "Duplica piano",
+  "t": "Duplicate floor",
+  "s": "Creates a full copy of the current floor.",
+  "x": "Copies the floor with all its content (walls, rooms, openings, devices, stairs, roofs). Handy for similar floors: then you only edit the differences. In the copy the Home Assistant entities and the Zigbee links of the devices are removed (and the openings' commands emptied), so you do not control the same device from two places: they must be linked again.\n\n"
+ },
+ {
+  "it": "Elimina piano",
+  "t": "Delete floor",
+  "s": "Deletes the current floor and everything on it.",
+  "x": "Asks for confirmation stating how many walls, rooms and devices it contains, then deletes the floor. The floors above come down to fill the gap (if you delete the ground floor, the one above becomes the new ground floor). It can be undone with ↶. The button appears only if there are at least two floors."
+ },
+ {
+  "it": "Sfoglia",
+  "t": "Browse",
+  "s": "Picks the image from the device and uploads it to Home Assistant.",
+  "x": "Picks the image from your device (PNG, JPG, WEBP or GIF, maximum 8 MB) and uploads it to the /config/home3drone/immagini/ folder, then writes the name in the File field. The connection to Home Assistant is required. If the folder already contains a file with the same name it asks whether to replace it.\n\n"
+ },
+ {
+  "it": "File dell'immagine",
+  "t": "Image file",
+  "s": "Name of the image in the images folder, or the full address.",
+  "x": "The name of the file that is in /config/home3drone/immagini/ (for example piano0.png) or a full web address. Under the field “Image found” appears with the size in pixels, or the warning that it cannot be found. The background applies to the floor you are looking at.\n\n"
+ },
+ {
+  "it": "Opacità",
+  "t": "Opacity",
+  "s": "How visible the image is, from 5 to 100.",
+  "x": "Adjusts how visible the image is compared with the plan you draw: with low values it stays light and does not cover walls and rooms, with high values the drawing to trace is clearly visible.\n\n"
+ },
+ {
+  "it": "Larghezza",
+  "t": "Width",
+  "s": "Width of the image on the floor plan, in centimeters.",
+  "x": "The width the image takes up on the plan, in centimeters; the height follows the proportions. To bring it to the right scale it is easier to use “Calibrate scale”, which calculates it by itself from a distance you know.\n\n"
+ },
+ {
+  "it": "Posizione X e Y",
+  "t": "X and Y position",
+  "s": "Position of the top-left corner of the image, in cm.",
+  "x": "The position of the top-left corner of the image on the plan, in centimeters. Alternatively you drag the image on the plan with the mouse or your finger, if it is not locked.\n\n"
+ },
+ {
+  "it": "Rotazione",
+  "t": "Rotation",
+  "s": "Rotates the image, in degrees.",
+  "x": "Rotates the image around its top-left corner, in degrees (decimals allowed). To straighten a crooked drawing “Straighten horiz.” and “Straighten vert.” are easier to use.\n\n"
+ },
+ {
+  "it": "Calibra scala",
+  "t": "Calibrate scale",
+  "s": "Brings the image to the right scale from a distance you know.",
+  "x": "To give the image the right scale: press the button, click on the plan two points whose real distance you know (for example a dimensioned wall), type the true distance in centimeters and press “Apply”. The image is enlarged or reduced around the first point, which stays fixed. To redo the measurement click on the plan again; with “Cancel” you exit without changing anything.\n\n"
+ },
+ {
+  "it": "Raddrizza orizz.",
+  "t": "Straighten horiz.",
+  "s": "Makes a line of the drawing horizontal.",
+  "x": "Click two points along a line of the drawing that must become horizontal (for example a wall): the image rotates around the first point until the line is level.\n\n"
+ },
+ {
+  "it": "Raddrizza vert.",
+  "t": "Straighten vert.",
+  "s": "Makes a line of the drawing vertical.",
+  "x": "Click two points along a line of the drawing that must become vertical: the image rotates around the first point until the line stands upright.\n\n"
+ },
+ {
+  "it": "Mostra",
+  "t": "Show",
+  "s": "Shows or hides the image in Edit.",
+  "x": "Hides or shows the image while you edit the plan, without removing it. In Live the background is never shown.\n\n"
+ },
+ {
+  "it": "Blocca",
+  "t": "Lock",
+  "s": "Prevents the image from being moved by dragging.",
+  "x": "With “Lock” you can no longer move the image by dragging on the plan: it is used to avoid moving it by mistake after you have put it in place. “Calibrate scale” and “Straighten” still work.\n\n"
+ },
+ {
+  "it": "Rimuovi",
+  "t": "Remove",
+  "s": "Removes the image from this floor.",
+  "x": "Removes the background image from the floor you are looking at. The file stays in the Home Assistant images folder.\n\n"
+ },
+ {
+  "it": "Fine",
+  "t": "Done",
+  "s": "Closes the Background panel.",
+  "x": "Exits the Background mode and goes back to normal selection.\n\n"
+ },
+ {
+  "it": "Distanza reale",
+  "t": "Real distance",
+  "s": "The true distance between the two points you clicked, in cm.",
+  "x": "Type the true distance between the two points you clicked, in centimeters. The suggested number is the one measured today on the plan: if the image is already to scale it matches.\n\n"
+ },
+ {
+  "it": "Applica",
+  "t": "Apply",
+  "s": "Resizes the image based on the distance you entered.",
+  "x": "Resizes the image so that the two clicked points are as far apart as you typed. The first point stays fixed. With Undo you go back.\n\n"
+ },
+ {
+  "it": "Annulla",
+  "t": "Cancel",
+  "s": "Exits without changing the image.",
+  "x": "Exits the measurement without changing anything."
+ },
+ {
+  "it": "Vista dall'alto",
+  "t": "Top view",
+  "s": "Moves the 3D camera above the house, framed.",
+  "x": "Brings the 3D camera to look at the house from above, framing it entirely; if the house fills the screen better rotated by 90° it rotates it. A second tap goes back to the normal tilted view. It only changes the camera: it does not modify the floor plan.\n\n"
+ },
+ {
+  "it": "Modalità notte",
+  "t": "Night mode",
+  "s": "Simulates night in 3D.",
+  "x": "Darkens the scene as at night, so the lights that are on can be seen and cast their light. It is used to test the lighting. It applies only to this view: it does not change the floor plan or the devices.\n\n"
+ },
+ {
+  "it": "Demo Luci on/off",
+  "t": "Demo Lights on/off",
+  "s": "Turns all the lights on the floor plan on or off.",
+  "x": "If at least one light is off it turns them all on, otherwise it turns them all off. Note: it changes the state of the lights in the floor plan (it can be undone with ↶). It does not control the real Home Assistant devices. Useful to see the effect of the lights in 3D.\n\n"
+ },
+ {
+  "it": "Cielo",
+  "t": "Sky",
+  "s": "Shows the sky (and the sun) behind the house.",
+  "x": "Turns the sky on or off: background, sun and daylight calculated from the position of the Site (latitude, longitude, north), the date and the time. At night it also shows the stars (they are turned off in Settings, “Sky: stars at night”). When off, the background is neutral.\n\n"
+ },
+ {
+  "it": "Barra del tempo",
+  "t": "Time bar",
+  "s": "Chooses the date and time of the sun and makes them run.",
+  "x": "Shows at the bottom the bar with date, time and the controls to make time run (◀◀, ▶, ■, “Now”, speed). It moves the sun and therefore shadows and light. When off, the view goes back to the current time. The bar is at the bottom left: the Controls buttons at the bottom and the Alerts stay next to the bar if there is room, otherwise they move above it (even if you resize the window).\n\n"
+ },
+ {
+  "it": "Luce reale",
+  "t": "Real light",
+  "s": "Makes the 3D view follow the real sun and time.",
+  "x": "When off (the default), in Live the 3D view uses the same neutral, bright light as Edit, which is clearly visible even in the evening; the time of day does not darken it. When on, in Live the light follows the real sun and time, so the evening is dark. It appears only if latitude and longitude are set in the Site. In Edit the light is always neutral, so nothing changes there. With the “Time bar” on you decide the time. It is remembered like the other controls of this menu. With the “Time bar” on it appears on and not clickable (the light is still the real one, at the time you choose); when the bar is off, it goes back as it was.\n\n"
+ },
+ {
+  "it": "Barra automatica",
+  "t": "Auto bar",
+  "s": "In Live 3D the top bar hides itself if you don't touch.",
+  "x": "Live 3D only, on by default: after 10 seconds without touching the screen the top bar fades away and the 3D view takes up all the space. A tap, mouse movement or a key brings it back (the tap also does its normal action). It does not disappear if a menu is open; it also disappears when the drone starts. In Edit and in 2D the bar always stays. With the button off, the bar stays fixed; in the address it is turned off with autobar=0. It is remembered like the other controls of this menu.\n\n"
+ },
+ {
+  "it": "Altezza camera in Live",
+  "t": "3D camera height in Live",
+  "s": "In Live shows or hides the camera “Height” box.",
+  "x": "The box with the camera height above the ground, under the 3D button, is always there in Edit. In Live it appears by default (on); turning this button off in Live makes it disappear. It hides by itself if it overlaps another element. It is remembered until you reload the page.\n\n"
+ },
+ {
+  "it": "Orologio",
+  "t": "Clock",
+  "s": "Writes the time on the sky of the 3D view.",
+  "x": "Each tap changes it: off → time → time and date. With the camera low, when the sky is in view, the text is large; looking at the house from above it becomes small so as not to cover it. It is not visible with the “Structure + Zigbee” and “Zigbee only” views. It shows the real time; if in Edit you move the sun bar it shows the simulated time. The choice is remembered on this device; in Edit “Set as floor plan appearance” saves it for everyone. With the address: clock=time or clock=date.\n\n"
+ },
+ {
+  "it": "Stile orologio",
+  "t": "Clock style",
+  "s": "Choose the color and look of the time and temperature (appears only with the clock or temperature on).",
+  "x": "It is a row of five dots under “Clock” and “Temperature”, visible only if one of the two is on. Tap the dot of the style you want, in order: classic (white), neon (bright light blue), amber (yellow-orange, regular digits), dark (dark digits, for light skies) and automatic (half light and half dark: dark with the sky by day, light at night or with the sky off). Position and size stay automatic. It is remembered on this device; in Edit “Set as floor plan appearance” saves it for everyone. With the address: clockstyle=neon (also classic, amber, dark, auto).\n\n"
+ },
+ {
+  "it": "Temperatura",
+  "t": "Temperature",
+  "s": "Writes the outdoor temperature on the sky of the 3D view, next to the time or alone.",
+  "x": "Each tap switches from off to on. The temperature appears to the right of the time, smaller, and the date stays centered under the time; if the clock is off it appears alone, in the same spot and with the same style. The value is that of the weather station drawn on the floor plan (its temperature entity); if there is none on the plan, or its entity does not respond, it is that of the weather entity chosen in the weather settings (if it is in °F it is converted to °C). The data comes from Home Assistant, so it is seen in Live: if neither source has a value nothing appears. In Edit the text “--°” is only there to show where it goes. It is not visible with the “Structure + Zigbee” and “Zigbee only” views. The choice is remembered on this device; in Edit “Set as floor plan appearance” saves it for everyone. With the address: temperature=1 (or 0).\n\n"
+ },
+ {
+  "it": "Tetto",
+  "t": "Roof",
+  "s": "Roof hidden, visible or transparent (each tap goes to the next one).",
+  "x": "Each tap changes the mode: hidden → visible → transparent → hidden. Hidden lets you see inside the house; transparent shows the roof but lets you see the interior. With the roof hidden the drone flight also ignores it as an obstacle, because it is not there.\n\n"
+ },
+ {
+  "it": "Arredi",
+  "t": "Furniture",
+  "s": "Furniture off, neon or solid (each tap goes to the next one).",
+  "x": "Each tap changes how the furniture is shown: off (not visible), neon (only the glowing outlines) or solid. Furniture that is off lightens the view a lot on slow devices. The mode is remembered on this device.\n\n"
+ },
+ {
+  "it": "Ombre arredi",
+  "t": "Furniture shadows",
+  "s": "Furniture casts shadows (only with solid furniture).",
+  "x": "Turns on the shadows of the furniture. It has an effect only with solid furniture (with neon the button appears dimmed). Shadows cost a lot of graphics power: on slow tablets it is best to keep them off.\n\n"
+ },
+ {
+  "it": "Segui eventi",
+  "t": "Follow events",
+  "s": "The 3D camera follows events in Live.",
+  "x": "In Live, when a device signals an event (for example motion) the 3D camera goes to look at it, with a pause between two events of the same device. It works only in Live. When off, the camera stays where you put it. It is remembered on this device: turn it off once on your phone and it stays off.\n\n"
+ },
+ {
+  "it": "Terreno trasparente",
+  "t": "Transparent ground",
+  "s": "Transparent ground to see the basement floors (with Sky on).",
+  "x": "Makes the ground transparent. With solid ground the walls of a semi-basement stay below the ground and from above only their edges can be seen; transparent, they are seen whole. It is useful only if there is at least one floor below ground (negative elevation) and it is seen only with the Sky on, because the ground is part of the sky. If you look at a single floor below ground (“Up to the chosen floor” or “Only the chosen floor”, in Live as in Edit), the ground stays transparent even with the switch off, otherwise that floor would not be visible. With “All” and with the exploded view the switch decides. To see the difference choose a floor at elevation zero or above.\n\n"
+ },
+ {
+  "it": "Blocco di terra",
+  "t": "Block of earth",
+  "s": "Block of earth around the basement floors.",
+  "x": "Shows or hides the block of earth around the floors below ground (negative elevation). Without basement floors there is nothing to show and the switch changes nothing. It does not appear in the exploded view of the floors.\n\n"
+ },
+ {
+  "it": "Meteo",
+  "t": "Weather",
+  "s": "Weather in 3D: off, light or full.",
+  "x": "Each tap changes level: off, light or full. It shows rain, clouds and the like in 3D based on the Home Assistant weather entity (field below) or on a test. “Light” is cheaper for slow devices. Rain, snow and hail fall over the house, within the footprint of the walls plus a 40% margin (at least 3 m per side), from the ground up to 40 m. From far away the dots become smaller and more transparent, but they stay over the house.\n\n"
+ },
+ {
+  "it": "Entità meteo",
+  "t": "Weather entity",
+  "s": "Home Assistant weather entity to use (weather.…).",
+  "x": "Name of the Home Assistant “weather.” entity to take the real weather from (for example weather.casa). It is saved in the floor plan.\n\n"
+ },
+ {
+  "it": "Prova meteo",
+  "t": "Weather test",
+  "s": "Simulates a weather of your choice.",
+  "x": "Choose a weather to simulate in order to see it in 3D without waiting for it to happen. “Real weather” goes back to the entity's data.\n\n"
+ },
+ {
+  "it": "Imposta come aspetto della pianta",
+  "t": "Set as floor plan appearance",
+  "s": "Saves the current view as the default of the floor plan.",
+  "x": "Saves the current appearance in the floor plan (day or night, roof, furniture, weather…): it will be the starting one for all the devices that open the floor plan, except for the choices made on a single device.\n\nThe appearance has three levels, from the weakest to the strongest:\n- Floor plan appearance: what you save with this button, only in Edit. It is inside the floor plan and applies to all devices.\n- Device choices: what you change from a tablet or the PC stays on that device (separate for Live and Edit and for each floor plan) and does not modify the floor plan or the server.\n- Address: parameters like furniture=2 or weather=off apply only to that screen.\n\nWhoever is in Live never writes the floor plan: their choices stay on their device.\n\n"
+ },
+ {
+  "it": "Ripristina aspetto della pianta",
+  "t": "Restore floor plan appearance",
+  "s": "Clears the choices of this device and goes back to the floor plan's appearance.",
+  "x": "It appears in Live. It clears the view choices made on this device for the open floor plan and goes back to the appearance saved in the floor plan. It does not modify the floor plan.\n\n"
+ },
+ {
+  "it": "Piani visibili in 3D",
+  "t": "Floors visible in 3D",
+  "s": "Which floors to show: all, only one, up to one, or exploded view.",
+  "x": "Chooses which floors to see in 3D:\n- All floors: the whole house.\n- Only the chosen floor: the others disappear.\n- Up to the chosen floor: the chosen floor and those below; the floors above are hidden (useful to look inside a floor without the rest above).\n- Exploded view: the floors separate vertically so you can see them all one above the other.\n\nThe “chosen” floor is the one selected in the list of floors.\n\n"
+ },
+ {
+  "it": "Pavimenti",
+  "t": "Flooring",
+  "s": "Shows or hides the floors, with adjustable opacity.",
+  "x": "Turns the floors of the levels on or off in 3D. When it is on, the slider below appears to adjust their transparency: with more transparent floors you can see the floors below better.\n\n"
+ },
+ {
+  "it": "Muri trasparenti",
+  "t": "Transparent walls",
+  "s": "Makes the walls semi-transparent to see inside.",
+  "x": "Makes the walls semi-transparent: you see devices and rooms behind the walls without having to hide the roof or the floors. The slider below appears to choose how much.\n\n"
+ },
+ {
+  "it": "Contorni",
+  "t": "Outlines",
+  "s": "Draws the edges of walls and rooms and darkens the walls.",
+  "x": "Highlights the structure with outline lines and dark-toned walls: it helps to read the plan in 3D, especially with transparent walls. It only changes the look."
+ },
+ {
+  "it": "Rete Zigbee",
+  "t": "Zigbee network",
+  "s": "One tap shows or hides the Zigbee network; two taps open the options.",
+  "x": "Draws your Zigbee network on the floor plan (ZHA or Zigbee2MQTT, the app recognizes which one you use by itself): the nodes, that is coordinator, routers and end devices, and the links between them, with the signal quality.\n\nHow to use it:\n- A tap turns the network on or off; the button changes color when it is on.\n- Two quick taps open the options menu, even with the network off.\n\nIt is used to understand whether a sensor is far from a router, which links are weak and which devices are offline. It works in Edit and in Live, in 2D and in 3D. It requires the connection to Home Assistant with ZHA or with Zigbee2MQTT (which in turn goes through MQTT).\n\nThe nodes are read from ZHA or from Zigbee2MQTT: if a device does not appear, check that it is in one of these two and not in another integration (for example Tuya).\n\nWhat to expect, in short:\n- It is not real time. Nodes and online/offline state are re-read from ZHA at most every minute; links and LQI are a snapshot of ZHA's neighbor tables, even several minutes old. The app does not ask ZHA to scan again: if you moved a router or added a device, wait or refresh the topology from Home Assistant.\n- With Zigbee2MQTT the links and LQI are not re-read by themselves: they are those of the last scan, which starts only when you press “Update map” in the Zigbee menu (see the “Update map” card). The device list and the online/offline state are instead updated about every minute.\n- The path shown by the animation is probable, not the real one: ZHA does not say where each message passed through.\n- This is why the “Live animation” and the “Zigbee2MQTT” section of the menu carry the label “experimental”: they are features on trial. The path is an estimate made on the known links, and the scan with Zigbee2MQTT has been tested only on a test installation, not on all installations.\n- The LQI is not the same in the two directions: the line shows the better value. A low value really matters only if the device has no other routes.\n- Offline does not mean faulty: sleeping battery devices (for example remotes) can appear unavailable for hours.\n- A Home Assistant administrator user is required: with a normal user ZHA does not return the data and the network does not appear.\n- Offline devices do not draw links, because their tables are old.\n\nThe details are in the cards of the individual options.\n\n"
+ },
+ {
+  "it": "Mostra la rete Zigbee",
+  "t": "Show the Zigbee network",
+  "s": "Turns the network on the floor plan on or off.",
+  "x": "Turns the drawing of the network on and off: nodes with their colored ring and lines between the devices. The other two options (“Structure + Zigbee” and “Zigbee only”) work only with the network on.\n\nHow up to date the map is: it is not real time. The list of nodes and the online/offline state are re-read from ZHA at most every minute. The links and LQI values come from the neighbor tables that ZHA keeps: they are a snapshot of the last scan of the network, not a continuous measurement, and can lag behind by several minutes. This app does not ask ZHA to scan again. If you have just moved a router or added a device and the map does not change, wait or have the topology refreshed from Home Assistant (ZHA settings).\n\nA Home Assistant administrator user is required: with a normal user ZHA and Zigbee2MQTT do not return the data and the network does not appear.\n\n"
+ },
+ {
+  "it": "Aggiorna mappa (Zigbee2MQTT)",
+  "t": "Update map (Zigbee2MQTT)",
+  "s": "With Zigbee2MQTT the links are read with a scan, started from here.",
+  "x": "It appears in the Zigbee menu only if you use Zigbee2MQTT (with ZHA it is not needed: the neighbor tables are already inside Home Assistant and are read by themselves).\n\nWhat it does: it asks Zigbee2MQTT to scan the network (it queries the routers one at a time) and draws the links with the LQI of that scan. Until you press it, the nodes are visible but the links are not.\n\nTimes and limits, because it is good to know them:\n- It can last from a few seconds to a few minutes; switched-off or vanished devices slow it down (Zigbee2MQTT waits for their reply). While it runs, the button says “Scan in progress”. If it does not answer within 5 minutes a warning appears.\n- It loads the network a little: do it when needed (after moving a router or adding a device), not continuously.\n- It does not repeat by itself and the result is a snapshot, with the time of the last scan written under the button. The LQI is not a continuous measurement.\n- It is remembered only on this browser: a tablet or another PC must do its own scan.\n- Sleeping battery devices (sensors, remotes) often do not appear in the links, because only the router that has them as children sees them: they can remain without a parent.\n- As with ZHA, offline devices do not draw links.\n- It requires the Home Assistant MQTT integration with Zigbee2MQTT connected and an administrator user. The app uses the standard “zigbee2mqtt” prefix of the MQTT topics.\n\n"
+ },
+ {
+  "it": "Struttura + Zigbee",
+  "t": "Structure + Zigbee",
+  "s": "Walls and openings stay solid, the rest fades: the network stands out.",
+  "x": "Makes the network stand out: walls and openings stay solid, everything else (furniture, lights, pool…) fades. Useful to see only the essentials of the house with the nodes on top. Alerts (low battery, unavailable) remain only for the devices linked to Zigbee, and non-Zigbee devices do not respond to touch (for example a camera does not open).\n\n"
+ },
+ {
+  "it": "Solo Zigbee",
+  "t": "Zigbee only",
+  "s": "Hides the structure: only the nodes remain (also doors and windows that are nodes; in 3D drawn only as lines).",
+  "x": "Completely hides the structure of the house: the Zigbee nodes remain visible, also doors and windows when they are nodes of the network.\n\nThe effects of sensors and lights also disappear (presence waves and pulses, detection areas, camera cones, speaker waves, projected light), in 2D and in 3D: only the nodes and the network remain.\n\nNote: in this mode the drone-camera flight on events (Follow alarm) and the event dots on the floor buttons are suspended. Alerts (low battery, unavailable) remain visible on the nodes and appear only for Zigbee devices; the other devices, hidden, cannot be touched (cameras included). To go back to normal, uncheck it.\n\n"
+ },
+ {
+  "it": "Animazione live: cambi di stato",
+  "t": "Live animation: state changes",
+  "s": "Lights up the node and its path when its state changes.",
+  "x": "When a Zigbee device changes state (for example a door opens) the node lights up together with its path to the coordinator, so you see where the message passes through. It is an animation, it does not change the data.\n\nIf the path goes through a node that you have not placed on any floor plan, the segment that skips it is dashed and an orange warning appears with its name (“Missing from the floor plan: …”): it tells you which Zigbee device to place to complete the floor plan.\n\nThe path is probable, not the real one: ZHA does not say which way each single message went. It is drawn from the sensor's parent to the coordinator, choosing the fewest hops on the known links. The message may therefore have gone elsewhere. The node lights up when the app sees the entity change, checked about every half second: delays and very fast bounces may not be seen. This is why it is used to get a feel for the network, not to diagnose a fault.\n\n"
+ },
+ {
+  "it": "Animazione live: aggiornamenti di valore",
+  "t": "Live animation: value updates",
+  "s": "Also lights up for values that update often.",
+  "x": "Adds the animation also for simple value updates (temperature, humidity, battery…). They are very frequent: leave it off if you want a calmer drawing or if the tablet is slow.\n\n"
+ },
+ {
+  "it": "Animazione live: scurisci il resto",
+  "t": "Live animation: dim the rest",
+  "s": "Slightly darkens the uninvolved network while a node lights up.",
+  "x": "While a node lights up with its path, the links and nodes that are not part of it darken a little, with a fade, so the path stands out. When the animation ends everything goes back to normal. It is off by default; it works in 2D and in 3D. If you have a large network and a slow device, keep it off: it redraws the whole network at every frame.\n\n"
+ },
+ {
+  "it": "Cerca un dispositivo",
+  "t": "Search for a device",
+  "s": "Highlights on the floor plan the Zigbee nodes that contain the words you typed.",
+  "x": "With the Zigbee network on, the “Search the Zigbee network” window appears: in 2D at the top center, under the menu bar; in 3D at the bottom center (the “–” key reduces it to the title). Type one or more words: the nodes whose name, model, entity (id or descriptive name) or name on the floor plan contain all of them (ignoring upper case and accents) are circled in magenta, with a pulsing ring and a small magnifier, in 2D and in 3D; yellow stays for the live animation. Under the field you find the list with the floor of each one: by tapping one, in 2D, the plan switches to that floor and centers it. Clear the text to remove the rings; it is not remembered when the app is closed. It searches only among the nodes of the Zigbee network (ZHA); a node not yet linked to an object of the floor plan appears in the list as “not on the floor plan”.\n\n"
+ },
+ {
+  "it": "Legenda e nodi Zigbee",
+  "t": "Legend and Zigbee nodes",
+  "s": "Colors of the lines and nodes, and list of the nodes of the network.",
+  "x": "Under the options you find the legend.\n\nColor of the lines between routers (the number is the LQI, the link quality):\n- green, 150 and above: excellent;\n- yellow, from 80 to 149: good;\n- orange, from 30 to 79: weak;\n- red, below 30: critical.\n\nHow to read the LQI: the signal between two devices is not the same in both directions (A can see B well and B see A badly). The line shows the better of the two values. A low value does not necessarily mean a problem: what matters is whether the device has other routes. A device with a single weak link is instead a fragile point of the network.\n\nSignal with Zigbee2MQTT: in a device's card “LQI n (received … ago)” appears, taken from the last message the device sent to Zigbee2MQTT (linkquality field, from 0 to 255), and “Last contact” updates by itself. The value appears after the device's first message, so a battery sensor that talks rarely can stay without a signal for a while. Zigbee2MQTT does not send the RSSI in dBm, so with Z2M there is only the LQI. The app listens to the messages of devices with a single name, without slashes (if a name contains “/” that device is not covered).\n\n“(not measured)” signal: in the card of a battery device (for example a remote) “LQI 0 · RSSI −100 dBm (not measured)” may appear even if the device works and spoke recently. Those two values are the ones ZHA has stored, the app does not calculate them, and they do not describe the real link: in a test on an IKEA remote ZHA's detailed log showed packets with LQI between 16 and 92 while ZHA kept 0 and −100. What to do: in Home Assistant enable the LQI and RSSI entities of the device (they are usually disabled); on the same remote, after enabling them, the card showed the true values (LQI 28, RSSI −93, the same as those of the packets). It is an observation on a single device, not a proven rule. Only values other than 0 and −100 count.\n\nDiscarded data: the neighbor tables of offline devices are old, so they are not drawn; devices that no longer exist in ZHA (ghosts) are ignored.\n\nOffline does not mean faulty: sleeping battery devices (for example remotes) can appear unavailable for a few hours even though they work.\n\nOther marks: the dashed line goes from the sensor to its parent router (same color as the LQI); the node's ring is purple for the coordinator, blue for routers, gray for end devices, dashed red if unavailable; “↕N” indicates N links to other floors.\n\nTap a line to see the LQI and type of the link and, for the two devices, name, role, model, floor and room. In 2D the lines are those of the floor shown; in 3D of all visible floors, even through walls and slabs.\n\nFurther down there is the list of nodes: “Only to place on the floor plan” shows those not yet drawn, “All nodes” the whole network. The dot has the color of the role, red if the node is offline. “Climate not in ZHA” lists the thermostats that are not ZHA: the map reads only ZHA.\n\n"
+ },
+ {
+  "it": "Zigbee: nodo collegato",
+  "t": "Zigbee: linked node",
+  "s": "The Zigbee node of the linked entity: role, state and signal.",
+  "x": "When the linked entity belongs to a ZHA device, here you see the node: name, role (coordinator, router, battery or mains end device) and the state.\n\nFor an end device: the parent router and its LQI. For a router: how many links it has, the best LQI and how many devices are attached to it. If the node is offline it says so, with the date since which it has been unreachable.\n\nIf the element does not lead to a node by itself, the “Link to Zigbee node…” button links it by hand to one of the nodes not yet drawn (useful for the coordinator in the Hub or for nodes without entities)."
+ },
+ {
+  "it": "Tipo porta",
+  "t": "Door type",
+  "s": "Interior, front door or opening without a leaf.",
+  "x": "- Interior: door between rooms.\n- Front door: entrance door to the outside; it has its own default color (“Default colors”) and the boxes for the demo tours.\n- Doorway (no door leaf): free opening, without a leaf or a handle; the floor of the two rooms is joined. Only the width and height of a doorway can be adjusted (no leaves, color, entity or lock).\n\n"
+ },
+ {
+  "it": "Pannello (porta)",
+  "t": "Panel (door)",
+  "s": "Solid or glazed door.",
+  "x": "“Solid” is a closed leaf; “Glazed” has glass and lets the light projected on the plan through. It is not available for the doorway.\n\n"
+ },
+ {
+  "it": "Impugnatura",
+  "t": "Grip",
+  "s": "Handle or just a round knob.",
+  "x": "“Handle” is the normal lever; “Knob only” puts a round knob on both sides, without a lever or a long plate (for example a snap-latch leaf of a built-in wardrobe).\n\n"
+ },
+ {
+  "it": "Cerniera",
+  "t": "Hinge",
+  "s": "Which side the leaf hinges are on (Left or Right).",
+  "x": "It appears with a single casement leaf: it chooses the hinge side, that is which side the leaf swings from. With two leaves or with the sliding leaf it is not needed.\n\n"
+ },
+ {
+  "it": "Lato maniglie",
+  "t": "Handle side",
+  "s": "Handle on both sides, interior only or none.",
+  "x": "Chooses on which faces of the door to put the handle. “Interior only” is typical of a front door with a smart lock; “None” removes the handle.\n\n"
+ },
+ {
+  "it": "Maniglia a 2 ante",
+  "t": "Two-leaf handle",
+  "s": "With two leaves: handle only on the right leaf or on both.",
+  "x": "It appears only with two leaves. A two-leaf door usually has the handle on one only (the right one); here you can put it on both.\n\n"
+ },
+ {
+  "it": "Ante",
+  "t": "Door leaves",
+  "s": "How many leaves it has: 1, 2 (windows also “Fixed”).",
+  "x": "Number of leaves. With 1 or 2 leaves you can choose casement or sliding. For windows “Fixed” means glass that does not open (no hinge). The garage door has its own rules (see its panel).\n\n"
+ },
+ {
+  "it": "Tipo (battente o scorrevole)",
+  "t": "Type (hinged or sliding)",
+  "s": "Hinged or sliding leaf.",
+  "x": "Casement: the leaf swings on the hinge. Sliding: the leaf slides sideways. With sliding the hinge and opening direction are not needed.\n\n"
+ },
+ {
+  "it": "Apre verso",
+  "t": "Opens toward",
+  "s": "Which side of the wall the leaf opens toward.",
+  "x": "“Side A” or “Side B” are the two faces of the wall. It changes toward which room (or toward the outside) the leaf swings when it opens.\n\n"
+ },
+ {
+  "it": "Larghezza",
+  "t": "Width",
+  "s": "Width of the opening, in cm.",
+  "x": "Width in cm. Door and window from 40 to 400; gate up to 800; garage door up to 600. The opening is centered on the point where you placed it.\n\n"
+ },
+ {
+  "it": "Altezza (apertura)",
+  "t": "Height (opening)",
+  "s": "Height of the opening, in cm.",
+  "x": "Height in cm. Default: door 210 (front door 220), window 120, gate 160, garage door 220. Doors from 150 to 300, windows from 20 to 300, gates and garage doors from 60 to 400.\n\n"
+ },
+ {
+  "it": "Davanzale",
+  "t": "Windowsill",
+  "s": "Height of the windowsill from the ground, in cm (windows).",
+  "x": "Distance in cm between the floor and the lower edge of the window (from 0 to 250, default 90). Under the windowsill the wall stays solid.\n\n"
+ },
+ {
+  "it": "Colore (apertura)",
+  "t": "Color (opening)",
+  "s": "Color of the frame, door or gate.",
+  "x": "“Auto” uses the default color for the type (interior door, front door, windows…), which you change for everyone in “Default colors”; a color of your own applies only to this element.\n\n"
+ },
+ {
+  "it": "ID/entità (apertura)",
+  "t": "ID/entity (opening)",
+  "s": "Home Assistant entity that says whether it is open or closed.",
+  "x": "Links the opening to a Home Assistant sensor (door/window binary_sensor, or cover). In Live the opening opens and closes according to the state. After linking, the state read appears (“open”, “closed”, or “not found or unavailable”).\n\nIf the entity is unavailable (for example a Zigbee contact without a battery) the opening appears among the Alerts with a “!”.\n\n"
+ },
+ {
+  "it": "Colore da aperta",
+  "t": "Color when open",
+  "s": "Color of this opening when it is open in Live.",
+  "x": "It appears only if the opening is linked to an entity. It is the color the opening lights up with when it is open (in 2D halo and dot, in 3D neon, also for windows). “Auto” uses the category color chosen in the default colors (Settings, Colors) and, if there is none, red. With a color chosen here, this opening ignores the category's one.\n\n"
+ },
+ {
+  "it": "Stato invertito",
+  "t": "Inverted state",
+  "s": "Swaps open and closed if the sensor works the opposite way.",
+  "x": "With “Yes” open and closed are swapped: it is used for sensors that report “on” when the door is closed. Without a linked entity it only swaps the drawing (preview).\n\n"
+ },
+ {
+  "it": "Segui in 3D",
+  "t": "Follow in 3D",
+  "s": "In Live 3D the camera goes to look when this opening changes.",
+  "x": "With the box on, in Live 3D when the opening's state changes the camera moves to look at it (drone flight), if “Follow events” in the 3D menu is on.\n\n"
+ },
+ {
+  "it": "Distanza volo",
+  "t": "Flight distance",
+  "s": "How far the camera looks at the opening (cm, empty = automatic).",
+  "x": "Distance in cm at which the camera stops when it follows the opening. Empty = automatic.\n\n"
+ },
+ {
+  "it": "Prova volo",
+  "t": "Test flight",
+  "s": "Tests the camera flight toward this opening (in 3D).",
+  "x": "Starts the camera flight toward the opening right away, as if an event had occurred, to check the distance. It works only in 3D view.\n\n"
+ },
+ {
+  "it": "Prova apertura",
+  "t": "Test opening",
+  "s": "Animates the opening to see how it opens.",
+  "x": "Opens and closes the opening to see the hinge, direction and movement. Edit only; a tap stops it.\n\n"
+ },
+ {
+  "it": "Stile del portone",
+  "t": "Garage door style",
+  "s": "Up-and-over garage door or hinged leaves.",
+  "x": "Chooses how the garage door opens: up-and-over (the panel lifts) or with leaves (it opens like a swing gate, with the leaves' settings).\n\n"
+ },
+ {
+  "it": "Durata apertura",
+  "t": "Opening time",
+  "s": "Seconds it takes to open (gate and garage door).",
+  "x": "Duration in seconds of the opening or closing animation, from 2 to 60 (default 10 for the gate, 15 for the garage door). It is used to make it move like the real one. “Test opening” uses 5 s at most so as not to make you wait.\n\n"
+ },
+ {
+  "it": "Comando",
+  "t": "Control",
+  "s": "Home Assistant entity that opens or closes (cover, switch, button, script).",
+  "x": "Entity that starts when in Live you double-tap the gate or the garage door, after a confirmation. It can be a cover, a switch, a button or a script.\n\nIf you leave it empty and the state entity is a cover, it controls that one. With no command at all, in Live the gate or the garage door only shows the state.\n\n"
+ },
+ {
+  "it": "Ingresso del Tour in casa",
+  "t": "Home tour entrance",
+  "s": "This front door is where the Walking tour enters the house.",
+  "x": "Front doors only. It marks the door through which the Walking tour (demo or real data) enters the house. A normal room is needed behind the door; if more than one front door has the box ticked, the first one is used.\n\n"
+ },
+ {
+  "it": "Partenza del Tour in casa",
+  "t": "Home tour starting point",
+  "s": "The Walking tour starts from this gate.",
+  "x": "With the box on, the Walking tour starts 10 m outside this gate. With no box ticked anywhere it uses the nearest gate that is at least 4 m from the entrance door.\n\n"
+ },
+ {
+  "it": "Partenza del Volo Drone",
+  "t": "Drone flight starting point",
+  "s": "The demo drone flight starts from here, from the ground.",
+  "x": "The demo drone flight starts from the ground at this point (gate or front door).\n\n"
+ },
+ {
+  "it": "Serratura Smart: lato",
+  "t": "Smart lock: side",
+  "s": "Puts a smart lock in place of the handle on the chosen side.",
+  "x": "Replaces the handle, on the chosen side, with a smart lock (with a face recognition unit on the other side, if you leave the box on). The sides are indicated as “interior” and “exterior” based on the neighboring rooms. “None” leaves the handle.\n\n"
+ },
+ {
+  "it": "Entità serratura",
+  "t": "Lock entity",
+  "s": "Home Assistant lock entity of the smart lock.",
+  "x": "“lock.” entity of the lock. After linking, the state read appears (for example “closed”) or “not found or unavailable”.\n\n"
+ },
+ {
+  "it": "Unità riconoscimento viso",
+  "t": "Face recognition unit",
+  "s": "Also draws the face recognition unit on the opposite side.",
+  "x": "Adds, on the side opposite the lock, the drawing of the face recognition unit. Remove it if you don't have one."
+ },
+ {
+  "it": "Ringhiera del balcone",
+  "t": "Balcony railing",
+  "s": "Balcony railing, yes or no.",
+  "x": "Adds or removes the railing around the balcony. On the sides resting against a wall it is missing by itself, so you do not have to remove it by hand.\n\n"
+ },
+ {
+  "it": "Lato dei pali (porticato)",
+  "t": "Pole side (porch)",
+  "s": "Which side of the porch the poles are on.",
+  "x": "The porch (or canopy) rests against the house on the side opposite the poles. Choose the side of the poles (Top, Right, Bottom, Left) so that the free side faces the wall of the house.\n\n"
+ },
+ {
+  "it": "Altezza lato opposto",
+  "t": "Opposite side height",
+  "s": "Height on the side against the wall (empty = the same).",
+  "x": "Empty = same height as the poles: the canopy is flat. With a different value the canopy is sloped.\n\n"
+ },
+ {
+  "it": "Pali anche sul lato opposto",
+  "t": "Poles also on the opposite side",
+  "s": "Also puts poles on the wall side.",
+  "x": "Normally the side opposite the poles rests on the wall of the house. With the box on there are poles there too, useful for a porch detached from the house.\n\n"
+ },
+ {
+  "it": "Struttura del porticato",
+  "t": "Porch structure",
+  "s": "Beam and crossbars that hold up the roof.",
+  "x": "The canopy is made of poles, a beam on the poles' side (and on the opposite side if there are poles) and crossbars that go over them. Here you adjust the height of the beam (from 5 to 60 cm), the number (from 2 to 40), width and thickness (from 3 to 40 cm) of the crossbars and how far they stick out (from 0 to 150 cm). They are all aesthetic details: they do not change the behavior.\n\n"
+ },
+ {
+  "it": "Superficie dell'area",
+  "t": "Area surface",
+  "s": "Grass, gravel, interlocking pavers or asphalt.",
+  "x": "An Area is an outdoor surface (garden, driveway, parking) without an interior floor or a name on the floor. Choose the material: it changes the starting color.\n\n"
+ },
+ {
+  "it": "Colore da entità",
+  "t": "Color from entity",
+  "s": "The area changes color according to the state of an entity.",
+  "x": "Links the area to a Home Assistant entity (switch, sensor, alarm, door, person…). For each rule you write a state (for example “on”, “armed_away”, “unavailable”) and a color: when the entity has that state the area takes the color; if the “Pulse” box is on the color pulses. If no rule matches the area stays the material's color.\n\nYou can use up to 3 rules. It is used, for example, for a driveway that turns blue when the corresponding switch is turned on, or a red lawn with the alarm armed.\n\n"
+ },
+ {
+  "it": "Prova (area)",
+  "t": "Test (area)",
+  "s": "Shows the color of a rule even without an entity.",
+  "x": "To see how the area is colored with a rule, even if the entity does not have that state. Remember to put it back on “None” at the end of the test: it stays saved in the floor plan.\n\n"
+ },
+ {
+  "it": "Altezza ringhiera e spessore soletta (balcone)",
+  "t": "Railing height and slab thickness (balcony)",
+  "s": "Height of the railing and thickness of the balcony slab.",
+  "x": "“Railing height” (from 60 to 200 cm, default 100) appears only with the railing on. “Slab thickness” (from 5 to 60 cm, default 20) is the thickness of the balcony floor.\n\n"
+ },
+ {
+  "it": "Pali del porticato",
+  "t": "Porch poles",
+  "s": "Height, number and section of the porch poles.",
+  "x": "“Pole-side height” from 100 to 800 cm; “Number of poles” from 2 to 16; “Pole cross-section” from 5 to 60 cm. With “Opposite side height” empty the canopy is flat.\n\n"
+ },
+ {
+  "it": "Tende del porticato",
+  "t": "Porch curtains",
+  "s": "Adds curtains under the porch, divided into panels.",
+  "x": "With “Yes” the curtains appear. “Number of fabric sheets” (from 1 to 24) divides them into sheets; with “Fabric sheets present” you turn off the ones you don't want, the others stay where they are. Sheet 1 is the one closest to the poles' side; in 2D Edit the numbers appear on the plan.\n\n"
+ },
+ {
+  "it": "Colore legno (porticato)",
+  "t": "Wood color (porch)",
+  "s": "Wood color of the porch (Auto = default).",
+  "x": "Color of the poles, beam and crossbars. “Auto” uses the default color."
+ },
+ {
+  "it": "Termosifone: entità",
+  "t": "Radiator: entity",
+  "s": "Links the radiator to a climate entity (valve, thermostat).",
+  "x": "Links the radiator to a Home Assistant “climate” entity, for example the thermostatic valve (SONOFF or similar). In Live the radiator takes on a warm color when the entity is heating and the current temperature read from the entity appears above it. To set the temperature: double tap (or double click) or long press on the radiator, the panel with − and + opens.\n\n“Heating” holds if the entity declares the “heating” action; if it does not declare it, the on/off state counts. Under the field you read what the app is understanding (for example “heating (heat, 21° → 22°)”).\n\n"
+ },
+ {
+  "it": "Caminetto e stufa: entità",
+  "t": "Fireplace and stove: entity",
+  "s": "Fire lit when the entity is on.",
+  "x": "For fireplace, stove and wood-burning cooker. Link an on/off entity (a switch, a binary sensor…): in Live the fire is seen lit when the entity is “on”.\n\n"
+ },
+ {
+  "it": "Frigorifero: entità temperatura",
+  "t": "Fridge: temperature entity",
+  "s": "Shows the fridge temperature above it.",
+  "x": "Links the fridge's temperature sensor: in Live the temperature appears above the appliance, and turns red if it exceeds “Alarm above” (default 8 °C).\n\n"
+ },
+ {
+  "it": "Allarme sopra",
+  "t": "Alarm above",
+  "s": "Temperature above which the fridge turns red.",
+  "x": "If the temperature read exceeds this value (default 8 °C) the number above the fridge turns red.\n\n"
+ },
+ {
+  "it": "Elettrodomestico: entità",
+  "t": "Appliance: entity",
+  "s": "Shows whether the appliance is running (state or power).",
+  "x": "For induction hob, dishwasher, hood, washing machine and dryer. You can link a state switch/sensor (on, running…) or a power sensor in W or kW: the appliance is “running” when the power exceeds 5 W. For induction the intensity of the burner follows the power. In 3D the appliance changes look while it works; under the field you read the state the app has understood.\n\n"
+ },
+ {
+  "it": "Entità potenza (W)",
+  "t": "Power entity (W)",
+  "s": "Power sensor: shows the watts above the appliance.",
+  "x": "Link a power sensor (W or kW) to see above the appliance the watts it draws, when they are more than 5 W (at standstill it does not appear). If you do not link it, the watts are read from the main entity when it is already in W or kW. It is not needed to know whether it is running: for that the main entity is enough.\n\n"
+ },
+ {
+  "it": "PC e notebook: entità",
+  "t": "PC and laptop: entity",
+  "s": "On or off based on an entity (for example the ping).",
+  "x": "Link an entity that says whether the computer is on: typically a “ping” sensor (binary_sensor) or a switch. In Live the PC appears on or off accordingly. If it has a power sensor you can also add “Power entity”.\n\n"
+ },
+ {
+  "it": "Prova (arredi)",
+  "t": "Test (furniture)",
+  "s": "Simulates the on state of the furniture to see the effect.",
+  "x": "Shows the furniture as if it were on (warm, fire, temperature, running) without needing an entity. It stays saved in the floor plan until you uncheck it: remember to uncheck it at the end of the test."
+ },
+ {
+  "it": "Live e Edit",
+  "t": "Live and Edit",
+  "s": "Live: you use the house. Edit: you edit the floor plan.",
+  "x": "In Live the floor plan shows the real state of the house and you control it (lights, doors, controls). In Edit you edit it: you draw walls, rooms, devices and set everything up. The data does not change when going from one to the other.\n\n"
+ },
+ {
+  "it": "2D e 3D",
+  "t": "2D and 3D",
+  "s": "2D floor plan from above, or 3D view.",
+  "x": "Switches the view between the plan from above (2D) and the house in 3D. In 3D one finger rotates the view, two fingers move it and zoom; with the mouse the wheel is the zoom, the right button (or Shift and drag) moves. The selection stays when you go from 2D to 3D in Edit.\n\n"
+ },
+ {
+  "it": "Piano",
+  "t": "Floor",
+  "s": "Chooses the floor to show.",
+  "x": "Chooses which floor of the house to see and edit. In 3D the view menu lets you show all the floors together.\n\n"
+ },
+ {
+  "it": "Inquadra tutto",
+  "t": "Fit all",
+  "s": "Centers and fits the view so the whole floor plan is visible.",
+  "x": "Centers and fits the view so the whole floor plan is visible. In 3D, with a double tap, the view goes to the top, oriented in the best way.\n\n"
+ },
+ {
+  "it": "Seleziona e sposta",
+  "t": "Select and move",
+  "s": "The basic tool: tap an element to select it and see its properties on the right, drag it to move it.",
+  "x": "The basic tool: you tap an element to select it and see its properties on the right, you drag it to move it. With Ctrl or Shift plus click you select several elements; dragging on the background you select with a box (from left to right only what is inside, from right to left also what it touches).\n\n"
+ },
+ {
+  "it": "Disegna",
+  "t": "Draw",
+  "s": "Menu of everything you can insert.",
+  "x": "Collects everything you can insert in the floor plan: floors, rooms, areas, structures, outdoor items, furniture, energy and home automation devices. After inserting an element you go back to Select; hold Shift to stay on the tool and insert more.\n\n"
+ },
+ {
+  "it": "Strumenti",
+  "t": "Tools",
+  "s": "Measure, copy, paste, duplicate.",
+  "x": "Collects the working tools: Measure, Copy, Paste, Duplicate and Deselect. Shortcuts: Ctrl+C, Ctrl+V, Ctrl+D.\n\n"
+ },
+ {
+  "it": "Piani (spostare ed eliminare)",
+  "t": "Floors (move and delete)",
+  "s": "In 3D Edit it lets you move and delete a whole floor of the house.",
+  "x": "In Edit 3D it lets you move and delete a whole floor of the house.\n\n"
+ },
+ {
+  "it": "Impostazioni generali",
+  "t": "General settings",
+  "s": "Menu of the general settings.",
+  "x": "The gear menu collects the settings that apply to the whole floor plan: floor plans, raw data, site and compass, background, grid, colors, icons, 2D and 3D behavior, connection to Home Assistant, controls and instructions.\n\n"
+ },
+ {
+  "it": "Annulla",
+  "t": "Undo",
+  "s": "Undoes the last change to the floor plan.",
+  "x": "Undoes the last change to the floor plan. It can be undone several times.\n\n"
+ },
+ {
+  "it": "Ripeti",
+  "t": "Redo",
+  "s": "Redoes the last undone change.",
+  "x": "Redoes the last undone change.\n\n"
+ },
+ {
+  "it": "Elimina",
+  "t": "Delete",
+  "s": "Deletes the selected element or elements.",
+  "x": "Deletes the selected element or elements. It can be undone with Undo.\n\n"
+ },
+ {
+  "it": "Aiuti",
+  "t": "Tips",
+  "s": "Turns the explanations on every item on or off (also with F1).",
+  "x": "When it is on, passing the mouse over an item (or holding down with your finger) the box with the explanation appears by itself, and changes as you move from one item to another.\n\nTo read a long text calmly move the pointer onto the box: it stays still and you can scroll it. It closes with ✕ or with Esc.\n\nThe F1 key does the same as this button: it turns the tips on and off. The state stays saved.\n\nItems without an explanation show the usual short tip, if there is one.\n\n"
+ },
+ {
+  "it": "Proprietà",
+  "t": "Properties",
+  "s": "Shows or hides the properties panel.",
+  "x": "The panel on the right shows the properties of the selected element (or the settings of the tool). This button shows or hides it to give more room to the floor plan.\n\n"
+ },
+ {
+  "it": "Versione",
+  "t": "Version",
+  "s": "Version number; tap for updates and instructions.",
+  "x": "Shows the version in use. Tapping it opens the guide: at the top the title with the ✕ to close it, below the buttons (PDF Manual, News, GitHub, Check for updates, Start a demo or a tour, Developer diagnostics), then the ready-made addresses, the instructions, the “Project and updates” section and your notes. “GitHub” opens the project page (in the Home Assistant app it copies its address). “Check for updates” does not look at GitHub: it checks whether the page file on this Home Assistant has a different version from the open one and, if so, reloads; it is used to try right away a file replaced by hand. With the Marketplace the updates come from Home Assistant.\n\n"
+ },
+ {
+  "it": "Vista 2D",
+  "t": "2D view",
+  "s": "Display options of the 2D floor plan.",
+  "x": "Opens the display options of the 2D floor plan. It contains three switches: Room names, Temperatures and Now playing. The choice stays on that device.\n\n"
+ },
+ {
+  "it": "Nomi stanze",
+  "t": "Room names",
+  "s": "Shows or hides the room name written on the floor.",
+  "x": "Shows or hides the room name written on the floor. A single room can hide its own name with the “Name on the floor” box in its properties.\n\n"
+ },
+ {
+  "it": "Temperature e Brano in riproduzione",
+  "t": "Temperatures and Now playing",
+  "s": "Show or hide, under each room name in the 2D plan, the temperature (if the room has a sensor) and the playing track.",
+  "x": "They show or hide, under the name of each room in the 2D plan, the temperature (if the room has a temperature sensor) and the track playing (if the room has a speaker that is playing and the room has the box on). The track is seen in Live and in Edit. They are independent: you can keep the temperature and remove the track, or the opposite. If Room names is off, none of this is seen. The same applies in the 3D view menu, with its own switches independent from the 2D ones. The choice stays on that device.\n\n"
+ },
+ {
+  "it": "Larghezza del pannello",
+  "t": "Panel width",
+  "s": "Drag to widen or narrow the properties panel.",
+  "x": "Drag to widen or narrow the properties panel. Double click: goes back to the default width. By widening it, the long text fields also get wider (Name, ID/entity, fixed text, image, background file); the numeric fields keep their size."
+ },
+ {
+  "it": "Fotovoltaico: direzione, inclinazione, tetto",
+  "t": "Solar PV: direction, tilt, roof",
+  "s": "Panel orientation: direction in degrees, tilt and elevation.",
+  "x": "“Direction”: 0° = toward the top of the plan, clockwise (default 180°, toward the bottom). The yellow strip is the lower edge, where the cable starts. “Lower edge height”: 50 cm = ground structure, 250 cm = carport. With “On the roof” direction, tilt and elevation are taken from the roof under the center of the field.\n\n"
+ },
+ {
+  "it": "Batteria: ID/entità",
+  "t": "Battery: ID/entity",
+  "s": "Charge sensor; the bar changes color with the percentage.",
+  "x": "Without a linked entity the battery shows a 70% preview in Edit. The bar is green above 50%, orange between 20% and 50%, red below 20%.\n\n"
+ },
+ {
+  "it": "Stazione meteo: direzione del vento",
+  "t": "Weather station: wind direction",
+  "s": "The orange arrow shows where the wind comes from.",
+  "x": "The orange arrow refers to the north set in “Site and compass”. In 3D the cups spin faster with the wind.\n\n"
+ },
+ {
+  "it": "Tenda da sole: motore e prova",
+  "t": "Awning: motor and test",
+  "s": "Links the awning to a cover: the length of the fabric follows its state.",
+  "x": "The fabric extends according to the state and position of the cover. “Invert” is used if the cover says “open” when the awning is retracted. “Test opening” shows a fixed percentage without Home Assistant. “Direction” 0° = the awning opens toward the right, with the wall on the opposite side; the handle on the plan rotates it by hand.\n\n"
+ },
+ {
+  "it": "Display: sorgente",
+  "t": "Display: source",
+  "s": "Image entity, file or address, or alarm state.",
+  "x": "“HA entity”: a camera or image entity, shows the latest image (it is not a smooth video). “File or address”: an image in the images folder or a web address. “Alarm”: an alarm_control_panel entity; icon and color follow the state (green disarmed, orange partial, red armed), state only and no commands.\n\n"
+ },
+ {
+  "it": "Display: testo",
+  "t": "Display: text",
+  "s": "Fixed text, Before and After, and what it does if too long.",
+  "x": "The fixed text applies only without an entity; with an entity “Before” + value + “After” appears (empty = unit of the entity). If it does not fit, “Scrolls” makes it scroll from right to left (in 3D and in Live 2D; in Edit 2D it stays still and ends with “…”; in 2D the text never exceeds the width of the display), “Shrinks” reduces it down to half and then truncates it with “…”.\n\n"
+ },
+ {
+  "it": "Display: struttura trasparente",
+  "t": "Display: transparent frame",
+  "s": "No box and no black background: only the drawing and the text remain.",
+  "x": "With “Transparent” the display has no box and no black background. In Edit a thin outline is seen to find it again.\n\n"
+ },
+ {
+  "it": "Display: direzione a parete",
+  "t": "Display: wall direction",
+  "s": "A wall display does not snap to walls: you position it yourself.",
+  "x": "With Alt the step is 1 cm. “Direction” is the way the screen faces (0° = toward the top of the plan, clockwise; the arrow in 2D shows where it looks). Put it on the wall, choose the direction and use “Overhang” to rest it against the face (half the wall thickness + 2 cm). “Double-sided” makes the text readable also from the back.\n\n"
+ },
+ {
+  "it": "Telecamera: cono e maniglie",
+  "t": "Camera: cone and handles",
+  "s": "Direction, aperture and range are adjusted with the handles on the floor plan.",
+  "x": "The blue handle (tip) changes direction and range, the orange ones the aperture (with Alt 1° at a time). Direction 0° = toward the top, clockwise. “Vertical aperture” and “Tilt” apply only in 3D (0° = horizontal, 90° = downward; empty = 25°, video intercom 8°).\n\n"
+ },
+ {
+  "it": "Telecamera: figure e immagine",
+  "t": "Camera: figures and image",
+  "s": "Neon figure (3D only) in the cone, and image next to the camera.",
+  "x": "With “Person” or “Vehicle” on it shows in 3D the neon figure (red person 175 cm walking, green SUV car 450 cm, all in solid shapes and facing the camera) in the cone, halfway along the range; “Animal figure” shows the yellow dog, and requires the “Animal” entity (the box stays off until you specify it); in 3D, when there is a figure for that detection, the symbol with the text is no longer seen and only the figure remains (in other cases, like “Motion”, the symbol stays); in 2D it does not appear, there the cone, symbol and waves remain; the car does not appear if the camera is inside a room. “Show cam” (off by default): in Live 3D, during a detection, the image of the camera entity chosen in “ID/entity” appears next to the camera. In Live (2D and 3D) a double tap on the camera opens or closes the image by hand, even without a detection; a long press opens the actions: the spotlight (only if specified in this field) and the siren of the same Home Assistant device, when there is one (the siren asks for confirmation). The image box has an X at the top right to close it.\n\n"
+ },
+ {
+  "it": "Telecamera: luce bianca",
+  "t": "Camera: white light",
+  "s": "Light entity of the camera's light (spotlight).",
+  "x": "Light entity of the spotlight. In Live, hold down on the camera: in the actions panel the spotlight turns on and off with a tap and “Adjust…” opens intensity and color. A double tap on the camera instead opens the image."
+ },
+ {
+  "it": "Colori default (pannello)",
+  "t": "Default colors (panel)",
+  "s": "Colors used by elements with the “Auto” color.",
+  "x": "The panel collects the “starting” colors of the floor plan, divided into groups: doors and windows (closed and open), walls, rooms and floors, roofs and outdoors. Every element whose color is on “Auto” uses these values; an element with a hand-chosen color does not change.\n\nIt opens from General settings. Each row has the color selector and the “Default” button, which removes your choice and goes back to the original color.\n\n“Restore defaults”, at the bottom, removes all your choices in this panel in one go. With “Done” you go back to the selection tool.\n\n"
+ },
+ {
+  "it": "Porta interna e Portoncino",
+  "t": "Interior door and Front door",
+  "s": "Color of the interior doors / of the front door.",
+  "x": "Color used by all interior doors (or by the entrance front doors) that have the color on “Auto”. It applies in 2D and in 3D. A door with its own color stays as it is.\n\n"
+ },
+ {
+  "it": "Finestre",
+  "t": "Windows",
+  "s": "Color of the window frames.",
+  "x": "Color of the window frames with “Auto” color, in 2D and in 3D. The glass does not change.\n\n"
+ },
+ {
+  "it": "Colore da aperta (finestre, porte, cancelli)",
+  "t": "Color when open (windows, doors, gates)",
+  "s": "Color of linked doors, windows and gates when they are open.",
+  "x": "The “Doors and windows” group is a grid: one row for interior door, front door, windows, gates and garage doors; two columns, “Closed” and “Open”. “Open” is the color with which the opening linked to an entity lights up in Live when it is open (in 2D with a halo and a dot, in 3D like a neon, also for windows). The default is red. “Closed” is the color used when the opening is closed or not linked. Gates and garage doors have only the open color.\n\nEach box is the small color square, with the code under it. You tap the square to choose it. The “⋯” button opens a small menu: “Copy” remembers the color of the box, “Paste” applies the last color copied (or chosen), “Default” removes your choice and goes back to the original color (for “Open”: red).\n\nThe same “⋯” menu is on all the color rows of this panel (walls, wall interior, floor, roofs, trees, ground) and on every color field in the elements' properties (door, light, etc.): there it has only “Copy” and “Paste”, because “Auto” and the other buttons stay in their place.\n\nThe color of a single opening is changed from its properties (“Color when open”) and takes precedence over the category's.\n\n"
+ },
+ {
+  "it": "Tetti",
+  "t": "Roofs",
+  "s": "Color of the roof slopes.",
+  "x": "Color of the roof slopes with “Auto” color. Visible in 2D and in 3D (when the roof is not hidden).\n\n"
+ },
+ {
+  "it": "Finitura muri (3D)",
+  "t": "Wall finish (3D)",
+  "s": "Texture of the walls in 3D (outside).",
+  "x": "Texture applied to the outside of the walls in 3D (plaster, brick, stone…). With “Solid color” the walls use the color chosen in “Walls (3D)”. It has no effect in 2D.\n\n"
+ },
+ {
+  "it": "Finitura interno muri (3D)",
+  "t": "Inner wall finish (3D)",
+  "s": "Texture of the inner side of the walls in 3D.",
+  "x": "Like the wall finish, but for the inner side. With “Solid color” “Wall interiors with finish” is used.\n\n"
+ },
+ {
+  "it": "Interno muri con finitura (3D)",
+  "t": "Wall interiors with finish (3D)",
+  "s": "Color of the inner side of the walls when there is a finish.",
+  "x": "Color of the inner side of the walls that have an exterior finish: it is needed so that an exterior texture (for example brick) is not also seen inside the rooms.\n\n"
+ },
+ {
+  "it": "Muri (3D)",
+  "t": "Walls (3D)",
+  "s": "Color of the walls in 3D.",
+  "x": "Color of the walls in 3D when the finish is “Solid color”.\n\n"
+ },
+ {
+  "it": "Pavimento stanze (3D)",
+  "t": "Room floors (3D)",
+  "s": "Color of the room floors in 3D.",
+  "x": "Color of the room floors with “Auto” color, in 3D.\n\n"
+ },
+ {
+  "it": "Intensità colore stanze (2D)",
+  "t": "Room color intensity (2D)",
+  "s": "How visible the room color is in the 2D plan.",
+  "x": "It is a slider: in percent, from 0 (no tint) to 100 (full color), in steps of 5. While you drag it the plan changes immediately; the value is saved when you let go. It applies only to 2D, in Edit and in Live, to all rooms: both those with a chosen color and those on “Auto”. In 3D the floor always stays its solid color. The default is 20; with “Default” or “Restore defaults” it goes back there. Balconies, pools, porches and rooms with detected presence (which are colored more strongly) do not change.\n\n"
+ },
+ {
+  "it": "Chioma alberi e cespugli",
+  "t": "Tree and bush foliage",
+  "s": "Color of the foliage of trees and bushes.",
+  "x": "Color of the foliage of trees and bushes with “Auto” color. The trunk does not change.\n\n"
+ },
+ {
+  "it": "Terreno (3D)",
+  "t": "Ground (3D)",
+  "s": "Color of the ground around the house in 3D.",
+  "x": "Color of the ground in 3D. With “Real light” on (Live only) the ground darkens by itself when the sun is low or it is night; with the neutral light (Edit, or Live with “Real light” off) it does not change with the time.\n\n"
+ },
+ {
+  "it": "Applica a tutti gli elementi",
+  "t": "Apply to all elements",
+  "s": "Brings the elements' own colors to the default colors.",
+  "x": "Clears the own color of doors, windows, walls, rooms, roofs and trees, so they all go to the default colors. Before doing it, it tells you how many elements change and asks for confirmation. It can be undone with Undo (Ctrl+Z).\n\n"
+ },
+ {
+  "it": "Nascondi in Live 2D",
+  "t": "Hide in Live 2D",
+  "s": "In Live 2D it is not seen and cannot be touched; in 3D it stays.",
+  "x": "It is for purely decorative or bulky elements (trees, fireplace, curtains, pole…) that in Live 2D would cover the devices you want to touch. It is on all devices (sensors, outlets, switches, lights, thermostat, lock, speaker, cameras, hub, Zigbee repeaters and coordinator, television, remote, car, battery, awning, solar PV): it is an option, you turn it on only where you do not want to see the element on the plan in Live. With the box on in Live 2D the element is not drawn and cannot be touched. In Edit it stays on the plan, dimmed; in 3D nothing changes.\n\n"
+ },
+ {
+  "it": "Palo: montarci dispositivi",
+  "t": "Pole: mounting devices",
+  "s": "Cameras and weather stations placed on the pole mount themselves.",
+  "x": "A camera or a weather station with its center on the pole (or less than 15 cm from its edge) mounts on the pole: in the panel “Mounted on the pole” appears and the “To the top of the pole” button brings the device to the top. The height of the pole is the maximum limit of the elevation at which they mount.\n\n"
+ },
+ {
+  "it": "Albero di Natale: addobbi",
+  "t": "Christmas tree: decorations",
+  "s": "The pine's decorations are seen only in the chosen period.",
+  "x": "Only the pine can be decorated. By default the decorations appear from 8 December to 6 January and then disappear by themselves; you change the dates below, or turn on “Show also outside the dates” to have them always. Baubles, cascade and spiral are three different styles, each with its own options."
+ },
+ {
+  "it": "Piani",
+  "t": "Floors",
+  "s": "Opens the floors panel: name, number, elevation (height of the floor above the ground) and height of each floor.",
+  "x": "Opens the floors panel: name, number, elevation (height of the floor above the ground) and height of each floor; add a floor above or below, move it up or down, duplicate it. At least one floor is required.\n\n"
+ },
+ {
+  "it": "Stanze",
+  "t": "Rooms",
+  "s": "Groups the tools to draw rooms: rectangular, freehand and automatic.",
+  "x": "Groups the tools to draw rooms: rectangular, freehand and automatic. Rooms provide the floor, the name and let the drone enter through the doors.\n\n"
+ },
+ {
+  "it": "Rettangolare",
+  "t": "Rectangular",
+  "s": "Draws by dragging a rectangle (room or area).",
+  "x": "Draws by dragging a rectangle (room or area). The corners move together; with “Freehand shape” in the panel you can then move each vertex.\n\n"
+ },
+ {
+  "it": "Automatica",
+  "t": "Automatic",
+  "s": "The room is calculated from the surrounding walls, without drawing the outline.",
+  "x": "The room is calculated from the surrounding walls, without having to draw the outline.\n\n"
+ },
+ {
+  "it": "Aree",
+  "t": "Areas",
+  "s": "Groups the tools to draw outdoor areas (grass, gravel, pavers, asphalt): rectangular or freehand.",
+  "x": "Groups the tools to draw outdoor areas (grass, gravel, interlocking pavers, asphalt): rectangular or freehand. The surface type is chosen in the panel.\n\n"
+ },
+ {
+  "it": "Muro",
+  "t": "Wall",
+  "s": "Draws a wall between two points.",
+  "x": "Draws a wall between two points. Thickness, height, finish and more are changed in the properties. Snaps help keep lines straight; with Alt held down the snap turns off.\n\n"
+ },
+ {
+  "it": "Porta",
+  "t": "Door",
+  "s": "Inserts a door on a wall: tap the wall where you want it.",
+  "x": "Inserts a door on a wall: by tapping the wall at the desired point. It can be linked to an entity (sensor or lock) to see it open or closed in Live.\n\n"
+ },
+ {
+  "it": "Finestra",
+  "t": "Window",
+  "s": "Inserts a window or French window on a wall.",
+  "x": "Inserts a window or French window on a wall. Size, opening and shutter are set in the properties; it can be linked to a sensor to see it open in Live.\n\n"
+ },
+ {
+  "it": "Scala",
+  "t": "Stairs",
+  "s": "Inserts a staircase: straight, L-shaped, U-shaped or spiral.",
+  "x": "Inserts a staircase: straight, L-shaped, U-shaped or spiral. The floor above has the stairwell void.\n\n"
+ },
+ {
+  "it": "Tetto",
+  "t": "Roof",
+  "s": "Drag a box, the roof is created with two slopes and then shaped with the handles (slope, overhang…).",
+  "x": "You drag a box, the roof is created with two slopes and then shaped with the handles (slope, overhang, thickness, color).\n\n"
+ },
+ {
+  "it": "Tenda da sole",
+  "t": "Awning",
+  "s": "Motorized awning: it rests on the wall and links to a cover entity to see it open and close.",
+  "x": "Motorized awning: it rests on the wall and links to a cover entity to see it open and close.\n\n"
+ },
+ {
+  "it": "Cancello",
+  "t": "Gate",
+  "s": "Inserts a gate on a fence or a wall.",
+  "x": "Inserts a gate on a fence or a wall. It can be linked to an entity and the drone uses it as an opening.\n\n"
+ },
+ {
+  "it": "Albero",
+  "t": "Tree",
+  "s": "Inserts a plant, tree or bush; height and diameter are changed in the properties.",
+  "x": "Inserts a plant, tree or bush; height and diameter are changed in the properties. With the dedicated option it can have Christmas lights.\n\n"
+ },
+ {
+  "it": "Arredi",
+  "t": "Furniture",
+  "s": "Contains the furniture divided by room: Bedroom, Living room, Kitchen, Bathroom, Office, Workshop.",
+  "x": "Contains the furniture divided by room: Bedroom, Living room, Kitchen, Bathroom, Office, Workshop. Passing the mouse over shows the 3D preview. To insert a piece of furniture choose the item and tap the plan; then you move and rotate it after selecting it. Size, color and variants (bed size, sofa seats, doors, drawers) are in the properties. Small devices (sensors, lamps, displays) can rest on top.\n\n"
+ },
+ {
+  "it": "Auto",
+  "t": "Car",
+  "s": "Inserts a car (sedan or SUV, color of your choice).",
+  "x": "Inserts a car (sedan or SUV, color of your choice). You can link the charge in %, “charging” and “plugged in”: green outline when charging, blue if plugged in.\n\n"
+ },
+ {
+  "it": "Fotovoltaico",
+  "t": "Solar PV",
+  "s": "Inserts a field of solar panels.",
+  "x": "Inserts a field of solar panels. You link the power produced (an entity) and in Live the panels and the cable are animated.\n\n"
+ },
+ {
+  "it": "Batteria",
+  "t": "Battery",
+  "s": "Inserts a storage battery; link the charge in % and the power to see the level and flow in Live.",
+  "x": "Inserts a storage battery; you link the charge in % and the power to see in Live the level and the flow.\n\n"
+ },
+ {
+  "it": "Dispositivi domotici",
+  "t": "Home automation devices",
+  "s": "Lights, sensors, controls, audio, displays, computers.",
+  "x": "Groups all the devices that can be linked to Home Assistant: hub, lights, sensors and cameras, controls, audio, displays, television and computer. After inserting one, you link the entity to it in the panel.\n\n"
+ },
+ {
+  "it": "Hub domotico",
+  "t": "Home automation hub",
+  "s": "Inserts a hub that runs a Home Assistant script: in Live a double tap launches the linked script.",
+  "x": "Inserts a hub that runs a Home Assistant script: in Live a double tap launches the linked script. The LED turns green when the script has run, red if it does not start or does not answer within 8 seconds; you can ask for confirmation before running. Under the script, “+ Data” adds rows with name and value (for example name = Night): the script receives them as variables, as in the Script command buttons.\n\n"
+ },
+ {
+  "it": "Luci",
+  "t": "Lights",
+  "s": "Groups the various types of light.",
+  "x": "Groups the various types of light. Each light is linked to a Home Assistant light entity: in Live it turns on and off like the real one, with its color and brightness. Height and radius of the light are set in the properties.\n\n"
+ },
+ {
+  "it": "Applique esterno su/giù",
+  "t": "Outdoor wall light up/down",
+  "s": "Wall light that lights up and down, with a single entity.",
+  "x": "The outdoor wall light that lights up and down along the wall.\n\nHow to insert it: choose “Outdoor wall light up/down” and tap the plan near the wall. It rests on the nearest wall, on the side where you placed it.\n\nIt is linked to a single Home Assistant light entity, which turns the up light and the down light on or off together. In 3D, when it is on, on the wall the light comes out of the two slits and fans out upward and downward (there is no halo around the body), and the light is truly projected: a downward beam and an upward one light up the nearby wall, floor and ceiling. With shadows on, only the downward beam casts a shadow. Height, radius, intensity and color are adjusted in the panel.\n\n"
+ },
+ {
+  "it": "Faretto esterno",
+  "t": "Outdoor spotlight",
+  "s": "Wall floodlight: lights outward, forward and down.",
+  "x": "The classic outdoor spotlight (floodlight), fixed to a wall at 250 cm height.\n\nHow to insert it: choose “Outdoor spotlight” and tap the plan near the wall. It rests on the nearest wall and looks toward the side where you placed it: tapping outside the house it lights the garden, not the room.\n\nHow to adjust it, in the spotlight's panel:\n- Height: from the ground (default 250 cm).\n- Light radius: how far the beam reaches (default 12 m).\n- Downward tilt: 35° by default. The higher it is, the closer to the wall the beam falls; the lower it is, the farther the beam reaches.\n- Intensity and color.\n- Direction: the handle (dot that appears when you select it, in 2D and in 3D) rotates the spotlight. With the direction set the spotlight sits on the side of the wall it faces: if you want it on the outer face, rotate the handle outward and then drag it near the wall, even from the inside. Without a direction it looks from the side where you placed it, as before.\n\nWhat you see: in Edit 2D and 3D the spotlight's symbol and model. In Live, like all lights, it turns on and off like the linked Home Assistant entity: in 3D it lights the ground with a directional beam and a halo, in 2D it draws a sector of light in front of the wall.\n\nIt is linked to a Home Assistant light entity, like the other lights.\n\n"
+ },
+ {
+  "it": "Sensori e telecamere",
+  "t": "Sensors and cameras",
+  "s": "Groups the sensors (motion, presence, temperature, weather, generic) and the cameras.",
+  "x": "Groups the sensors (motion, presence, temperature, weather, generic) and the cameras. Each sensor is linked to a Home Assistant entity: in Live it shows the state (for motion and presence also the detection cone, for temperature the value). With “Follow in 3D” the 3D camera flies to the event when it triggers.\n\n"
+ },
+ {
+  "it": "Telecamera",
+  "t": "Camera",
+  "s": "Inserts a camera to link to a camera entity.",
+  "x": "Inserts a camera to link to a camera entity. In Live 3D, when it detects something, a box with the image appears next to the camera (double tap to enlarge it). The box moves where you want: drag it with the mouse or your finger (if the image is enlarged, hold for half a second until the edge lights up, then move). At maximum size (double tap) the box stays centered and does not move; at the bottom right the spotlight and siren buttons appear (if the camera has them: a siren “unavailable” in Home Assistant, that is not on board, does not appear; the siren asks for confirmation and, if it supports the duration like Reolink, it sounds for 6 seconds and stops by itself) and the closing X. In Live 3D it stays under the top bar when it is visible. It is not remembered: when reopened it goes back to the automatic position. Direction, field and range are set in the properties.\n\n"
+ },
+ {
+  "it": "Comandi",
+  "t": "Controls",
+  "s": "Groups switch, 4-button remote, socket, smart lock and thermostat, to link to an entity.",
+  "x": "Groups switch, 4-button remote, socket, smart lock and thermostat, to link to a Home Assistant entity: in Live switch and socket turn on and off with a double tap; smart lock and thermostat show and control their state.\n\n"
+ },
+ {
+  "it": "Telecomando 4 tasti",
+  "t": "4-button remote",
+  "s": "Battery remote (for example IKEA) to link to its entity.",
+  "x": "Inserts a four-button remote, on a wall or on a piece of furniture. It is a variant of the switch: it does not control anything by itself, it is used to see where it is and to link it to Home Assistant.\n\nIn the properties, “Rests on” chooses how it sits: “Resting” lays it flat on the furniture below it (for example the desk) and you rotate it with “Rotation”; with “Free height”, or if there is no furniture below, it stands upright, for example attached to a wall or a door, at the height you set.\n\nAs entity choose any of the remote's event entities (for example the left button's): it is the whole device that is linked to the Zigbee network, and the low battery is found by itself. It does not matter which button you choose: the network ring lights up for the press of any of them. If the remote is in ZHA, it also appears in the Zigbee network as a node; with the live animation the ring lights up when the linked entity changes. Note: battery remotes sleep and talk only when you press a button or now and then for the battery, so the communication line is seen only at those moments, and ZHA often marks them “unavailable”.\n\n"
+ },
+ {
+  "it": "Speaker",
+  "t": "Speaker",
+  "s": "Inserts a speaker to link to a media player entity.",
+  "x": "Inserts a speaker to link to a media player entity. In Live a double tap, or a long press, opens the controls window (play, volume, track) and the Radio button, which appears only if StaRadio is installed (sensor sensor.staradio_preferiti), shows StaRadio's favorite stations and starts one on the speaker. In 3D the ring at the base lights up when it plays. When it plays (not paused), above the symbol, in 2D and in 3D, three green bars appear that go up and down, as in StaRadio: with the bars the on/off dot does not appear; in 3D the bars always stand upright and face the camera, and if the speaker is behind a wall or a roof they hide (behind a transparent wall they fade). In Edit, in the “Device icons” panel, you can choose “Green bars” (default), “Blue waves” or “No animation”.\n\n"
+ },
+ {
+  "it": "Display",
+  "t": "Display",
+  "s": "Inserts a display: text (shows an entity's value with prefix and suffix), image, or alarm.",
+  "x": "Inserts a display: text (shows the value of an entity with prefix and suffix), image, or alarm. The television is a separate display.\n\n"
+ },
+ {
+  "it": "Display antifurto",
+  "t": "Alarm display",
+  "s": "Inserts an alarm panel that shows the system state (states and cage) linked to an entity.",
+  "x": "Inserts an alarm panel that shows the system state (states and cage) linked to an entity.\n\n"
+ },
+ {
+  "it": "Computer",
+  "t": "Computer",
+  "s": "Groups desktop PCs and laptops: link them to an entity to show their state; settings are in the properties.",
+  "x": "Groups desktop PCs and laptops: they are linked to an entity to show its state; the settings are in the properties.\n\n"
+ },
+ {
+  "it": "Copia",
+  "t": "Copy",
+  "s": "Copies the selected elements.",
+  "x": "Copies the selected elements. Then Paste inserts them where you tap. Shortcut: Ctrl+C.\n\n"
+ },
+ {
+  "it": "Struttura",
+  "t": "Structure",
+  "s": "Groups walls, doors, windows, stairs, roofs, skylights, chimneys, awnings, balconies and porches.",
+  "x": "Groups walls, doors, windows, stairs, roofs, skylights, chimneys, awnings, balconies and porches.\n\n"
+ },
+ {
+  "it": "Esterno",
+  "t": "Outdoors",
+  "s": "Groups the garden elements: fence, gate, garage door, pole, tree and pool.",
+  "x": "Groups the garden elements: fence, gate, garage door, pole, tree and pool.\n\n"
+ },
+ {
+  "it": "Energia",
+  "t": "Energy",
+  "s": "Groups Car, Solar PV and Battery.",
+  "x": "Groups Car, Solar PV and Battery.\n\n"
+ },
+ {
+  "it": "Apri tutto",
+  "t": "Expand all",
+  "s": "Opens all the menu groups, including the nested ones.",
+  "x": "Opens together all the groups and the items with variants, to see the whole menu at once. From there each group opens and closes on its own.\n\n"
+ },
+ {
+  "it": "Chiudi tutto",
+  "t": "Collapse all",
+  "s": "Closes all the menu groups.",
+  "x": "Closes all the groups. Afterwards the menu goes back to working like an accordion: opening one group closes the other.\n\n"
+ },
+ {
+  "it": "Stazione meteo",
+  "t": "Weather station",
+  "s": "Two Ecowitt models: WS69 with cups and WS90 ultrasonic.",
+  "x": "Collects the weather station's measurements (temperature, humidity, pressure, wind, rain, light) from Home Assistant entities: each measurement is linked to its own entity in the panel.\n\nChoose the model you really have: the WS69 has the rain gauge with the arm, the cup anemometer and the wind vane; the WS90 is a single body with the ultrasonic anemometer. Only the drawing on the plan and in 3D changes.\n\n"
+ },
+ {
+  "it": "Mobile a cubi: fondo aperto",
+  "t": "Cube unit: open back",
+  "s": "Removes the back panel: you can see through to the other side.",
+  "x": "On the “Cube unit” (Furniture → Living room), check “Open back” to remove the back panel: in 3D you see through the cells, as in an open shelf. By default the back is there. Nothing changes in 2D."
+ },
+ {
+  "it": "Montaggio (display)",
+  "t": "Mounting (display)",
+  "s": "Where the display sits: on the wall, standing, on the floor or on the roof.",
+  "x": "- On the wall: hangs on a wall, with “Center height” and “Overhang”.\n- Standing: sits on a piece of furniture or on the ground (television, screen on a table) and you rotate it with “Faces toward”.\n- On the floor: lying on the ground; it is the only mounting in which the image is also seen in 2D.\n- On the roof: follows the slope under the display and disappears if you hide the roof in 3D.\n\n"
+ },
+ {
+  "it": "Sporgenza",
+  "t": "Overhang",
+  "s": "How far the display sticks out from the wall, in cm.",
+  "x": "A wall display placed on the axis of a wall ends up inside the wall and cannot be seen. With “Overhang” you bring it out toward the face it looks at: if needed, the panel writes the right value by itself.\n\n"
+ },
+ {
+  "it": "Immagine da file",
+  "t": "Image from file",
+  "s": "Where to put the file and how to upload it with “Browse…”.",
+  "x": "With the “File or address” source you write the name of a file (for example photo.png) or a full web address. The files are in the Home Assistant /config/home3drone/immagini/ folder, the same as the background. “Browse…” chooses the image from your device, uploads it to that folder and writes the name in the field (PNG, JPG, WEBP or GIF, maximum 8 MB; the connection to Home Assistant is required). If the folder already contains a file with the same name it asks whether to replace it.\n\n"
+ },
+ {
+  "it": "Aggiorna ogni",
+  "t": "Refresh every",
+  "s": "How many seconds between image refreshes.",
+  "x": "With a Home Assistant entity, if you leave it empty, the image refreshes every 5 seconds. With a file or an address, if you leave it empty, it never refreshes: that is fine for a fixed photo, while for an image that changes (for example a webcam) set a time.\n\n"
+ },
+ {
+  "it": "Mostra l'immagine in 2D",
+  "t": "Show the image in 2D",
+  "s": "Thumbnail of the image on the 2D plan, as wide as the display.",
+  "x": "For image displays mounted on the wall or standing. In 2D a small image as wide as the display appears, on the side it faces, in Edit and in Live. With floor or roof mounting the image is already seen inside the display. It is off by default: each thumbnail is one more image to load from Home Assistant and on slow tablets it weighs. In 3D nothing changes.\n\n"
+ },
+ {
+  "it": "Ruota come il display (2D)",
+  "t": "Rotate like the display (2D)",
+  "s": "Appears with “Show the image in 2D”.",
+  "x": "It appears with “Show the image in 2D”. By default the thumbnail always stays upright, so it can be read. With the box on it tilts like the display: upside down if the display faces down, sideways on a vertical wall. It is needed only if you want to see the image oriented as on the wall."
+ },
+ {
+  "it": "Drone: orbita e missione",
+  "t": "Drone: orbit and mission",
+  "s": "Automatic Live 3D camera: orbits around the house or flies a mission between POIs.",
+  "x": "The drone is an automatic camera for the 3D view, designed to keep the house in view on a tablet or a fixed monitor.\n\nIt has two ways of working:\n- Orbit: if there are fewer than 2 POIs, the camera slowly turns around the house, swinging back and forth along an arc.\n- Mission: with at least 2 POIs (viewpoints that you save) the camera flies from one to another, stops to frame, then moves on again. When it reaches the last one it goes back to the first, forever.\n\nWhen it starts by itself: only in Live 3D, with “Auto orbit” checked, after the set inactivity time without you touching the screen.\n\nWhen it stops:\n- at the first touch, mouse movement, wheel or key;\n- when an alarm triggers: the camera goes to the event (see “Follow alarm”);\n- if the page is not visible.\n\nTo try it without waiting and without switching to Live there are the “Test” (orbit) and “Test mission” buttons.\n\nIt does nothing in 2D: the drone exists only in the 3D view.\n\n"
+ },
+ {
+  "it": "Orbita automatica",
+  "t": "Auto orbit",
+  "s": "Enables the drone to start automatically after a while without touching the screen.",
+  "x": "This checkbox enables the automatic start of the drone in Live 3D, both for the orbit and for the mission: if it is unchecked the drone does not start by itself (it remains possible only with the “Test” buttons).\n\nWhich of the two modes starts is decided by the number of POIs: fewer than 2 = orbit, 2 or more = mission.\n\nIt starts after the “Starts after” time without touches, only in Live; in Edit it never starts by itself.\n\n"
+ },
+ {
+  "it": "Parte dopo",
+  "t": "Starts after",
+  "s": "Seconds without touches before the drone starts (minimum 3).",
+  "x": "Seconds of inactivity (no touch, no mouse movement on the view) after which the drone starts by itself in Live. The minimum is 3.\n\nExample: with 20 the drone starts after 20 seconds in which nobody touches the screen, and at the first touch it stops and gives you the controls back.\n\nIt applies to the orbit and to the mission.\n\n"
+ },
+ {
+  "it": "Altezza",
+  "t": "Height",
+  "s": "Camera height in orbit, in meters (minimum 1).",
+  "x": "Height at which the camera turns during the orbit, in meters above the ground. Minimum 1.\n\nThe camera always looks at the center of the house: the higher the height, the more the view is from above. With 6 m (default) the roof and the facades are clearly seen.\n\nIt applies only to the orbit; in the mission the height is that of each POI.\n\n"
+ },
+ {
+  "it": "Distanza",
+  "t": "Distance",
+  "s": "Orbit radius in meters from the center; empty = automatic.",
+  "x": "Radius of the orbit, in meters from the center of the house. If you leave the field empty the distance is calculated by itself based on the size of the house, so it frames the whole of it.\n\nIncrease it if the house does not fit on the screen, reduce it for a tighter shot. It applies only to the orbit.\n\n"
+ },
+ {
+  "it": "Tempo",
+  "t": "Time",
+  "s": "Seconds for a complete orbit swing (back and forth).",
+  "x": "Duration, in seconds, of a complete swing of the orbit: the camera goes to one end of the arc, comes back to the other and then returns to the starting point. The higher it is, the slower the movement.\n\nNote: it is a different time from those of the mission. “Time” concerns only the orbit; for the mission “Speed” or “Seconds to fly” are needed, and the dwell time.\n\n"
+ },
+ {
+  "it": "Arco",
+  "t": "Arc",
+  "s": "Width in degrees of the orbit swing (from 20 to 360).",
+  "x": "Width of the orbit's swing, in degrees. With 160 the camera moves 80° to one side and 80° to the other from the point it starts from; with 360 it goes all the way around the house.\n\nThe value is kept between 20 and 360. It applies only to the orbit.\n\n"
+ },
+ {
+  "it": "Prova orbita",
+  "t": "Test orbit",
+  "s": "Starts the orbit for 20 seconds, even in Edit.",
+  "x": "Starts the orbit for about 20 seconds, even in Edit and even if “Auto orbit” is not checked, so you can adjust height, distance, time and arc without waiting.\n\nThe 3D view must be open. A tap stops it before the 20 seconds.\n\n"
+ },
+ {
+  "it": "Velocità",
+  "t": "Speed",
+  "s": "Flight speed between POIs in m/s; empty = use the seconds per leg.",
+  "x": "Flight speed of the mission in meters per second. With the speed set each leg lasts as long as needed to cover it: a long leg, or one that goes around walls, lasts longer than a short one. The duration of a leg does not go below 2.5 seconds.\n\nIf you leave the field empty “Seconds to fly from one POI to the next” applies.\n\nExample: 3 m/s is a brisk walk, suitable for a house; 10 m/s is a decisive flight, suitable for a large garden.\n\n"
+ },
+ {
+  "it": "Secondi per volare da un POI al successivo",
+  "t": "Seconds to fly from one POI to the next",
+  "s": "Duration of each leg if you don't set the speed.",
+  "x": "Duration of each leg of the mission when you do not set the speed. All the legs last this time, regardless of length: a long leg goes faster than a short one.\n\nIf to reach the POI the camera has to go around walls the leg lasts longer, up to 2.5 times this value.\n\n"
+ },
+ {
+  "it": "Sosta su ogni POI",
+  "t": "Dwell time at each POI",
+  "s": "Seconds to wait at each POI (if the POI has none of its own).",
+  "x": "Seconds the drone stays still at each POI before leaving for the next one.\n\nEach POI can have its own dwell time (“dwell” field on the POI's row): if it is empty this one applies. With 0 the drone does not stop and goes straight to the next POI.\n\n"
+ },
+ {
+  "it": "POI: i punti di vista",
+  "t": "POIs: the viewpoints",
+  "s": "POIs are the shots of the mission: you need at least 2.",
+  "x": "A POI is a saved 3D view: position, direction and distance of the camera. The list under “Mission” shows its height and distance from the center of the view.\n\nHow to create a mission:\n- Enter the 3D view and move with the mouse to where you want the first shot.\n- Press “Add POI here”.\n- Repeat for the other viewpoints.\n- Press “Test mission” to see it.\n\nOn each POI's row: dwell time, “Go”, “Update here”, arrows to change the order and ✕ to remove it.\n\nThe POI can also be outside the house, up high or inside a room: see “How it flies between POIs”.\n\n"
+ },
+ {
+  "it": "Aggiungi POI qui",
+  "t": "Add POI here",
+  "s": "Saves the current 3D view as a new POI.",
+  "x": "Saves the current 3D view as a new POI: position, direction and distance of the camera. The POI is added at the end of the list: use the arrows to move it.\n\nTo save it properly: first bring the view to the desired point, then press the button. At least 2 POIs are needed for the mission.\n\n"
+ },
+ {
+  "it": "Sosta del POI",
+  "t": "POI dwell time",
+  "s": "Wait at this POI; empty = the default one.",
+  "x": "Seconds of waiting at this POI. If you leave it empty the mission's default dwell time applies (the gray number in the field).\n\nExample: long dwell on the POI that frames the garage door, short on the others.\n\n"
+ },
+ {
+  "it": "Vai al POI",
+  "t": "Go to POI",
+  "s": "Moves the 3D view to this POI.",
+  "x": "Moves the 3D view to the POI, to check the shot or touch it up. Then you can move the view and press “Update here” to save the new shot in place of the old one.\n\n"
+ },
+ {
+  "it": "Aggiorna il POI",
+  "t": "Update POI",
+  "s": "Replaces the POI with the current 3D view.",
+  "x": "Replaces the POI with the current 3D view: after “Go”, move the view as you like and press “Update here”. The POI's dwell time does not change.\n\n"
+ },
+ {
+  "it": "Prova missione",
+  "t": "Test mission",
+  "s": "Starts the mission right away from POI 1, even in Edit.",
+  "x": "Starts the mission right away from POI 1, even in Edit, without Live and without waiting for the inactivity time. It has no time limit: it stops with a tap, the wheel or a key.\n\nWhile it flies, in 3D the POIs are numbered and the one it is heading to is yellow; in the panel its row turns yellow. This way you immediately see where it is going and what it is doing.\n\nWith “Test mission” you also check that the route does not cross walls or floors.\n\n"
+ },
+ {
+  "it": "Come vola tra i POI",
+  "t": "How it flies between POIs",
+  "s": "Goes around walls and floors, enters through outside doors and windows.",
+  "x": "The drone does not pass through walls, floors and roofs and keeps a safe distance from the structure (at least 2 meters): if the direct path is blocked, it recalculates the route and the warning “Avoiding obstacle… recalculating route” appears. If the roof is hidden in the 3D view it is not considered.\n\nIf a POI's viewpoint is inside a room (the rooms must be drawn) the camera enters through the nearest outside door or window: it aligns to the center of the opening, turns to look at it, passes through and then reaches the POI. To exit it does the reverse route.\n\nDoors are not opened: in Live the door is open or closed as it really is, and the camera passes anyway (it is a camera, not a person).\n\nThe drone does not use stairs: if two POIs are on different floors it changes floor outside, away from the slabs.\n\nLimit: if the room is closed and has no openings to the outside there is no route to calculate and the flight is in a straight line.\n\n"
+ },
+ {
+  "it": "Segui allarme",
+  "t": "Follow alarm",
+  "s": "What the camera does when a sensor or a camera triggers.",
+  "x": "When a sensor, a door or a camera triggers, the 3D camera flies to the event. It works only on devices with the “Follow in 3D” box checked in their properties.\n\nThe phases, in order:\n1. Flight to the event.\n2. Minimum dwell, counted from arrival.\n3. If the device is still active it stays longer, up to the maximum dwell (one for doors and sensors, one for cameras).\n4. Return to the previous view.\n\nAn alarm stops the drone immediately. The fields you leave empty use the default value, written in plain sight in the field.\n\n"
+ },
+ {
+  "it": "Allarme: volo",
+  "t": "Alarm: flight",
+  "s": "Seconds of the flight to the event.",
+  "x": "Duration, in seconds, of the flight to the device that raised the alarm. Empty = default value.\n\n"
+ },
+ {
+  "it": "Allarme: sosta minima",
+  "t": "Alarm: minimum dwell",
+  "s": "Minimum seconds at the event, counted from arrival.",
+  "x": "Seconds the camera stays on the event after arriving, in any case, even if the device stops being active right away.\n\n"
+ },
+ {
+  "it": "Allarme: sosta massima porte e sensori",
+  "t": "Alarm: maximum dwell doors and sensors",
+  "s": "Maximum time at the event if the sensor stays active.",
+  "x": "If at the end of the minimum dwell the sensor or door is still active, the camera stays on it up to this maximum, then goes back to the previous view. If it deactivates earlier, the camera goes back right away.\n\n"
+ },
+ {
+  "it": "Allarme: sosta massima telecamere",
+  "t": "Alarm: maximum dwell cameras",
+  "s": "Maximum time at the event for cameras.",
+  "x": "Like the maximum dwell for doors and sensors, but for camera events.\n\n"
+ },
+ {
+  "it": "Allarme: ritorno",
+  "t": "Alarm: return",
+  "s": "Seconds of the flight back to the previous view.",
+  "x": "Duration, in seconds, of the flight that brings the camera back to the view it was in before the alarm."
+ },
+ {
+  "it": "Fotovoltaico: ID/entità",
+  "t": "Solar PV: ID/entity",
+  "s": "Sensor with the power produced (W, kW or MW).",
+  "x": "You need to choose a sensor that gives the instantaneous power produced by the system: the unit (W, kW, MW) is recognized by itself. The power appears as text on the field (below 1 kW in W, above in kW) and decides how bright the panels are in 3D.\n\nWithout an entity the text shows “—”.\n\n"
+ },
+ {
+  "it": "Potenza massima (kWp)",
+  "t": "Maximum power (kWp)",
+  "s": "Peak power of the system, used as full scale.",
+  "x": "It is used as full scale: the current production divided by this power decides how lit the panels are in 3D and how fast the yellow sections of the cable run. If you leave it empty it uses 0.4 kWp per panel (the “auto” value shown in the field); set it equal to the system's nameplate power for a faithful effect.\n\n"
+ },
+ {
+  "it": "Auto: entità",
+  "t": "Car: entities",
+  "s": "Three entities: charge percentage, charging, plugged in.",
+  "x": "Each one is optional. “Charge ID/entity” is the percentage of the car's battery (percentage on the car roof, coloured by level). “Charging entity” and “Plugged-in entity” are on/off switches or sensors: the first lights the green outline (it is charging), the second the blue one (it is plugged in but not charging).\n\n"
+ },
+ {
+  "it": "Tipo (auto)",
+  "t": "Type (car)",
+  "s": "Changing the type brings the dimensions back to those of the model.",
+  "x": "Chooses the shape of the car. Note: when you change the type Length, Width and Height are brought back to the values of that model, even if you had modified them."
+ },
+ {
+  "it": "Icone dispositivi (pannello)",
+  "t": "Device icons (panel)",
+  "s": "Icon size, battery threshold and visibility in Live 2D.",
+  "x": "Collects the settings for how the device icons look on the floor plan: size, low battery threshold and which icons to show in Live 2D only when needed.\n\nIt opens from General settings. With “Done” you go back to selection.\n\n"
+ },
+ {
+  "it": "Dimensione",
+  "t": "Size",
+  "s": "Size of the icons in 2D, in percent.",
+  "x": "Enlarges or shrinks the device icons in 2D (100 = normal; empty = 100). Useful on small screens or houses with many devices close together. It does not change 3D.\n\n"
+ },
+ {
+  "it": "Batteria bassa sotto",
+  "t": "Low battery below",
+  "s": "Low battery threshold, in %.",
+  "x": "Below this percentage a device's battery is considered low and the battery symbol appears on the icon (in 2D and in 3D) and in the Alerts list. The symbol is amber below the threshold and red below half. Empty = 20.\n\n"
+ },
+ {
+  "it": "Sicurezza in Live 2D",
+  "t": "Security in Live 2D",
+  "s": "Shows the security icons always or only when active.",
+  "x": "It concerns motion sensors, doors and windows, cameras and locks. With “Only when active” in Live 2D the icon appears only while the device is active (for locks: when it is not closed), so the plan stays clean.\n\nA tap on the plan shows all the icons for 10 seconds; that first tap does not control anything. Devices in alarm, without an entity or unavailable always stay visible. In Edit and in 3D they are always seen.\n\n"
+ },
+ {
+  "it": "Luci, prese e interruttori in Live 2D",
+  "t": "Lights, power outlets and switches in Live 2D",
+  "s": "Shows lights, outlets and switches always or only when on.",
+  "x": "With “Only when active” lights, outlets and switches appear only when on. The same group also includes Zigbee repeaters and the coordinator. The same rules as “Security” apply: tap on the plan = all for 10 seconds; in alarm, without an entity or unavailable they stay visible.\n\n"
+ },
+ {
+  "it": "Audio e video in Live 2D",
+  "t": "Audio and video in Live 2D",
+  "s": "Shows speakers and TVs always or only when active.",
+  "x": "With “Only when active” speakers and TVs appear only while they play or are on. Same rules as “Security”.\n\n"
+ },
+ {
+  "it": "Riscaldamento in Live 2D",
+  "t": "Heating in Live 2D",
+  "s": "Shows thermostats always or only when heating.",
+  "x": "With “Only when heating” the thermostats appear only while they heat. If the temperature is already read under the room name, the icon is gladly hidden; in Edit and in 3D it is always seen.\n\n"
+ },
+ {
+  "it": "Temperature in Live 2D",
+  "t": "Temperatures in Live 2D",
+  "s": "Hides the temperature sensors (tap to show).",
+  "x": "With “Hidden” the temperature sensors do not appear in Live 2D (the value stays under the room name); a tap on the plan shows them for 10 seconds. Sensors with recent activity stay visible for 8 seconds."
+ },
+ {
+  "it": "Piante",
+  "t": "Floor plans",
+  "s": "List of the floor plans: open, rename, duplicate, delete.",
+  "x": "Opens the list of floor plans. Tap the name to open one (you stay in the view you had). For each floor plan you can rename, duplicate and delete it (the row turns red and asks for confirmation; the file is not erased, it becomes CANC_pianta_NAME.json). The star marks the default floor plan, the one that opens when you do not choose one. The open floor plan and the default one cannot be deleted. At the bottom there is “New floor plan”.\n\n"
+ },
+ {
+  "it": "Dati grezzi della pianta",
+  "t": "Raw floor plan data",
+  "s": "Copy, save, open and apply the content of the floor plan.",
+  "x": "Shows the content (JSON) of the open floor plan. From here you can copy it, save it to a file, open a file and apply pasted text. It is the simplest way to make a backup or to move the floor plan to another Home Assistant. The text always has the form {\"ts\": …, \"s\": {…}}, the same as the file Home3Drone saves in /config/home3drone: so you can also paste here the content of that file (for example a backup). Text without this form is not accepted.\n\n"
+ },
+ {
+  "it": "Copia (dati grezzi)",
+  "t": "Copy (raw data)",
+  "s": "Copies all the floor plan text to the clipboard.",
+  "x": "Copies all the floor plan text to the clipboard.\n\n"
+ },
+ {
+  "it": "Salva su file",
+  "t": "Save to file",
+  "s": "Saves the floor plan to a .json file on your device.",
+  "x": "Saves the floor plan to a .json file on your device. It is used for a backup.\n\n"
+ },
+ {
+  "it": "Apri file",
+  "t": "Open file",
+  "s": "Reads a floor plan .json file and shows its content in the field, without applying it yet.",
+  "x": "Reads a floor plan .json file and shows its content in the field, without applying it yet.\n\n"
+ },
+ {
+  "it": "Applica e salva",
+  "t": "Apply and save",
+  "s": "Replaces the open floor plan with the text in the field and saves it.",
+  "x": "Replaces the open floor plan with the text in the field and saves it. Note: first save a copy to a file.\n\nFor safety every floor plan that comes in (imported, copied or read from the server) is cleaned: a color that is not a real color is removed and the automatic one returns, and in names the symbols < > and straight double quotes become ‹ › ”. This way a floor plan received from others cannot contain hidden commands. Still, import only floor plans you trust.\n\n"
+ },
+ {
+  "it": "Svuota tutto",
+  "t": "Clear all",
+  "s": "Deletes the whole open floor plan, leaving it empty (the site settings stay).",
+  "x": "Deletes the whole open floor plan, leaving it empty (the site settings stay). Note: first save a copy to a file. It can be undone with Undo.\n\n"
+ },
+ {
+  "it": "Chiudi (dati grezzi)",
+  "t": "Close (raw data)",
+  "s": "Closes the raw data window.",
+  "x": "Closes the raw data window.\n\n"
+ },
+ {
+  "it": "Sito e bussola",
+  "t": "Site and compass",
+  "s": "Position of the house, north and orientation: used for the sun and weather in 3D.",
+  "x": "Contains the coordinates of the house and the direction of north. They are used for the sun and weather in 3D, so the light comes from the right side.\n\n"
+ },
+ {
+  "it": "Sottofondo",
+  "t": "Background",
+  "s": "Floor plan image to trace over.",
+  "x": "Lets you use an image as a background (for example the architect's floor plan) to trace over. “Browse” chooses the file from your device and uploads it by itself to the images folder.\n\n"
+ },
+ {
+  "it": "Passo griglia",
+  "t": "Grid step",
+  "s": "Distance of the grid snaps: 5, 10, 25 or 50 cm.",
+  "x": "Sets the snapping grid while you draw: 5, 10, 25 or 50 centimeters. With Alt held down the snap turns off and the point goes where you take it.\n\n"
+ },
+ {
+  "it": "Colori default",
+  "t": "Default colors",
+  "s": "Sets the colors used by elements with the “Auto” color (doors, front door, windows…).",
+  "x": "Sets the colors used by elements with the “Auto” color (doors, front door, windows…). Elements with their own color do not change. Each color has the “Default” button to go back to the starting one.\n\n"
+ },
+ {
+  "it": "Icone dispositivi",
+  "t": "Device icons",
+  "s": "Opens the 2D device icon settings: size, low battery threshold and how security icons look in Live 2D.",
+  "x": "Opens the 2D device icon settings: the size (in %, empty = 100), the low battery threshold (amber icon below the threshold, red below half; empty = 20) and how the security icons (motion, doors and windows, cameras, locks) look in Live 2D.\n\n"
+ },
+ {
+  "it": "Mostra elementi nascosti in Live 2D",
+  "t": "Show hidden items in Live 2D",
+  "s": "Yes: in Live 2D the elements with “Hide in Live 2D” are also seen.",
+  "x": "Yes: in Live 2D the elements with the “Hide in Live 2D” box are also seen. No: they stay hidden.\n\n"
+ },
+ {
+  "it": "Live: pulsanti che compaiono al tocco",
+  "t": "Live: buttons that appear on touch",
+  "s": "In Live the floors, Controls and floor plan name appear on touch.",
+  "x": "Yes (default): in Live the floor buttons, the Controls buttons and the floor plan name (if there is more than one) start hidden. They appear on touch, mouse movement or with a key, and after 10 seconds without touching they hide again (3 seconds if the drone is flying). They stay visible if you have opened the list of floor plans or the Controls panel. The tap that makes them appear does not press the button that was under the finger. The Alerts always stay visible. In 3D the top bar also hides along with them (see “Auto bar”). No: they always stay visible. It applies to this device. In Edit nothing changes. In the address: `autocontrols=0` (always visible) or `autocontrols=1`, and it wins over this setting.\n\n"
+ },
+ {
+  "it": "Telecamera su evento: chiudi dopo",
+  "t": "Camera on event: close after",
+  "s": "In Live 3D the camera box that appears during an event closes by itself after these seconds if you don't touch it.",
+  "x": "In Live 3D the camera box that appears during an event closes by itself after these seconds without you touching it. A double tap enlarges it to the maximum, another brings it back as it was. If you touch it, it stays visible for these seconds even after the event is over. 0 = it disappears when the event ends.\n\n"
+ },
+ {
+  "it": "Cielo: stelle di notte (3D)",
+  "t": "Sky: stars at night (3D)",
+  "s": "In 3D, with the “Sky” button on, about 250 main stars appear at night in their real positions for the date, time and place set in the Site.",
+  "x": "In 3D, with the “Sky” button on, at night about 250 main stars appear in the sky, in their real position for the date, time and place set in the Site (with the “Time bar” you see them move). They have their own color (Betelgeuse orange, Rigel light blue) and the brighter they are the larger they are. By day they are not seen, at twilight the brightest ones appear first, and the weather clouds cover them. The 3D camera looks from above toward the house: you mostly see the band of sky near the horizon. Without latitude and longitude in the Site the sky is fixed, as an example. Yes (default) or No; it applies to this device. In the address: `stars=0` (off) or `stars=1`, and it wins over this setting.\n\n"
+ },
+ {
+  "it": "Live 2D: segui eventi tra i piani",
+  "t": "Live 2D: follow events across floors",
+  "s": "In Live 2D, if a sensor or door with “Follow” triggers on another floor, the view switches to that floor.",
+  "x": "In Live 2D, if a sensor or door with “Follow” triggers on another floor, the view switches to that floor. It does not change until the seconds of the “Freeze in 2D” (“Freeze (Live)” section, further below) have passed since your last touch: each touch, move or zoom of yours restarts the wait. With Freeze off the view changes immediately. A red dot appears on the floor button as long as the event is active.\n\n"
+ },
+ {
+  "it": "Freeze dopo il tocco (Live 2D e 3D)",
+  "t": "Freeze after touch (Live 2D and 3D)",
+  "s": "In Live the app can move by itself: the “Follow” flight in 3D, the automatic floor change in 2D, the camera boxes that open for motion or the doorbell.",
+  "x": "In Live the app can move by itself: the “Follow” flight in 3D, the automatic floor change in 2D, the camera boxes that open for motion or the doorbell. If at that moment you are using the screen, for example to open the gate, the view runs away from you.\n\nWith Freeze on, for a few seconds after each touch of yours all this stays still. These count as a touch: a tap, a drag, a turn of the wheel and a key press. As long as Freeze is active, at the bottom right the countdown in seconds appears, small and faint, for example “5 s”; passing the mouse over it, or holding your finger still, “Freeze” appears. If the Controls occupy that corner, it moves above them.\n\nAn event that arrives during the Freeze is not lost: a short notice (4 seconds) appears saying what happened and “waiting”. When the Freeze ends, if that event is still active (person still detected, door still open) the “Follow” flight starts, the camera box opens or the floor changes in 2D. If in the meantime it has ended, nothing happens. Rules: only one event starts, the most recent (they do not queue); it resumes only if it began less than 60 seconds ago; events caused by a command of yours are not resumed (for example the gate sensor that you have just opened from the app, within 20 seconds). If you keep touching the screen the Freeze renews and the event waits. A camera box that is already open stays as it is. In Edit there is no Freeze.\n\nYes (default) or No; it applies to this device. In the address: `freeze=0` (off) or `freeze=1`, and it wins over this setting.\n\n"
+ },
+ {
+  "it": "Scritta «5 s» del Freeze (in basso a destra)",
+  "t": "Freeze “5 s” label (bottom right)",
+  "s": "Seconds left until the end of the Freeze.",
+  "x": "It is the Freeze countdown: it shows for how many seconds the app stays still, starting from your last touch. It appears only in Live, while the Freeze is active, and disappears by itself. If the Controls occupy that corner, it moves above them. The seconds are changed in General settings, “Freeze (Live)” section.\n\n"
+ },
+ {
+  "it": "Freeze in 3D: secondi dopo l'ultimo tocco",
+  "t": "Freeze in 3D: seconds after the last touch",
+  "s": "How many seconds after the last touch the app stays still in 3D view.",
+  "x": "How many seconds after the last touch the app stays still when you are in 3D view. Default 5. Each new touch, drag or turn of the wheel restarts the count from the beginning. From 1 to 60.\n\n"
+ },
+ {
+  "it": "Freeze in 2D: secondi dopo l'ultimo tocco",
+  "t": "Freeze in 2D: seconds after the last touch",
+  "s": "How many seconds after the last touch the app stays still in 2D view.",
+  "x": "How many seconds after the last touch the app stays still when you are in 2D view. Default 5. Each new touch, drag or turn of the wheel restarts the count from the beginning. From 1 to 60.\n\nIt also applies to the automatic floor change of “Live 2D: follow events across floors”: if a sensor triggers on another floor, the view changes floor only when these seconds have passed since the last touch. The time of the hidden icons is another thing: on touch they stay visible for a fixed 10 seconds, independent of the Freeze.\n\n"
+ },
+ {
+  "it": "Collegamento a Home Assistant",
+  "t": "Home Assistant connection",
+  "s": "Address and token to use the page outside Home Assistant.",
+  "x": "It is needed only if you open the page outside Home Assistant (for example on a wall tablet): enter the address and the long-lived access token. Inside Home Assistant it is not needed. With the token, in Edit the floor plan is saved to the server as inside Home Assistant; in Live it is only read.\n\n"
+ },
+ {
+  "it": "Indirizzo (Home Assistant)",
+  "t": "Address (Home Assistant)",
+  "s": "The address you use to open Home Assistant, for example https://your-domain.com, without a path and without trailing slashes.",
+  "x": "The address you use to open Home Assistant, for example https://your-domain.com, without a path and without trailing slashes. If you get it wrong, Home3Drone corrects it by itself and warns you.\n\n"
+ },
+ {
+  "it": "Token (Home Assistant)",
+  "t": "Token (Home Assistant)",
+  "s": "Long-lived access token: created in your Home Assistant user profile, Security section, at the bottom.",
+  "x": "Long-lived access token: created in your Home Assistant user profile, Security section, at the bottom. It is needed for live states and for commands; from outside the floor plan is read but not saved.\n\n"
+ },
+ {
+  "it": "Collega",
+  "t": "Connect",
+  "s": "Tests the connection: green = connected and floor plan read from the server; yellow = connected but the floor plan does not come from the server (with the reason); red = not connected (address or token).",
+  "x": "Tests the connection: green = connected and floor plan read from the server; yellow = connected but the floor plan does not come from the server (with the reason); red = not connected (address or token).\n\n"
+ },
+ {
+  "it": "Scollega",
+  "t": "Disconnect",
+  "s": "Removes the Home Assistant connection from this device.",
+  "x": "Removes the Home Assistant connection from this device.\n\n"
+ },
+ {
+  "it": "Chiudi (collegamento)",
+  "t": "Close (connection)",
+  "s": "Closes the connection window.",
+  "x": "Closes the connection window.\n\n"
+ },
+ {
+  "it": "Pulsanti di comando script",
+  "t": "Script command buttons",
+  "s": "Buttons that start Home Assistant scripts.",
+  "x": "Creates buttons with text, color and Home Assistant script. They appear in 2D and in 3D. At the top of the list you choose the mode (pop-up panel or always visible), the position and whether the panel closes after starting. Options for each button: “Active” (if unchecked it does not appear), “Double tap” and “Ask for confirmation” for the commands you want to be sure about. Data for the script (optional): under the script, “+ Data” adds a row with name and value, for example name = Night and action = start. The script receives them as variables (in Home Assistant they are the script's “fields” and in templates they are read as {{ name }}). Numbers and true/false are recognized; to keep as text a value that looks like a number write it in quotes (\"007\"). The name can have only letters, numbers and _ and cannot start with a number: if it is written wrongly it turns red and that data is not sent. Under the rows there is a preview of the data that is sent. The result is seen on the button: it pulses while the script runs, then green border with ✓; red with ✗ if there is an error.\n\n"
+ },
+ {
+  "it": "Istruzioni e aggiornamenti",
+  "t": "Instructions and updates",
+  "s": "The guide with ready-made addresses, the news, the search for updates and the “My notes” field, saved together with the floor plan.",
+  "x": "The guide with ready-made addresses, the news, the search for updates and the “My notes” field, which is saved together with the floor plan.\n\n"
+ },
+ {
+  "it": "Genera indirizzo",
+  "t": "Generate URL",
+  "s": "Builds the page address: opening mode, floor plan and view.",
+  "x": "It is in the General settings menu, under “Instructions and updates”, and it is there in 2D and in 3D, in Edit and in Live. It opens a window with the ready-made address and the Copy button. At the top you write the base address (usually the one you are using; change it if you will use it from outside the house). Then you choose how it opens: “Wall tablet” (full-screen Live, opens 3D right away), “Normal Live” or “Edit”. Below are the floor plan and the 3D view items (with the same names as the menu: Night mode, Sky, Flooring, Transparent walls, Outlines, Transparent ground, Block of earth, Time bar, Real light, Auto bar, Room names, Furniture, Furniture shadows, Weather, Clock, Clock style, Temperature, Roof, Follow events; for switches it says “yes” or “no”): the checked items are written in the address, the others stay as set on the device or in the floor plan. At the start those different from the floor plan's default are already checked. The address updates with every choice. The Home Assistant token is not written: if needed, add it yourself by hand after the #, and remember it is a password. If you have not opened 3D yet, in the window only the choices already saved on the floor plan or on this device appear: open 3D to see all the items.\n\nIf an address also contains the token, the first time on a device (or with a Home Assistant address different from the one already saved) a window appears with the address written large and the “Connect” and “Cancel” buttons: until you press “Connect” nothing is saved. If the address is the same one already saved, or the same as the page, it asks nothing. If you did not open that link yourself, press “Cancel”.\n\nWho can save floor plans on the server: only Home Assistant administrator users. Other users can open and look at the floor plan (also in Live), but not save, delete or rename it, nor upload images. If a save is refused, the message says the reason (for example “only Home Assistant administrators can modify floor plans”). The server also refuses content that is not a floor plan or that exceeds 5 MB.\n\n"
+ },
+ {
+  "it": "Nome del file",
+  "t": "File name",
+  "s": "Name of the .json file to save or open.",
+  "x": "In the raw data window: the name to give to the file when you save it, and the selector with which you choose a .json file to open.\n\n"
+ },
+ {
+  "it": "Pulsanti di comando",
+  "t": "Command buttons",
+  "s": "Buttons that start Home Assistant scripts.",
+  "x": "The “Controls” panel and its buttons start the Home Assistant scripts you have set. With several buttons “Controls (n)” appears and opens the list; with only one that button appears directly. Mode, position, double tap and confirmation are changed in General settings, Script command buttons. The position can be automatic, left, right, below, below right or below left; in the address it is chosen with controlspos=auto, sinistra, destra, sotto, sottodestra or sottosinistra, and it wins over the one saved in the floor plan. The result is seen on the button: green border with ✓ if it succeeded, red with ✗ if there is an error."
+ },
+ {
+  "it": "Accesa / Spenta",
+  "t": "On / Off",
+  "s": "State of the light on the floor plan (in Live, Home Assistant controls it).",
+  "x": "In Edit it chooses whether the light is on or off: so you see how it lights in 2D (projected light) and in 3D (light and halo). The state stays saved in the floor plan (“Demo Lights on/off” in the 3D menu changes them all together).\n\nIn Live, if the light is linked to an entity, the state is decided by Home Assistant and these buttons are not needed.\n\n"
+ },
+ {
+  "it": "ID/entità della luce",
+  "t": "Light ID/entity",
+  "s": "Home Assistant light or switch entity that controls this light.",
+  "x": "Links the light to a Home Assistant entity. In Live the light turns on and off like the real one, with its color and brightness. A double tap in Live turns it on or off; a long press opens the panel with intensity, color temperature and color (according to what the light supports).\n\nIf the entity is unavailable it appears among the Alerts with a “!”.\n\n"
+ },
+ {
+  "it": "Altezza da terra (luce)",
+  "t": "Height above ground (light)",
+  "s": "Height of the light, in cm.",
+  "x": "Height of the light above the floor (it counts in 3D). By default it is the typical one for the light type. For desk lamps see also “Rests on”.\n\n"
+ },
+ {
+  "it": "Intensità",
+  "t": "Intensity",
+  "s": "How brightly it lights, in % (100 = normal).",
+  "x": "Adjusts the strength of the light on the plan and in 3D (from 0 to 500; default 100). It is used to balance the lights against each other: for example lowering it for a spotlight that is too dazzling, or raising it for a light that seems weak.\n\n"
+ },
+ {
+  "it": "Raggio luce",
+  "t": "Light radius",
+  "s": "How far the light reaches, in cm.",
+  "x": "Maximum distance the light reaches (from 50 to 3000 cm; the default depends on the type: street lamp 20 m, outdoor spotlight 12 m, recessed spotlight 6 m, table lamps 2.5 m, the others 4.2 m).\n\nIn 2D the light when on draws an area with this radius, fading from the center to the edge and cut by walls. Glass lets it through (windows, “Glazed” doors); solid doors, gates and garage doors stop it. How pronounced it is can be adjusted in General settings › Site and compass, “Projected light”.\n\n"
+ },
+ {
+  "it": "Appoggia",
+  "t": "Rests on",
+  "s": "The desk lamp sits on the furniture below or on the ground.",
+  "x": "Only for desk lamps (also articulated). “Resting”: it sits on the furniture below it. “Floor”: it always stays on the ground.\n\n"
+ },
+ {
+  "it": "Inclinazione verso il basso (faretto esterno)",
+  "t": "Downward tilt (outdoor spotlight)",
+  "s": "How far down the beam of the outdoor spotlight points, in degrees.",
+  "x": "Default 35° (from 5° to 80°). The higher it is, the closer to the wall the beam falls; the lower it is, the farther the beam reaches. The spotlight rests on the nearest wall and lights outward, forward and down.\n\n"
+ },
+ {
+  "it": "Lunghezza (striscia LED)",
+  "t": "Length (LED strip)",
+  "s": "Length of the LED strip, in cm.",
+  "x": "Length of the strip (from 10 to 600 cm). It is rotated with “Rotation” or with the handle on the plan.\n\nOn the 2D plan the strip can be touched along its whole length, not only at the center. In Live 2D only the yellow line is seen, without a circle and without a state dot: when it is on it has a slight halo along the whole strip, when it is off the line is faint. In Edit the circle at the center stays, which is used to move it.\n\n"
+ },
+ {
+  "it": "Segui in 3D (luce)",
+  "t": "Follow in 3D (light)",
+  "s": "In Live 3D the camera goes to look when the light turns on.",
+  "x": "With the box on, in Live 3D when this light changes state the camera moves to look at it (drone flight), if “Follow events” in the 3D menu is on. “Flight distance” adjusts how far it stops (empty = automatic); “Test flight” starts it right away, in 3D, to check."
+ },
+ {
+  "it": "Entità della stazione meteo",
+  "t": "Weather station entities",
+  "s": "Each measurement has its own Home Assistant sensor; they are all optional.",
+  "x": "Temperature, humidity, pressure, wind, gust, wind direction, today's rain, rain intensity, UV index and brightness: each one is linked to its own sensor, and you can leave empty the ones your station does not have.\n\nThe list first offers the sensors that have the right type (for example “temperature” for the temperature); if it finds none it shows all the sensors. The values are converted by themselves: °F to °C, m/s, mph and knots to km/h, inHg, Pa, kPa and mmHg to hPa, inches to mm.\n\nWith no entity, in Edit the station shows sample values."
+ },
+ {
+  "it": "Tipo",
+  "t": "Type",
+  "s": "Wall, fence, railing or hedge.",
+  "x": "The panel describes the selected wall; the same panel is used for fences, railings and hedges, which are walls of a different “Type”, with different height and look. The endpoints are moved by dragging the dots on the plan; walls that touch stay attached.\n\nWith this menu you change the nature of the element. Going from wall to fence, railing or hedge, thickness and height are brought back to the typical values (height: fence and hedge 150 cm, railing 100 cm; thickness: fence 6, railing 5, hedge 60); going back to wall, thickness 20 cm and the floor's height. You can always refine them afterwards.\n\n"
+ },
+ {
+  "it": "Stile (recinzione)",
+  "t": "Style (fence)",
+  "s": "Look of the fence: mesh, slats, bars or solid.",
+  "x": "Chooses how the fence is drawn in 3D: wire mesh, wooden slats, bars or solid panel. In 2D it stays a line.\n\n"
+ },
+ {
+  "it": "Quota base",
+  "t": "Base elevation",
+  "s": "Height above the ground where the fence, railing or hedge starts.",
+  "x": "Height above the floor of the level at which the element starts (0 = on the ground; up to 1000 cm). It is used to put a railing on top of a low wall or a balcony, or a hedge in a planter.\n\n"
+ },
+ {
+  "it": "Sul muro",
+  "t": "On the wall",
+  "s": "Rests the element on top of the wall below it.",
+  "x": "Looks for a wall under the center of the element and brings the base elevation to the top of that wall. If it finds none it warns you and puts it on the ground.\n\n"
+ },
+ {
+  "it": "A terra",
+  "t": "On the ground",
+  "s": "Sets the base elevation back to zero.",
+  "x": "Brings the base elevation to 0: the element starts from the floor of the level.\n\n"
+ },
+ {
+  "it": "Lunghezza",
+  "t": "Length",
+  "s": "Length of the wall, in cm.",
+  "x": "Changes the length by moving the second endpoint along the same direction. The first endpoint stays fixed; walls attached to the second endpoint follow it. Minimum 10 cm.\n\n"
+ },
+ {
+  "it": "Spessore",
+  "t": "Thickness",
+  "s": "Thickness of the wall, in cm.",
+  "x": "Thickness in cm (from 5 to 60; for hedges up to 200). The wall is centered on the drawn line: changing the thickness it grows on both sides.\n\n"
+ },
+ {
+  "it": "Altezza",
+  "t": "Height",
+  "s": "Height of the wall, in cm.",
+  "x": "Height in cm from 5 to 600 (default 270): with low values you can make a curb or a step. In 3D it is the real height; the elements on the wall (windows, doors) must be checked if you reduce it a lot.\n\n"
+ },
+ {
+  "it": "Colore interno",
+  "t": "Interior color",
+  "s": "Color of the inner side of the wall (Auto = same as the outside).",
+  "x": "Color of the face turned toward a room. “Auto” uses the color of the outside (or that of the finish if there is one). It is used to have, for example, colored plaster outside and light walls inside.\n\n"
+ },
+ {
+  "it": "Colore",
+  "t": "Color",
+  "s": "Color of the wall in 3D (Auto = default color).",
+  "x": "Color of the wall (or of the fence, railing, hedge) in 3D. “Auto” uses the default color, which you can change for everyone in “Default colors”; with a color of your own the element no longer changes with the defaults.\n\n"
+ },
+ {
+  "it": "Finitura interno",
+  "t": "Interior finish",
+  "s": "Texture of the inner side (brick, plaster, stone).",
+  "x": "Texture applied to the inner face of the wall in 3D. “Auto” follows the default inner finish (“Default colors”); “Solid color” removes the texture and uses the interior color.\n\n"
+ },
+ {
+  "it": "Finitura",
+  "t": "Finish",
+  "s": "Texture of the outside of the wall (brick, plaster, stone).",
+  "x": "Texture applied to the outside of the wall in 3D: exposed brick, rough plaster or stone. “Auto” follows the default finish (“Default colors”); “Solid color” uses only the color. It is not seen in 2D.\n\nThe text below explains which face is considered the inner one: between two rooms both faces are inner (the exterior finish is not seen); with only one neighboring room the outside is on the other side.\n\n"
+ },
+ {
+  "it": "Lato interno",
+  "t": "Inner side",
+  "s": "Which face of the wall is the inner one.",
+  "x": "Normally the inner side is understood from the neighboring rooms (“Auto”). If there are no rooms, or you want to force it, you choose which side the interior is on: the interior color goes on that side, the finish on the other.\n\n"
+ },
+ {
+  "it": "Sgancia dai muri vicini",
+  "t": "Detach from nearby walls",
+  "s": "Moves this wall without dragging the ones attached to it.",
+  "x": "It appears when the wall is attached to others. After “Detach” you drag the wall alone; at the end of the move it reattaches to the nearby endpoints (the notice “Wall reattached” appears). “Undo detach” leaves it where it was.\n\n"
+ },
+ {
+  "it": "Elimina (muro)",
+  "t": "Delete (wall)",
+  "s": "Deletes the selected element.",
+  "x": "Deletes the element together with the doors and windows on it. It can be undone with ↶."
+ },
+ {
+  "it": "Profondità",
+  "t": "Depth",
+  "s": "Depth of the pool, in cm.",
+  "x": "Depth of the pool from the edge to the bottom (from 50 to 500 cm). It is used in 3D and to calculate the volume of water.\n\n"
+ },
+ {
+  "it": "Livello acqua sotto il bordo",
+  "t": "Water level below the edge",
+  "s": "How far the water is below the edge, in cm.",
+  "x": "Distance between the edge and the surface of the water. Together with depth and surface it gives the water volume shown below; in 3D it lowers or raises the water.\n\n"
+ },
+ {
+  "it": "Misure da entità (piscina)",
+  "t": "Measurements from entities (pool)",
+  "s": "Shows in the pool the temperature, pH, chlorine and level read from Home Assistant.",
+  "x": "Links to each measurement a Home Assistant sensor (sensor, input_number or number). A label with a colored dot appears in the pool, in 2D (Edit and Live): the traffic light.\n\nGreen = value in the good band, orange = warning band (wider), red = out of range. Empty thresholds use the typical values (for example temperature 24–30 °C, pH 7.0–7.6; chlorine in mV or mg/l; level in %). If the unit is not recognized you have to write the thresholds yourself, otherwise there is no traffic light.\n\n"
+ },
+ {
+  "it": "Soglie del semaforo",
+  "t": "Traffic-light thresholds",
+  "s": "Green band and orange band of the measurement.",
+  "x": "Write the minimum and maximum values of the green band (all ok) and of the orange one (warning, wider); outside is red. Empty = typical values, shown in gray in the field.\n\n"
+ },
+ {
+  "it": "Luci e copertura",
+  "t": "Lights and cover",
+  "s": "Pool lights and cover: state only.",
+  "x": "They show only the state: the controls stay in Home Assistant. In 3D, with the lights on the water lights up; with the cover closed a sheet covers the pool."
+ },
+ {
+  "it": "Speaker: ID/entità",
+  "t": "Speaker: ID/entity",
+  "s": "media_player entity: in Live the waves appear when it plays.",
+  "x": "A media_player entity must be chosen. In Live, while it is playing and not muted, two light blue rings expand around the symbol: the higher the volume, the more they expand (with unknown volume, halfway). When paused or muted the rings are not there.\n\n"
+ },
+ {
+  "it": "Prova (stati d'esempio)",
+  "t": "Test (sample states)",
+  "s": "Shows some sample states in turn, without Home Assistant.",
+  "x": "Runs through some sample states for a few seconds (for the speaker low volume, high, muted and paused; for the lock closed, unlocked and open; for battery, solar PV, weather station and pool different levels and conditions; the awning opens and closes) so you see what the element looks like on the plan and in 3D without waiting for something to really change. Tap to stop. It works only in Edit."
+ },
+ {
+  "it": "Forma della scala",
+  "t": "Stair shape",
+  "s": "Straight, L-shaped, U-shaped or spiral.",
+  "x": "Choose the shape: straight (one flight), L-shaped or U-shaped (two flights with a turning landing) or spiral (it has its own panel). The floor above receives the stairwell void, so you can really go up.\n\n"
+ },
+ {
+  "it": "Svolta",
+  "t": "Stair turn",
+  "s": "Which side the L- or U-shaped stair turns.",
+  "x": "Only for L- and U-shaped stairs: whether the second flight turns left (L) or right (R) relative to the ascent.\n\n"
+ },
+ {
+  "it": "Altezza (dislivello)",
+  "t": "Height (total rise)",
+  "s": "How much the stair has to rise, in cm.",
+  "x": "How much the stair rises. “Auto” uses the floor's height, which is almost always what is needed; change it only for stairs that do not connect two whole floors (half floors, mezzanines). From 50 to 600 cm.\n\n"
+ },
+ {
+  "it": "Lunghezza",
+  "t": "Length",
+  "s": "Length of the stair (of each flight).",
+  "x": "Length in cm measured on the plan (from 60 to 1200). With L- and U-shaped stairs there are two fields, one per flight. Lengthening the stair lengthens the tread, because the number of steps stays the same.\n\n"
+ },
+ {
+  "it": "Direzione",
+  "t": "Direction",
+  "s": "Direction the stair goes up, in degrees.",
+  "x": "Orientation of the stair on the plan. For the spiral it indicates where the entrance is (at 0° at the bottom of the plan). The three buttons next to it rotate it by 90° right, 90° left or reverse it (180°), handier than typing the degrees.\n\n"
+ },
+ {
+  "it": "Maniglia di rotazione",
+  "t": "Rotation handle",
+  "s": "The round dot on the plan to rotate the stair.",
+  "x": "In Edit, with the stair selected, beyond its end a round dot appears connected to the center by a dashed line. Drag it to turn the stair around its point: it goes in steps of 5° (1° at a time with free movement) and the number of degrees appears next to it. It gives the same result as the “Direction” field of the panel. The square handles closer to the stair remain those for width and length. It does not appear in Live.\n\n"
+ },
+ {
+  "it": "Numero gradini",
+  "t": "Number of steps",
+  "s": "How many steps it has (empty = calculated).",
+  "x": "If left empty the number is calculated from the height difference, with a comfortable riser. Write it only to force it; then riser and tread adapt.\n\n"
+ },
+ {
+  "it": "Alzata e pedata",
+  "t": "Riser and tread",
+  "s": "Height and depth of a step, in cm.",
+  "x": "The riser is the height of a step, the tread the part the foot rests on. Changing the riser changes the number of steps (the tread stays); changing the tread the stair gets longer or shorter. For two-flight stairs it also applies to the second one. Comfortable values: riser 16–18 cm, tread 25–30 cm.\n\n"
+ },
+ {
+  "it": "Struttura della scala",
+  "t": "Stair structure",
+  "s": "How it is built: solid, cantilevered or on a slab.",
+  "x": "It only changes the look and the void under the stair in 3D:\n- Solid: solid block under the steps.\n- Cantilevered: the steps look suspended and below there is a void (the step thickness field appears).\n- On slab: masonry stair, with a void below: the steps rest on an inclined slab (the slab thickness appears, not less than the riser).\n\n"
+ },
+ {
+  "it": "Giri (chiocciola)",
+  "t": "Turns (spiral)",
+  "s": "How many full turns the spiral stair makes.",
+  "x": "For the spiral: how many turns it makes between the entrance and the arrival (from 0.25 to 3; 1 = one full turn). With more turns for the same height difference the steps are narrower: under the field you see the angle per step.\n\n"
+ },
+ {
+  "it": "Si sale (chiocciola)",
+  "t": "Goes up (spiral)",
+  "s": "Rotation direction of the spiral.",
+  "x": "Whether going up you turn clockwise or counterclockwise, seen from above.\n\n"
+ },
+ {
+  "it": "Diametro (chiocciola)",
+  "t": "Diameter (spiral)",
+  "s": "Diameter of the spiral, in cm.",
+  "x": "Outer diameter of the stair, from 80 to 400 cm. On the floor above it opens a circular void of this size.\n\n"
+ },
+ {
+  "it": "Larghezza (scala)",
+  "t": "Width (stair)",
+  "s": "Width of the stair, in cm (from 40 to 400).",
+  "x": "Width of the flight, from 40 to 400 cm. It is not there for the spiral, which uses the diameter.\n\n"
+ },
+ {
+  "it": "Gradini 1ª rampa",
+  "t": "Steps in 1st flight",
+  "s": "How many steps the first flight has (L- and U-shaped stairs).",
+  "x": "Only for L- and U-shaped stairs. Empty = it is divided in half (see the “auto” value). Next to it you see how many steps remain for the 2nd flight.\n\n"
+ },
+ {
+  "it": "Spessore gradino e soletta",
+  "t": "Step and slab thickness",
+  "s": "Thickness of the cantilevered steps or of the slab, and the spiral's pole.",
+  "x": "“Step thickness” (from 2 to 30 cm, default 6) appears with the “Cantilevered” structure and in the spiral. “Slab thickness” (from 8 to 60 cm, default 15) appears with “On slab”. “Pole diameter” is the central pole of the spiral (from 4 to 60 cm, default 12).\n\n"
+ },
+ {
+  "it": "Ringhiera (chiocciola)",
+  "t": "Railing (spiral)",
+  "s": "Spiral railing: yes or no.",
+  "x": "For the spiral: whether it has the railing on the outer edge (default yes)."
+ },
+ {
+  "it": "Sensore: ID/entità",
+  "t": "Sensor: ID/entity",
+  "s": "Home Assistant binary_sensor: in Live it lights up when it triggers.",
+  "x": "A binary_sensor entity must be chosen (motion, presence, contact…). In Live an orange dot appears next to the symbol when the sensor is active, gray when it is at rest. If you choose the entity and the Name is empty, it takes the entity's name.\n\nThe effect (if you have turned it on below) appears only while the sensor is active.\n\n"
+ },
+ {
+  "it": "Sensore temperatura: ID/entità",
+  "t": "Temperature sensor: ID/entity",
+  "s": "sensor entity: the value appears next to the symbol.",
+  "x": "A sensor entity must be chosen (for example the temperature of a room). In Live the value with its unit of measurement appears next to the symbol. If the Name is empty, it takes the entity's name.\n\nThe symbol has a small display: in 3D, in Edit and in Live, with the camera very close, it shows the same value.\n\n"
+ },
+ {
+  "it": "Sensore temperatura: Entità umidità",
+  "t": "Temperature sensor: Humidity entity",
+  "s": "Optional: the humidity alternates with the temperature on the display.",
+  "x": "Humidity sensor entity (optional). With the 3D camera very close to the sensor, in Edit and in Live the display shows the temperature and, in turn, the humidity. If you leave it empty the display shows only the temperature.\n\n"
+ },
+ {
+  "it": "Interruttore: ID/entità",
+  "t": "Switch: ID/entity",
+  "s": "Home Assistant switch, light, binary_sensor or event.",
+  "x": "It accepts switch, light, binary_sensor and event entities. In Live a dot shows whether it is on.\n\n"
+ },
+ {
+  "it": "Presa: ID/entità",
+  "t": "Outlet: ID/entity",
+  "s": "Switch entity of the outlet.",
+  "x": "A switch entity must be chosen. In Live a dot shows whether the outlet is on.\n\n"
+ },
+ {
+  "it": "Presa: Entità potenza (W)",
+  "t": "Outlet: Power entity (W)",
+  "s": "Power sensor: shows the watts above the outlet.",
+  "x": "For smart outlets (for example Zigbee Schuko) that measure consumption: choose the power sensor (W or kW). Above the outlet, in 2D and in 3D, an orange text appears with the watts drawn, only when they are more than 5 W. The switch entity above remains the one to turn on and off.\n\n"
+ },
+ {
+  "it": "Chiedi conferma prima di accendere/spegnere",
+  "t": "Ask for confirmation before turning on/off",
+  "s": "In Live a double tap asks for confirmation before sending the command.",
+  "x": "For devices controlled by a switch or input_boolean entity (outlets, switches, appliances with a switch). On by default: in Live the double tap opens “Turn on/off …?” with Cancel and “Yes, turn on/off”; only after the “Yes” does the command start. Uncheck it to control right away, as before. Lights and awnings do not have this field and control right away.\n\n"
+ },
+ {
+  "it": "Interruttore: Entità potenza (W)",
+  "t": "Switch: Power entity (W)",
+  "s": "Power sensor: shows the watts above the switch.",
+  "x": "For smart switches that measure consumption (for example Shelly modules): choose the power sensor (W or kW). Above the switch, in 2D and in 3D, an orange text appears with the watts, only when they are more than 5 W. In 2D the text stays readable from afar and grows slowly with zoom, like the thermostat's. The 4-button remote does not have this field.\n\n"
+ },
+ {
+  "it": "Ripetitore Zigbee: ID/entità",
+  "t": "Zigbee repeater: ID/entity",
+  "s": "Optional: an entity of the repeater (update, button, sensor) to recognize the Zigbee node.",
+  "x": "The Zigbee repeater (for example IKEA ones), in the “Other” section of the menu, is placed freely, also in height. It has no controls: the 3D indicator light and the dot in Live follow the state of its Zigbee node (green online, red offline, gray if not linked). To link it choose an entity of the repeater or use “Link to Zigbee node…” in the panel.\n\n"
+ },
+ {
+  "it": "Coordinatore Zigbee: nodo",
+  "t": "Zigbee coordinator: node",
+  "s": "The coordinator is linked to its node with “Link to Zigbee node…”.",
+  "x": "The Zigbee coordinator (for example Sonoff or SMLIGHT) is placed freely, also in height. It has no controls: the 3D indicator light and the dot in Live follow the state of its node (green online, red offline, gray if not linked). It does not have the ID/entity field: in the panel use “Link to Zigbee node…” and choose the “coordinator” node, even if the Hub is already linked to the same node. If several devices (for example hub and coordinator) are linked to the same node, the lines of the network start from all of them.\n\n"
+ },
+ {
+  "it": "Serratura: ID/entità",
+  "t": "Lock: ID/entity",
+  "s": "lock entity: the state appears next to the symbol.",
+  "x": "A lock entity must be chosen. In Live the state (closed, open…) appears next to the symbol with a dot of the corresponding color.\n\n"
+ },
+ {
+  "it": "Termostato: ID/entità",
+  "t": "Thermostat: ID/entity",
+  "s": "climate entity: shows the current temperature.",
+  "x": "A climate entity must be chosen. In Live the current measured temperature appears next to the symbol, not the set one. In 3D, in Edit and in Live, with the camera very close, the thermostat's small display shows the measured temperature (large line) and the set one (small line, “set 22°”; “off” if the thermostat is off). To set the temperature, in Live double tap (or double click) or hold down on the thermostat: a panel with − and + opens (it uses the entity's step, minimum and maximum); the request goes to Home Assistant shortly after the last touch. It is not there if the entity does not allow setting the temperature.\n\n"
+ },
+ {
+  "it": "Telecamera: ID/entità",
+  "t": "Camera: ID/entity",
+  "s": "camera entity of the camera.",
+  "x": "It is the Home Assistant camera entity. It is used for “View cam” (the image next to the camera in Live 3D). Detections (person, vehicle…) have separate entities, further below.\n\n"
+ },
+ {
+  "it": "Rilevamento: persona, veicolo, animale, visitatore, movimento",
+  "t": "Detection: person, vehicle, animal, visitor, motion",
+  "s": "binary_sensor that tells when the camera detects that type.",
+  "x": "Each type has its own binary_sensor (the ones of your camera, for example “Person detected”); the list first offers those with the right name. When it triggers, in Live the symbol of the type appears in front of the camera; in 3D, if you have turned on the figure for that type, you see the figure in place of the symbol.\n\n“Visitor” is the video doorbell being rung (only for the camera with the doorbell): when it rings the flashing red text “VISITOR” appears, in 3D above the doorbell and in 2D under the bell symbol.\n\n“Follow in 3D” next to each type is active only after choosing the entity: the 3D camera goes to look when that type is detected.\n\n"
+ },
+ {
+  "it": "Prova rilevamento",
+  "t": "Test detection",
+  "s": "Simulates a detection, without Home Assistant.",
+  "x": "Simulates that detection for a few seconds to see how it looks on the plan and in 3D (symbols and, in 3D, figure), without waiting for it to really trigger.\n\n"
+ },
+ {
+  "it": "Effetto in Live 2D",
+  "t": "Effect in Live 2D",
+  "s": "Draws in 2D the area where the sensor is active.",
+  "x": "While the sensor is active, it shows on the plan a wave or a pulse that fills the area the sensor “covers” (the walls, the room, a cone or a circle). It is used to see at a glance where there is movement. Off by default.\n\n"
+ },
+ {
+  "it": "Segui in 3D (dispositivo)",
+  "t": "Follow in 3D (device)",
+  "s": "In Live 3D the camera goes to look when the device triggers.",
+  "x": "With the box on, in Live 3D when this device changes state the camera moves to look at it (drone flight), if “Follow events” in the 3D menu is on. “Flight distance” adjusts how far it stops (empty = automatic); “Test flight” starts it right away to check.\n\n"
+ },
+ {
+  "it": "Distanza volo (dispositivo)",
+  "t": "Flight distance (device)",
+  "s": "How far the camera looks at the device (cm, empty = automatic).",
+  "x": "How close the 3D camera gets when it flies to look at this device. Leave it empty for the automatic distance; set it lower for a close-up, higher to also see the surroundings.\n\n"
+ },
+ {
+  "it": "Prova volo (dispositivo)",
+  "t": "Test flight (device)",
+  "s": "Starts the flight to the device right away, in 3D.",
+  "x": "Runs the flight right away, as when the device triggers in Live, so you adjust “Flight distance” without waiting for an event. The 3D view is needed.\n\n"
+ },
+ {
+  "it": "Ultime 24 ore",
+  "t": "Last 24 hours",
+  "s": "In Live, long press on a sensor or device: Home Assistant history chart.",
+  "x": "In Live, in 2D and in 3D, a long press (about half a second) on a device linked to an entity opens the “Last 24 hours” window with the history read from Home Assistant. For numeric values (temperature, humidity) it is a line with minimum, maximum and current value; for on/off (motion, door, outlet) there are colored bars with the number of changes and the time it was active. The temperature sensor also shows the humidity, if you have linked it.\n\nIn 3D the long press works on the whole body of the device (up to 60 cm; up to 150 cm for thermostats and radiators), not only on the point at the center, also for lights, cameras, thermostats, radiators and speakers; the same goes for the double tap. A long LED strip can be touched at any point along its length; hold your finger still on the symbol for about half a second. A drag, on the other hand, rotates the view as always.\n\nThe data is requested from Home Assistant only when you open the window, for that device: it does not weigh on the tablet. If the entity is excluded from Home Assistant's history (recorder), or is newer than 24 hours, the graph is empty or shorter and says so. It is not there for repeater, coordinator, hub, camera and speaker; lights and thermostats have their own panel (long press)."
+ },
+ {
+  "it": "Sito (pannello)",
+  "t": "Site (panel)",
+  "s": "Position of the house, north and general view settings.",
+  "x": "The “Site” panel gathers the data about the house as a whole, not a single element: where it is, how it is oriented, and some view settings (projected light, camera box, duration of tests).\n\nIt opens from General settings, “Site and compass”. With “Done” you go back to the selection tool.\n\n"
+ },
+ {
+  "it": "Latitudine",
+  "t": "Latitude",
+  "s": "Position of the house (decimal degrees, for sun and weather).",
+  "x": "Latitude of the house in decimal degrees (for example 45.07). Together with longitude and north it is used to calculate where the sun is in the sky, so the shadows and the daylight in 3D.\n\nYou can get it from a map: press and hold on your house and copy the two numbers.\n\n"
+ },
+ {
+  "it": "Longitudine",
+  "t": "Longitude",
+  "s": "Position of the house (decimal degrees, for sun and weather).",
+  "x": "Longitude of the house in decimal degrees (for example 7.68). It is used together with latitude to calculate the position of the sun.\n\n"
+ },
+ {
+  "it": "Nord",
+  "t": "North",
+  "s": "Direction of north relative to the floor plan, in degrees.",
+  "x": "By how many degrees north is rotated relative to the top of the plan: 0° = north is toward the top of the plan, 90° = north is on the right.\n\nIt must be set correctly so the sun rises and sets on the right side of the house. Alternatively, drag the compass under the field to rotate it by eye.\n\n"
+ },
+ {
+  "it": "Luce proiettata",
+  "t": "Projected light",
+  "s": "Intensity of the lamps' light on the floor in 2D (0 = off).",
+  "x": "Intensity, in percent, of the light that lit lamps cast on the floor in the 2D view. Empty = 100%. With 0 the light is not drawn; you can go up to 200.\n\nIt concerns only the 2D view.\n\n"
+ },
+ {
+  "it": "Riquadro telecamere nel volo",
+  "t": "Camera panel during flight",
+  "s": "Size of the camera box during the flight to an event.",
+  "x": "Size of the camera box when the 3D view is following an event (see the drone's “Follow alarm”), in percent. Empty = 50, between 10 and 90. It is generally larger than the normal box because at that moment the image is the one you care about.\n\n"
+ },
+ {
+  "it": "Riquadro telecamere",
+  "t": "Camera windows",
+  "s": "Size of the camera box, in percent.",
+  "x": "Size of the box with the camera image when you open it, in percent. Empty = 25. The value is kept between 10 and 90.\n\nThe next field (“in flight”) applies when the 3D camera flies toward an event.\n\n"
+ },
+ {
+  "it": "Durata delle prove",
+  "t": "Test duration",
+  "s": "After how many seconds the “Test” modes switch off by themselves.",
+  "x": "The devices' “Test” buttons (lit floor, chimney smoke, active furniture…) are temporary: they turn off by themselves after these seconds, do not stay in Live and are not saved. Empty = 20 seconds.\n\n"
+ },
+ {
+  "it": "Bussola",
+  "t": "Compass",
+  "s": "Drag it to rotate north.",
+  "x": "The compass under the fields shows north. Drag it with the mouse or your finger to rotate it: the value of the “North” field updates by itself. It also appears in the view, in a corner."
+ },
+ {
+  "it": "Nome sul pavimento (3D)",
+  "t": "Name on the floor (3D)",
+  "s": "Writes the room name on the floor in 3D.",
+  "x": "In 3D the room name is written on the floor, together with the temperature (if there is a temperature sensor inside) and the track playing (if you turn on the box below). It is turned on and off for all rooms with “Room names” in the 3D menu; “Temperature” and “Playing track” of the same menu show or hide the temperature and the track under the name. It does not appear if the room has no name.\n\n"
+ },
+ {
+  "it": "Mostra brano in riproduzione",
+  "t": "Show currently playing track",
+  "s": "Shows under the name the track played by the room's speakers.",
+  "x": "Under the room name, in Live and in Edit (2D and 3D), the track playing on the speakers you have put inside the room appears (if there is more than one, the first plus “+N”). The speakers must be linked to a media player entity.\n\n"
+ },
+ {
+  "it": "Senza pavimento",
+  "t": "No floor",
+  "s": "The room counts as a room but has no floor in 3D (voids, double heights).",
+  "x": "For a void, a double height or an opening onto the floor below: the space stays a room (the walls facing it have the inner face) but in 3D the floor is not drawn, so you see the floor below.\n\n"
+ },
+ {
+  "it": "Presenza da entità",
+  "t": "Presence from entity",
+  "s": "Lights up the room when a sensor says someone is there.",
+  "x": "Links the room to a Home Assistant entity that indicates presence (a motion or presence sensor, a person, a tracker, a switch). When it is “on” the room lights up: in 2D the box becomes more pronounced, in 3D the floor lights up. Below, the state read appears (“presence” or “free”).\n\nIt is used to see at a glance where someone is in the house.\n\n"
+ },
+ {
+  "it": "Mostra presenza con",
+  "t": "Show presence with",
+  "s": "Chooses how the occupied room looks: color, glowing edge or both.",
+  "x": "By default the occupied room is colored more solidly (in 2D) or lights up (in 3D), as before. With “Glowing border” the room stays as it is but an amber frame with a halo appears: in 2D it is an outline 4 px thick, in 3D an always-lit strip around the perimeter of the floor. “Color and border” combines them. The border is useful with light or dark colors, where the fill alone changes little, and with small screens such as the phone. The border color is the same for all rooms.\n\n"
+ },
+ {
+  "it": "Prova (pavimento illuminato)",
+  "t": "Test (floor lit)",
+  "s": "Simulates presence to see how the room lights up.",
+  "x": "Lights the room as if someone were there, without needing the entity, to see the effect. It is temporary: it turns off by itself after a few seconds (see “Duration of tests” in Site and compass) and is not saved. In 3D, with the room selected, the floor stays as it is and the selection is seen as a light blue outline, so the effect can be read even while you change the properties.\n\n"
+ },
+ {
+  "it": "Colore (stanza)",
+  "t": "Color (room)",
+  "s": "Color of the room (box in 2D, floor in 3D).",
+  "x": "In 2D it colors the room's box, in 3D its floor. “Auto” uses the default color (“Default colors”: room floor).\n\n"
+ },
+ {
+  "it": "Soffitto",
+  "t": "Ceiling",
+  "s": "Color of the ceiling, seen from the floor below in 3D.",
+  "x": "The ceiling of this room is seen in 3D from the floor below. “White” goes back to the starting color.\n\n"
+ },
+ {
+  "it": "Vertici",
+  "t": "Vertices",
+  "s": "How to change the shape of the room.",
+  "x": "Circles appear on the vertices of the plan: drag a filled circle to move that vertex; tap the empty circle at the middle of a side to add a new vertex. Selecting a vertex shows “Delete vertex”. Rectangular rooms first have “Free shape”."
+ },
+ {
+  "it": "Una falda / Due falde",
+  "t": "Single slope / Double slope",
+  "s": "Single-slope (lean-to) roof or double-slope (gable) roof.",
+  "x": "One slope: the roof rises from one side toward the other (like a canopy). Two slopes: it rises at the center with a ridge and descends on both sides.\n\nThe roof, if visible, is also an obstacle for the drone's flight: it goes around it instead of crossing it.\n\n"
+ },
+ {
+  "it": "Pendenza",
+  "t": "Slope",
+  "s": "Tilt of the roof slopes, in degrees.",
+  "x": "Tilt of the slopes (from 3° to 60°). Under the field you see the slope in percent and how many cm the ridge is above the walls. With two slopes, if you move the ridge off center the shorter slope becomes steeper, because the ridge stays at the same height.\n\n"
+ },
+ {
+  "it": "Sporgenza",
+  "t": "Overhang",
+  "s": "How far the roof sticks out beyond the walls (eaves), in cm.",
+  "x": "How far the roof extends beyond the outline of the walls, the eave (from 0 to 150 cm). The outline you draw is that of the walls: the overhang is added around it.\n\n"
+ },
+ {
+  "it": "Spessore (tetto)",
+  "t": "Thickness (roof)",
+  "s": "Thickness of the slopes, in cm.",
+  "x": "Thickness of the slopes, from 5 to 60 cm: it is seen on the edge of the roof.\n\n"
+ },
+ {
+  "it": "Colore (tetto)",
+  "t": "Color (roof)",
+  "s": "Color of the roof (Auto = default color).",
+  "x": "“Auto” uses the default color of roofs (“Default colors”); a color of your own applies only to this roof.\n\n"
+ },
+ {
+  "it": "Inverti falda",
+  "t": "Flip roof slope",
+  "s": "With a single slope, flips the side that rises.",
+  "x": "For the one-slope roof: swaps the high side with the low one, that is the direction in which the water runs down.\n\n"
+ },
+ {
+  "it": "Maniglie del tetto",
+  "t": "Roof handles",
+  "s": "How to shape the roof on the plan.",
+  "x": "The roof starts from a box and is shaped with the handles:\n- the diamonds are the ends of the ridge: with two slopes they stay in the middle; with one slope, Shift detaches them from the corners;\n- the white circles are the vertices: tap one to remove it;\n- the light dots on the sides add a vertex;\n- drag the label to move the whole roof. To see the roof from above hide it or make it transparent with “Roof” in the 3D menu."
+ }
+]

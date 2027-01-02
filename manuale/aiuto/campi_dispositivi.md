@@ -38,7 +38,7 @@ Il telo si allunga secondo lo stato e la posizione della cover. «Inverti» serv
 @m: Testo fisso|Prima|Dopo|Testo lungo
 @p: display
 @v: 1.1.912
-Il testo fisso vale solo senza entità; con un'entità compare «Prima» + valore + «Dopo» (vuoto = unità dell'entità). Se non ci sta, «Scorre» lo fa scorrere da destra a sinistra (solo in 3D; in 2D resta fermo), «Rimpicciolisce» lo riduce fino alla metà e poi lo tronca con «…».
+Il testo fisso vale solo senza entità; con un'entità compare «Prima» + valore + «Dopo» (vuoto = unità dell'entità). Se non ci sta, «Scorre» lo fa scorrere da destra a sinistra (in 3D e in Live 2D; in Edit 2D resta fermo e finisce con «…»; in 2D il testo non supera mai la larghezza del display), «Rimpicciolisce» lo riduce fino alla metà e poi lo tronca con «…».
 
 ## Display: struttura trasparente
 @s: Senza scatola e senza sfondo nero: restano solo disegno e scritta.

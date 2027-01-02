@@ -4,7 +4,7 @@ Uso:  python3 genera_manuale.py [percorso_uscita.pdf]
 Per aggiornare il manuale: modifica i capitoli qui sotto (sezione CAPITOLI), aumenta MAN_VER
 e aggiungi una riga in CRONOLOGIA, poi rilancia lo script. L'indice, i segnalibri e i
 collegamenti si rifanno da soli."""
-import sys, os, datetime
+import sys, os, datetime, re
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.lib import colors
@@ -15,13 +15,93 @@ from reportlab.platypus.tableofcontents import TableOfContents
 from reportlab.graphics.shapes import Drawing, Rect, String, Line, Polygon
 
 # ---------- versione ----------
-APP_VER = '1.1.1007'          # versione di Home3Drone a cui si riferisce il manuale
-MAN_VER = '1.338'              # versione del manuale
-DATA = '20 dicembre 2026'
+APP_VER = '1.6.0'          # versione di Home3Drone a cui si riferisce il manuale
+MAN_VER = '1.418'              # versione del manuale
+DATA = '30 dicembre 2026'
 OUT = sys.argv[1] if len(sys.argv) > 1 else 'Home3Drone_Manuale_d_uso.pdf'
 LOGO = next((p for p in ['/mnt/user-data/outputs/home3drone-repo/assets/logo.png', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'logo.png')] if os.path.exists(p)), None)
 
 CRONOLOGIA = [
+    ('1.418', '30 dicembre 2026', '1.6.0', "Home3Drone in italiano e inglese: scelta «Lingua / Language» nelle Impostazioni generali (interfaccia, suggerimenti, guida e manuale PDF in inglese). Parametri dell'indirizzo con nomi inglesi (floor, view, roof…) e legenda nel generatore di indirizzi; i vecchi nomi italiani non funzionano più. Tour a piedi: il percorso aggira auto, batteria, alberi, cespugli e pali all'esterno; nel tour reale un cancello chiuso conta come un muro e, se non c'è altra strada, il tour sale sopra l'ostacolo o il cancello e ridiscende dall'altra parte. Auto: percentuale di carica colorata secondo il livello e sempre rivolta verso chi guarda (2D e 3D) Nuova sezione «Preparare la pianta per il tour» nella guida e nel manuale. Pioggia, neve e grandine cadono in una scatola sopra la casa (ingombro dei muri + 40% di margine, dal suolo a 40 m) e non seguono più la camera."),
+    ('1.417', '30 dicembre 2026', '1.5.5', "Manuale più snello: lo storico completo delle modifiche passa in un documento a parte (Home3Drone_Storico_modifiche.pdf); qui restano solo istruzioni, consigli e le ultime novità"),
+    ('1.416', '30 dicembre 2026', '1.5.5', "Sicurezza: secondo giro di controlli sui testi che arrivano da Home Assistant (nomi, immagini, Zigbee); corretto l'indirizzo dell'immagine di un dispositivo-immagine e protette le virgolette in tutti i riquadri"),
+    ('1.415', '29 dicembre 2026', '1.5.4', "Sicurezza: sul server solo gli amministratori di Home Assistant salvano, cancellano e rinominano le piante e caricano immagini; contenuto controllato (forma e dimensione); i messaggi di salvataggio non riuscito dicono il motivo. Dopo l'aggiornamento riavviare Home Assistant"),
+    ('1.414', '29 dicembre 2026', '1.5.3', "Sicurezza: un indirizzo con #ha=…&amp;token=… chiede conferma (finestra «Collega» / «Annulla») se il server è nuovo; invariato se è lo stesso già salvato o della pagina"),
+    ('1.413', '29 dicembre 2026', '1.5.2', "Sicurezza: ogni pianta che entra (importata, copiata, dal server) viene ripulita; colori non validi tolti, simboli pericolosi nei nomi resi innocui"),
+    ('1.412', '29 dicembre 2026', '1.5.1', "Menu Zigbee: «Animazione live» e «Zigbee2MQTT» ora portano la dicitura «sperimentale» (il percorso mostrato \u00e8 probabile, Zigbee2MQTT provato solo su un impianto di prova)"),
+    ('1.411', '28 dicembre 2026', '1.5.0', "Freeze: l'evento arrivato durante il Freeze non va perso, a fine Freeze parte se ancora attivo (uno solo, il pi\u00f9 recente, entro 60 secondi, escluso se causato da un tuo comando)"),
+    ('1.410', '28 dicembre 2026', '1.4.1', "Privacy: la libreria 3D si carica dalla copia locale; in uso normale nessuna richiesta a siti esterni"),
+    ('1.409', '28 dicembre 2026', '1.4.0', "Campanello: scritta rossa lampeggiante «VISITATORE» quando suona (2D e 3D); il rilevamento «Suonato» si chiama «Visitatore» e sta prima di «Movimento»"),
+    ('1.408', '28 dicembre 2026', '1.3.1', "Finestrella della luce: tolta la scritta «Intensità spenta» (da spenta resta «Intensità»)"),
+    ('1.407', '28 dicembre 2026', '1.3.0', "Tolti «Trasforma in Area» e «Torna stanza»: stanze e aree restano distinte; aiuto per la scritta del Freeze"),
+    ('1.406', '28 dicembre 2026', '1.2.3', "Striscia LED in 2D: in Live senza cerchio né pallino (alone lungo la linea se accesa), tocco su tutta la lunghezza; aiuto del Freeze completo"),
+    ('1.405', '28 dicembre 2026', '1.2.2', "Scritta del Freeze più discreta: solo i secondi, piccola e tenue, in basso a destra (sopra i Comandi se serve)"),
+    ('1.404', '28 dicembre 2026', '1.2.1', "Il cambio piano automatico in 2D segue il «Freeze in 2D»: tolto il campo «Cambio piano automatico»"),
+    ('1.403', '28 dicembre 2026', '1.2.0', "Nuova numerazione (le funzioni nuove fanno salire il secondo numero). Freeze in Live con tempi separati per 2D e 3D, scritta vicino alla versione; menu delle impostazioni leggibile sul telefono in verticale"),
+    ('1.402', '28 dicembre 2026', '1.1.1072', "Displayino 3D del termostato (temperatura misurata e impostata) e del termometro, ora anche in Edit; visibili solo con la camera vicina"),
+    ('1.401', '28 dicembre 2026', '1.1.1071', "Freeze in Live: per 5 secondi dopo ogni tocco niente volo «Segui», cambio piano automatico o riquadri telecamera che si aprono; scritta «Freeze» in alto e avviso breve per l'evento ignorato"),
+    ('1.400', '28 dicembre 2026', '1.1.1070', "Il brano in riproduzione sotto il nome della stanza si vede anche in Edit, in 2D e in 3D, come la temperatura"),
+    ('1.399', '28 dicembre 2026', '1.1.1069', "Menu 3D: interruttori «Temperature» e «Brano in riproduzione» sotto il nome delle stanze, come in 2D"),
+    ('1.398', '28 dicembre 2026', '1.1.1068', "Icone dispositivi: la voce «Luci e prese» diventa «Luci, prese e interruttori» (testo corretto)"),
+    ('1.397', '28 dicembre 2026', '1.1.1067', "«Nascondi in Live 2D» su tutti i dispositivi, anche prese, interruttori, luci, termostato, serratura, speaker, telecamere e hub"),
+    ('1.396', '28 dicembre 2026', '1.1.1066', "Miniatura dell'immagine dei display in 2D: casella «Ruota come il display» (spenta di partenza)"),
+    ('1.395', '28 dicembre 2026', '1.1.1065', "Display in 2D: il testo lungo resta nella larghezza del display (scorre in Live, si rimpicciolisce o termina con «…»); per i display con immagine, casella «Mostra l'immagine in 2D» con miniatura larga quanto il display"),
+    ('1.394', '28 dicembre 2026', '1.1.1064', "Menu Vista 2D: nuovi interruttori «Temperature» e «Brano in riproduzione» sotto il nome delle stanze"),
+    ('1.393', '28 dicembre 2026', '1.1.1063', "«Nascondi in Live 2D» anche su sensori, ripetitori e coordinatore Zigbee, televisore, telecomando, auto, batteria, tenda da sole e fotovoltaico (opzione)"),
+    ('1.392', '28 dicembre 2026', '1.1.1062', "Suggerimento di Edit 2D in elenco leggibile (selezionare, sovrapposti, spostare la vista con dito e mouse, zoom)"),
+    ('1.391', '28 dicembre 2026', '1.1.1061', "Elementi sovrapposti in Edit 2D: i tocchi ripetuti nello stesso punto passano da tutti gli elementi (porta o finestra, muro, stanza) e poi ricominciano"),
+    ('1.390', '28 dicembre 2026', '1.1.1060', "Testo di aiuto in Edit 2D corretto: come spostare la vista con il dito e con il mouse (tasto destro, centrale, barra spaziatrice)"),
+    ('1.389', '28 dicembre 2026', '1.1.1059', "Menu «⋯» (Copia, Incolla, Predefinito) su tutte le righe colore di Colori default e su ogni campo colore delle proprietà degli elementi: una riga sola al posto di due"),
+    ('1.388', '28 dicembre 2026', '1.1.1058', "Colori default: «Porte e finestre» a griglia Chiusa/Aperta con codice colore e menu «⋯» (Copia, Incolla, Predefinito); il pannello non si divide più in sezioni colorate automatiche"),
+    ('1.387', '28 dicembre 2026', '1.1.1057', "Pannello proprietà allargato: si allargano anche i campi di testo lunghi (Nome, testo fisso, immagine, file del sottofondo)"),
+    ('1.386', '28 dicembre 2026', '1.1.1056', "Colori default in sezioni separate; in 3D anche le finestre collegate si colorano quando sono aperte"),
+    ('1.385', '28 dicembre 2026', '1.1.1055', "Colore «da aperta» di porte, finestre e cancelli collegati: per categoria nei colori default e per singola apertura (prima sempre rosso)"),
+    ('1.384', '28 dicembre 2026', '1.1.1054', "Live 3D: striscia LED sensibile al tocco per tutta la lunghezza; vibrazione sul doppio tocco; tolto il suggerimento al primo tocco"),
+    ('1.383', '28 dicembre 2026', '1.1.1053', "Live: tocco lungo anche sullo speaker; in 3D il doppio tocco vale su tutto il corpo del dispositivo, non solo sul punto al centro"),
+    ('1.382', '28 dicembre 2026', '1.1.1052', "Live 3D: il tocco lungo su termostati, termosifoni, luci e telecamere vale su tutto il corpo del dispositivo, non solo sul punto al centro"),
+    ('1.381', '28 dicembre 2026', '1.1.1051', "Tocco lungo col dito su termostato, luce o storico: il clic al rilascio non preme più − / + / ✕ del pannello appena aperto (poteva cambiare la temperatura impostata)"),
+    ('1.380', '28 dicembre 2026', '1.1.1050', "Doppio tocco col dito su una presa e simili: la finestra di comando non sparisce più (il clic che seguiva il secondo tocco la colpiva)"),
+    ('1.379', '28 dicembre 2026', '1.1.1049', "Live 3D da telefono: il tocco lungo partiva a intermittenza (il menu di sistema azzerava il tocco); ora parte sempre"),
+    ('1.378', '28 dicembre 2026', '1.1.1048', "Live 3D: il tocco lungo «Ultime 24 ore» vale su tutto il corpo del sensore, non solo sul punto al centro"),
+    ('1.377', '28 dicembre 2026', '1.1.1047', "Live: tocco lungo su un sensore, porta o presa = «Ultime 24 ore» (grafico dello storico di Home Assistant)"),
+    ('1.376', '27 dicembre 2026', '1.1.1046', "3D: guardando un piano sotto il suolo il terreno diventa trasparente comunque, anche in Live"),
+    ('1.375', '27 dicembre 2026', '1.1.1045', "Aiuto: Terreno trasparente e Blocco di terra spiegano quando si vedono (piano interrato, Cielo acceso, Live)"),
+    ('1.374', '27 dicembre 2026', '1.1.1044', "Scala: maniglia tonda di rotazione in pianta; incluso il riquadro telecamera che restava nero fuori da Home Assistant (1.1.1043)"),
+    ('1.373', '25 dicembre 2026', '1.1.1042', "Genera indirizzo spostato nel menu Impostazioni, sotto Istruzioni e aggiornamenti"),
+    ('1.372', '24 dicembre 2026', '1.1.1041', "Genera indirizzo: voci con i nomi del menu 3D e sì/no; corretto l'elenco degli arredi"),
+    ('1.371', '24 dicembre 2026', '1.1.1040', "Genera indirizzo: su telefono la finestra scorre e i pulsanti restano visibili"),
+    ('1.370', '24 dicembre 2026', '1.1.1039', "Vista 3D: voce Genera indirizzo… in fondo al menu, costruisce l'indirizzo dalla vista di adesso"),
+    ('1.369', '24 dicembre 2026', '1.1.1038', "Vista 3D: con la temperatura accesa, la data resta centrata sotto l'ora"),
+    ('1.368', '24 dicembre 2026', '1.1.1037', "Vista 3D: pulsante Temperatura (stazione meteo o entità weather) accanto all'ora o da sola; parametro temperature=1"),
+    ('1.367', '24 dicembre 2026', '1.1.1036', "Muri, recinzioni, ringhiere e siepi: altezza minima da 50 a 5 cm"),
+    ('1.366', '24 dicembre 2026', '1.1.1035', "Hub: dati (nome e valore) per lo script del doppio clic, come nei Pulsanti di comando"),
+    ('1.365', '24 dicembre 2026', '1.1.1034', "Pulsanti di comando script: dati (nome e valore) inviati allo script come variabili"),
+    ('1.364', '24 dicembre 2026', '1.1.1033', "Indirizzo: tolti i parametri icone= e luce= (restano le impostazioni della pianta)"),
+    ('1.363', '24 dicembre 2026', '1.1.1032', "Rete Zigbee 2D: il tocco funziona su tutte le linee quando più dispositivi in pianta sono lo stesso nodo"),
+    ('1.362', '24 dicembre 2026', '1.1.1031', "Zigbee2MQTT: nella scheda del dispositivo «Segnale: LQI n» in tempo reale dall'ultimo messaggio, con l'ora; nota nel manuale (niente RSSI con Z2M)"),
+    ('1.361', '23 dicembre 2026', '1.1.1030', "Zigbee: spiegato nel manuale come ottenere LQI e RSSI veri (abilitare le entità LQI e RSSI del dispositivo)"),
+    ('1.360', '23 dicembre 2026', '1.1.1029', "Rete Zigbee: «(non misurato)» accanto a LQI 0 e RSSI −100 nella scheda; nota nel manuale"),
+    ('1.359', '22 dicembre 2026', '1.1.1028', "Condizioni d'uso: pulsanti su/giù per scorrere il testo (air mouse)"),
+    ('1.358', '22 dicembre 2026', '1.1.1027', "Telecomando 4 tasti: nome corretto nelle Proprietà e icona propria in pianta 2D"),
+    ('1.357', '22 dicembre 2026', '1.1.1026', "Istruzioni: demo e tour in evidenza, in cima, a tutta larghezza e in verde acqua"),
+    ('1.356', '22 dicembre 2026', '1.1.1025', "Finestra Novità: dopo un aggiornamento mostra solo le versioni nuove (massimo 5), con il pulsante «Tutte le novità»"),
+    ('1.355', '22 dicembre 2026', '1.1.1024', "Conferma di accensione/spegnimento: Nome in pianta in azzurro, nome dell'entità sotto più piccolo"),
+    ('1.354', '22 dicembre 2026', '1.1.1023', "Conferma di accensione/spegnimento su due righe: Nome in pianta e, sotto, il nome dell'entità"),
+    ('1.353', '22 dicembre 2026', '1.1.1022', "Conferma di accensione/spegnimento: scrive il Nome in pianta e, tra parentesi, il nome dell'entità"),
+    ('1.352', '22 dicembre 2026', '1.1.1021', "Mobile a cubi: opzione «Fondo aperto» (si vede dall'altra parte, in 3D)"),
+    ('1.351', '22 dicembre 2026', '1.1.1020', "Prese, interruttori e apparecchi con switch: conferma prima di accendere/spegnere in Live (casella, di partenza accesa); scritta dei watt in 2D con lo stesso andamento di zoom degli apparecchi"),
+    ('1.350', '22 dicembre 2026', '1.1.1019', "Scritte dei watt: stesso stile (testo arancione col contorno dello sfondo) su prese, interruttori e apparecchi, in 2D e 3D"),
+    ('1.349', '22 dicembre 2026', '1.1.1018', "3D: casella «Altezza» della camera anche in Live (opzione «Altezza camera in Live»); watt di prese e interruttori visibili fino a circa 6 m"),
+    ('1.348', '22 dicembre 2026', '1.1.1017', "Rete Zigbee: scheda del dispositivo, la riga «Nome» diventa «Nome in pianta»"),
+    ('1.347', '22 dicembre 2026', '1.1.1016', "Interruttore: campo «Entità potenza (W)» con i watt in 2D e 3D; scritta dei watt in 2D che segue lo zoom"),
+    ('1.346', '22 dicembre 2026', '1.1.1015', "Prese in 3D: i watt si vedono solo entro circa 3 metri"),
+    ('1.345', '22 dicembre 2026', '1.1.1014', "Prese in 3D: in Live, bordo tondo arancione con la presa accesa"),
+    ('1.344', '22 dicembre 2026', '1.1.1013', "Prese: pallino della presa accesa arancione, come la scritta dei watt"),
+    ('1.343', '22 dicembre 2026', '1.1.1012', "Rete Zigbee: scheda del dispositivo con righe «Nome», «Nome Zigbee» e «Funzione»"),
+    ('1.342', '22 dicembre 2026', '1.1.1011', "Rete Zigbee: nel riquadro al passaggio del mouse il Nome in pianta è il titolo (azzurro), sotto il nome reale di Zigbee"),
+    ('1.341', '22 dicembre 2026', '1.1.1010', "Pannello della presa: corretto il testo sotto «Entità potenza»"),
+    ('1.340', '22 dicembre 2026', '1.1.1009', "Presa: nuovo campo «Entità potenza (W)»; i watt assorbiti compaiono sopra la presa in 2D e in 3D (solo sopra 5 W)"),
+    ('1.339', '22 dicembre 2026', '1.1.1008', "Pannello Proprietà: note con grassetti (es. «Segui allarme» del Drone) non più in colonne strette; fasce titolo dentro il bordo"),
     ('1.338', '21 dicembre 2026', '1.1.1007', "Novità: la finestrella con l'indirizzo YouTube da copiare compare sopra la finestra delle Novità"),
     ('1.337', '21 dicembre 2026', '1.1.1006', "Rete Zigbee: il riquadro al passaggio del mouse indica il dispositivo (per nome) quando più dispositivi sono sullo stesso nodo"),
     ('1.336', '21 dicembre 2026', '1.1.1005', "Rete Zigbee: il valore LQI compare su tutte le linee dello stesso nodo (hub e coordinatore)"),
@@ -95,7 +175,7 @@ CRONOLOGIA = [
     ('1.270', '15 dicembre 2026', '1.1.939', "Guida (tocca la versione): testata riordinata (titolo e ✕ sulla stessa riga, pulsanti in ordine), nuovo pulsante GitHub e sezione «Progetto e aggiornamenti»; chiarito cosa fa «Cerca aggiornamenti»."),
     ('1.269', '15 dicembre 2026', '1.1.938', "3D: con la Barra del tempo accesa, «Luce reale» si vede acceso e non cliccabile (la luce è comunque quella reale); spenta la barra torna com'era."),
     ('1.268', '15 dicembre 2026', '1.1.937', "3D: la barra del tempo non copre più i pulsanti Comandi in basso né le Segnalazioni: restano accanto alla barra se c'è posto, altrimenti salgono sopra di essa, anche ridimensionando la finestra."),
-    ('1.267', '15 dicembre 2026', '1.1.936', "Cielo 3D: di notte compaiono le stelle principali (circa 250), nella posizione reale per data, ora e luogo del Sito; si spengono in Impostazioni, «Cielo: stelle di notte», o con stelle=0 nell'indirizzo."),
+    ('1.267', '15 dicembre 2026', '1.1.936', "Cielo 3D: di notte compaiono le stelle principali (circa 250), nella posizione reale per data, ora e luogo del Sito; si spengono in Impostazioni, «Cielo: stelle di notte», o con stars=0 nell'indirizzo."),
     ('1.266', '15 dicembre 2026', '1.1.935', "Telecamere in Live: il faretto compare nel pannello solo se indicato nel campo Faretto"),
     ('1.265', '15 dicembre 2026', '1.1.934', "Intensità colore stanze (2D): ora è uno slider da 0 a 100 a passi di 5, con anteprima"),
     ('1.264', '15 dicembre 2026', '1.1.933', "Pannello azioni della telecamera: icone al posto delle scritte"),
@@ -109,7 +189,7 @@ CRONOLOGIA = [
     ('1.256', '15 dicembre 2026', '1.1.925', "3D con il mouse: se il mouse si ferma subito dopo un movimento veloce sul nodo Zigbee o su un elemento cliccabile, scheda e cursore a manina compaiono comunque (l'ultima posizione veniva saltata)."),
     ('1.255', '15 dicembre 2026', '1.1.924', "Pulizia interna: tolta una vecchia funzione di migrazione delle regolazioni di vista (non più usata)."),
     ('1.254', '15 dicembre 2026', '1.1.923', "Capitolo 6: aggiunti i parametri dell'indirizzo che mancavano (piani, lucereale, barraauto, notte, cielo, pavimenti, muri, contorni, terreno, blocco, barra, controlliauto, posizionecomandi)."),
-    ('1.253', '14 dicembre 2026', '1.1.923', "Live: in Impostazioni > Aspetto, «Live: pulsanti che compaiono al tocco» (Sì di partenza): i pulsanti dei piani, i Comandi e il nome della pianta partono nascosti, compaiono al tocco o al mouse e dopo 10 secondi si nascondono; le Segnalazioni restano sempre visibili. Indirizzo: controlliauto=0."),
+    ('1.253', '14 dicembre 2026', '1.1.923', "Live: in Impostazioni > Aspetto, «Live: pulsanti che compaiono al tocco» (Sì di partenza): i pulsanti dei piani, i Comandi e il nome della pianta partono nascosti, compaiono al tocco o al mouse e dopo 10 secondi si nascondono; le Segnalazioni restano sempre visibili. Indirizzo: autocontrols=0."),
     ('1.252', '13 dicembre 2026', '1.1.922', "Avvio: durante «Caricamento…» non compare più il suggerimento di Edit; si vede solo «Caricamento…» e poi la pianta."),
     ('1.251', '13 dicembre 2026', '1.1.921', "Icone nascoste in Live 2D: la scritta «N nascoste · tocca» sta sopra i pulsanti Comandi e le Segnalazioni se li coprirebbe."),
     ('1.250', '13 dicembre 2026', '1.1.920', "Segnalazioni e comandi in basso: etichetta alla stessa altezza e di fianco ai comandi, senza sovrapposizioni"),
@@ -262,7 +342,7 @@ CRONOLOGIA = [
     ('1.104', '8 dicembre 2026', '1.1.772', "Rete Zigbee in 3D: collegamento verso un nodo su un piano nascosto = tratto con freccia su/giù e nome del nodo e del piano."),
     ('1.103', '8 dicembre 2026', '1.1.771', "Segnalazioni: la scheda del «?» compare vicino al «?» (sopra o sotto, con una freccia) e lo segue se muovi la vista."),
     ('1.102', '8 dicembre 2026', '1.1.770', "Palo: aggiunto «Nascondi in Live 2D» come per camino, alberi e stazione meteo."),
-    ('1.101', '8 dicembre 2026', '1.1.769', "«Segui eventi» (volo del drone in 3D) si ricorda su ogni dispositivo; segui=0/1 nell'indirizzo vince e ora vale anche senza live."),
+    ('1.101', '8 dicembre 2026', '1.1.769', "«Segui eventi» (volo del drone in 3D) si ricorda su ogni dispositivo; follow=0/1 nell'indirizzo vince e ora vale anche senza live."),
     ('1.100', '8 dicembre 2026', '1.1.768', "Stazione meteo poggiata sul tetto: con il tetto nascosto sparisce anch'essa in 3D."),
     ('1.99', '8 dicembre 2026', '1.1.767', "Pannello proprietà allargato: anche i campi ID/entità si allargano per leggere tutto il nome."),
     ('1.98', '8 dicembre 2026', '1.1.766', "L'elemento esterno «Pianta» si chiama ora «Albero», per non confonderlo con la pianta della casa."),
@@ -379,7 +459,7 @@ toc1 = ParagraphStyle('toc1', parent=base, fontName='Helvetica-Bold', fontSize=1
 toc2 = ParagraphStyle('toc2', parent=base, fontSize=9, leading=11.6, leftIndent=14, spaceAfter=0, textColor=MUT)
 
 def P(t, s=base): return Paragraph(t, s)
-def C(t): return '<font name="Courier" size="9.2" color="#0f3d99">%s</font>' % t
+def C(t): return '<font name="Courier" size="9.2" color="#0f3d99">%s</font>' % re.sub(r'&(?!amp;|lt;|gt;|#)', '&amp;', t)
 def L(key, text): return '<a href="#%s" color="#1e5bd8">%s</a>' % (key, text)
 def B(items): return [Paragraph(t, bul, bulletText='•') for t in items]
 
@@ -416,7 +496,7 @@ def step(n, title, body):
 class Schema(Flowable):
     """Schema delle cartelle: a sinistra l'albero sul server Home Assistant (verde = programma,
     azzurro = i tuoi dati); a destra, sulla stessa riga, l'indirizzo web che arriva a quel file."""
-    W, Hh = 170*mm, 106*mm
+    W, Hh = 170*mm, 112*mm
     def wrap(self, aw, ah): return self.W, self.Hh
     def draw(self):
         from reportlab.pdfbase.pdfmetrics import stringWidth
@@ -430,6 +510,7 @@ class Schema(Flowable):
             (2, 'config_flow.py', 'aggiunta guidata', 'prog', None, None),
             (2, 'manifest.json', 'nome e versione', 'prog', None, None),
             (2, 'www/index.html', "l'editor (la pagina)", 'prog', '/home3drone_app/index.html', "apre l'editor"),
+            (2, 'www/ (altri file)', 'guida, lingue, PDF, three.js', 'prog', None, None),
             (2, 'brand/ translations/ LICENSES/ LICENSE', '', 'prog', None, None),
             (1, 'home3drone/', 'i tuoi dati', 'dati', '/api/home3drone/piante', "l'elenco delle piante"),
             (2, 'predefinita.txt', 'nome della pianta da aprire di base', 'dati', None, None),
@@ -443,9 +524,9 @@ class Schema(Flowable):
         def band(i0, i1, fill, line):
             y1 = top-i0*RH+RH-3; y0 = top-i1*RH-3
             c.setFillColor(fill); c.setStrokeColor(line); c.setLineWidth(.8); c.roundRect(0, y0, LW, y1-y0, 5, fill=1, stroke=1)
-        band(1, 6, GRN, GLN); band(7, 11, BLU, AC)
+        band(1, 7, GRN, GLN); band(8, 12, BLU, AC)
         c.setFont('Helvetica-Bold', 7.4); c.setFillColor(GLN); c.drawRightString(LW-6, top-RH*1+RH-14, 'IL PROGRAMMA')
-        c.setFillColor(AC); c.drawRightString(LW-6, top-RH*7+RH-14, 'I TUOI DATI')
+        c.setFillColor(AC); c.drawRightString(LW-6, top-RH*8+RH-14, 'I TUOI DATI')
         for i, (ind, lab, desc, zona, url, cap) in enumerate(rows):
             yc = top-i*RH+3                      # centro riga
             x = 8+ind*14
@@ -508,13 +589,13 @@ def cap_intro():
 
 def cap_install():
     s = [H1('2. Installazione', 'c2')]
-    s += [P("Oggi l'installazione è <b>manuale</b>: si copia una cartella nella configurazione di Home Assistant. Serve Home Assistant 2024.7.0 o successivo e l'accesso ai file della configurazione (Samba, estensione Studio Code Server, SSH o copia diretta sul disco)."),
+    s += [P("L'installazione può essere <b>automatica</b>, dal Marketplace di Home Assistant (ex HACS), oppure <b>manuale</b>: si copia una cartella nella configurazione di Home Assistant. Serve Home Assistant 2024.7.0 o successivo e l'accesso ai file della configurazione (Samba, estensione Studio Code Server, SSH o copia diretta sul disco)."),
           step('1', 'Decomprimi il pacchetto', [P("Decomprimi " + C('home3drone-%s-installazione.zip' % APP_VER) + ". Dentro c'è la cartella " + C('home3drone') + ".")]),
           step('2', 'Copia la cartella in Home Assistant', [P("Copia " + C('home3drone') + " dentro " + C('config/custom_components/') + ". Se " + C('custom_components') + " non esiste, creala. Non cambiare i nomi. Lo schema completo è nel capitolo " + L('c3', '3, Schema delle cartelle') + ".")]),
           step('3', 'Riavvia Home Assistant', [P("<b>Impostazioni, Sistema</b>, menu in alto a destra, <b>Riavvia Home Assistant</b>. Serve il riavvio completo: non basta ricaricare la configurazione.")]),
           step('4', "Aggiungi l'integrazione", [P("<b>Impostazioni, Dispositivi e servizi, Aggiungi integrazione</b>, cerca <b>Home3Drone</b> e premi <b>Invia</b>. Non c'è nulla da compilare."), P("Se non la trovi: controlla che il percorso sia " + C('config/custom_components/home3drone/manifest.json') + ", riavvia in modo completo e ricarica il browser senza cache.", sm)]),
           step('5', "Apri l'editor", [P("Nel menu laterale compare <b>Home3Drone</b>. Si apre in <b>Live</b>: per disegnare tocca <b>Edit</b> in alto a sinistra.")]),
-          box([P("<b>HACS.</b> Il repository non è ancora pubblicato su GitHub, quindi oggi non è possibile installarlo da HACS. Dopo la pubblicazione si potrà aggiungere come repository personalizzato (tipo Integrazione) e aggiornare dall'interfaccia.", cell)], 'warn')]
+          box([P("<b>Marketplace (ex HACS).</b> Il repository è pubblicato su GitHub (github.com/ik1zyq/home3drone): lo aggiungi dal Marketplace di Home Assistant come repository personalizzato (tipo Integrazione), poi lo installi e lo aggiorni dall'interfaccia.", cell)], 'ok')]
     return s
 
 def cap_cartelle():
@@ -522,7 +603,7 @@ def cap_cartelle():
     s += [P("Home3Drone usa <b>due cartelle</b> nella configurazione di Home Assistant, con ruoli diversi. Tenerle separate è ciò che permette di aggiornare il programma senza toccare il tuo lavoro."),
           Schema(), Spacer(1, 6),
           table([['Cartella', 'Che cosa contiene', 'Negli aggiornamenti'],
-                 [C('custom_components/home3drone/'), 'Il programma: server, editor (con aiuto, manuale PDF e three.js in ' + C('www') + '), traduzioni, icone, licenze.', 'Si <b>sostituisce</b> con la versione nuova.'],
+                 [C('custom_components/home3drone/'), 'Il programma: server, editor (con guida, lingue, manuali PDF e three.js in ' + C('www') + '), traduzioni, icone, licenze.', 'Si <b>sostituisce</b> con la versione nuova.'],
                  [C('home3drone/'), 'Le tue piante (una per file) e la cartella ' + C('immagini') + '.', 'Non si tocca mai.']], [74*mm, 58*mm, 38*mm]),
           H2('I file delle piante', 'c3a'),
           table([['File', 'Significato'],
@@ -545,8 +626,8 @@ def cap_primi():
                  ['Struttura', 'Muro, Porta, Finestra, Scala (dritta, a L, a U, a chiocciola), Tetto (si trascina un riquadro, nasce a due falde, poi si modella con le maniglie), Lucernario, Camino, Tenda da sole (motorizzata: si appoggia al muro, si collega a un\'entità cover), Balcone, Porticato.'],
                  ['Esterno', 'Recinzione, Cancello, Portone Garage, Palo, Albero, Piscina.'],
                  ['Arredi', 'Sottomenu per stanza (Camera da letto, Soggiorno, Cucina, Bagno, Ufficio, Officina) con i relativi elementi e l\'anteprima 3D al passaggio del mouse. Le piccole varianti (misura del letto, posti del divano, ante, cassetti, induzione/gas) si scelgono nelle proprietà.'],
-                 ['Energia', 'Auto (berlina o SUV con colore a scelta; collega la carica in %, «in carica» e «collegata»: contorno verde in carica, blu se collegata), Fotovoltaico, Batteria.'],
-                 ['Dispositivi domotici', 'Hub domotico; Luci (luce, piantana, lampada da scrivania, soffitto, plafoniera, lampadario, faretto, parete, applique, applique esterno su/giù, lampione, faretto esterno, striscia LED). La striscia LED si gira con la maniglia di rotazione (in pianta e in 3D) o con il campo Rotazione del pannello. Il faretto esterno ha la maniglia di direzione: con la direzione impostata sta sul lato del muro verso cui guarda (per metterlo fuori, giralo verso l\'esterno e trascinalo vicino al muro); luce a parete e applique si agganciano al muro dal lato in cui le metti; Sensori e telecamere (movimento, presenza, temperatura, stazione meteo Ecowitt WS69 (coppe) o WS90 (ultrasuoni) con entità facoltative di temperatura, umidità, pressione, vento, pioggia, UV e luminosità, generico, telecamera); Comandi (interruttore, telecomando a 4 tasti, presa, serratura smart, termostato); Audio (speaker); Display (testo, immagine, antifurto, televisore); Computer (PC desktop, notebook).']], [38*mm, 132*mm]),
+                 ['Energia', 'Auto (berlina o SUV con colore a scelta; collega la carica in %, «in carica» e «collegata»: contorno verde in carica, blu se collegata; la percentuale sul tetto cambia colore con il livello: verde, arancione, rosso), Fotovoltaico, Batteria.'],
+                 ['Dispositivi domotici', 'Hub domotico; Luci (luce, piantana, lampada da scrivania, soffitto, plafoniera, lampadario, faretto, parete, applique, applique esterno su/giù, lampione, faretto esterno, striscia LED). La striscia LED si gira con la maniglia di rotazione (in pianta e in 3D) o con il campo Rotazione del pannello. Il faretto esterno ha la maniglia di direzione: con la direzione impostata sta sul lato del muro verso cui guarda (per metterlo fuori, giralo verso l\'esterno e trascinalo vicino al muro); luce a parete e applique si agganciano al muro dal lato in cui le metti; Sensori e telecamere (movimento, presenza, temperatura, stazione meteo Ecowitt WS69 (coppe) o WS90 (ultrasuoni) con entità facoltative di temperatura, umidità, pressione, vento, pioggia, UV e luminosità, generico, telecamera); Comandi (interruttore, telecomando a 4 tasti, presa, serratura smart, termostato); Audio (speaker); Display (testo, immagine, antifurto, televisore); Computer (PC desktop, notebook); Altro (Ripetitore Zigbee e Coordinatore Zigbee, vedi la rete Zigbee nel capitolo 8).']], [38*mm, 132*mm]),
           Spacer(1, 6),
           P("Accanto c'è il menu <b>Strumenti</b>: Misura, Copia, Incolla, Duplica, Annulla selezione. Toccando <b>Selezione</b> si toglie la selezione. Le <b>proprietà</b> dell'elemento selezionato compaiono nel pannello a destra, con <b>Duplica</b> ed <b>Elimina</b> in fondo (si mostra e si nasconde con il pulsante a forma di cursori, in alto a destra)."),
           H2('Scorciatoie', 'c4a'),
@@ -563,10 +644,11 @@ def cap_primi():
               "<b>Quota libera</b>: il dispositivo ignora gli arredi e vale l'Altezza che scrivi. Serve, per esempio, quando hai un mobile con una mensola sopra e lo vuoi sul mobile e non sulla mensola.",
               "Le lampade da scrivania hanno invece la scelta <b>Appoggiato / Pavimento</b> (Pavimento = sta sempre a terra) e i display il montaggio <b>Appoggiato (su mobile o a terra)</b>: la regola del punto più alto è la stessa.",
               "<b>Direzione.</b> Sensore di temperatura, interruttore, presa e termostato a muro guardano da soli la stanza. Se non sono vincolati a un muro (appoggiati su un arredo, oppure senza muri a meno di 40 cm) compare la maniglia di direzione in 2D e in 3D, e per la temperatura anche il campo Direzione, come per il sensore di movimento.",
-              "Un dispositivo appoggiato resta dove lo hai messo, anche vicino a un muro (senza appoggio, i sensori vicini a un muro si incollano alla sua faccia).",
-              "Vale anche per i dispositivi impostati in passato con «Sul piano» o «Sopra»: usano la regola nuova."]),
+              "<b>Presa e interruttore smart: potenza.</b> Per le prese che misurano il consumo (per esempio Schuko Zigbee) il pannello ha anche il campo «Entità potenza (W)»: scegli il sensore di potenza (W o kW). Sopra la presa compare, in 2D e in 3D, una scritta arancione con i watt assorbiti, solo quando sono più di 5 W. L'entità principale resta lo switch per accendere e spegnere. Lo stesso campo c'è sull'interruttore (non sul telecomando a 4 tasti). In 2D la scritta resta leggibile da lontano e cresce piano con lo zoom.",
+              "<b>Conferma prima di comandare.</b> Per i dispositivi comandati da un'entità switch o input_boolean (prese, interruttori, apparecchi con switch) il pannello ha la casella «Chiedi conferma prima di accendere/spegnere», sotto l'entità di comando e <b>accesa di partenza</b>: in Live il doppio tocco chiede prima «Accendere/Spegnere …?». Togliendo la spunta il comando parte subito. Luci e tende comandano sempre subito.",
+              "Un dispositivo appoggiato resta dove lo hai messo, anche vicino a un muro (senza appoggio, i sensori vicini a un muro si incollano alla sua faccia)."]),
           H2('Il pulsante «Vista 2D»', 'c4b'),
-          P("In alto a destra nella pianta 2D c'è un pulsante quadrato che apre il riquadro delle opzioni di visualizzazione 2D. Oggi contiene l'interruttore <b>Nomi stanze</b>, che mostra o nasconde il nome delle stanze sul pavimento, in Edit e in Live. La scelta resta su quel dispositivo; con l'indirizzo " + C('nomi=0') + " (o " + C('nomi=1') + ") si impone per una singola pagina."),
+          P("In alto a destra nella pianta 2D c'è un pulsante quadrato che apre il riquadro delle opzioni di visualizzazione 2D. Contiene tre interruttori. <b>Nomi stanze</b> mostra o nasconde il nome delle stanze sul pavimento, in Edit e in Live; <b>Temperature</b> e <b>Brano in riproduzione</b> mostrano o nascondono, sotto il nome, la temperatura della stanza e il brano che sta suonando. La scelta resta su quel dispositivo; con l'indirizzo " + C('names=0') + " (o " + C('names=1') + ") si impone per una singola pagina."),
           P("Una stanza può anche nascondere il proprio nome: nelle sue proprietà c'è la casella <b>Nome sul pavimento</b>.")]
     return s
 
@@ -591,14 +673,15 @@ def cap_ha():
           P("Ogni dispositivo ha nelle sue proprietà la sezione <b>Home Assistant</b> con il campo <b>ID/entità</b>. Cominci a scrivere e compare l'elenco delle entità di Home Assistant che corrispondono (cerca nel codice e nel nome descrittivo); tocca una voce per sceglierla. Puoi scrivere a mano anche un'entità che non è nell'elenco."),
           H2('Che cosa fa in Live', 'c5e'),
           *B(["<b>Luci, prese, interruttori</b> (entità light, switch, input_boolean): un <b>doppio tocco</b> li accende e li spegne (si evitano le accensioni per errore).",
-              "<b>Sensori e telecamere:</b> mostrano lo stato dal vivo; con la casella <b>Segui in 3D</b> la telecamera della vista 3D vola verso il sensore che scatta (il pulsante <b>Prova</b> nelle proprietà lo simula). Il pulsante <b>Prova</b> c'è su tutto ciò che mostra un comportamento visivo: cancello, portone, porte, finestre e passaggi (si aprono e chiudono), tenda da sole, lucernario, batteria e auto (livelli e carica), fotovoltaico (potenza), serratura smart, speaker (onde), display antifurto (stati e gabbia), piscina (misure, luci, copertura), faretto della telecamera, hub, sensori, camino, stanze con presenza e aree. La prova fa un solo ciclo e si ferma da sola, o toccando altrove; in quel tempo i contorni di selezione spariscono. Non comanda Home Assistant e non salva nulla. In Live 3D, durante un rilevamento, accanto alla telecamera compare un riquadro con l'immagine: con un <b>doppio tocco</b> (o doppio clic) si ingrandisce alla massima dimensione, con un altro doppio tocco torna com'era. Se lo tocchi resta visibile 30 secondi dall'ultimo tocco, anche a evento finito; poi si chiude da solo (si cambia in Impostazioni, <b>Comportamento 3D</b>, «Telecamera su evento: chiudi dopo»; 0 = sparisce a fine evento). Se l'evento continua e non tocchi, dopo 30 secondi si chiude e resta chiuso fino al prossimo evento. Con <b>due dita</b> (o la rotella del mouse) si ingrandisce l'immagine fino a 6 volte; con un dito la si sposta; un doppio tocco per ridurre riporta lo zoom a 1. <b>Dal 1.1.929</b>, in Live, anche in 2D, un <b>doppio tocco sulla telecamera</b> apre o chiude lo stesso riquadro con l'immagine (serve l'entità camera in «ID/entità»; si chiude da solo dopo i secondi impostati, o dopo 60 secondi se «chiudi dopo» è 0). Un <b>tocco lungo</b> sulla telecamera apre il pannello delle azioni: elenca, tra le entità dello stesso dispositivo di Home Assistant, solo il faretto, se è indicato nel campo «Faretto» della telecamera, e la sirena, se il dispositivo la ha (altre luci e i led infrarossi non sono proposti, per non spegnerli per errore). I pulsanti sono icone: lampadina gialla (accesa) o grigia (spenta) per il faretto, campanello rosso per la sirena, due cursori per «Regola…» (intensità e colore); il pulsante della sirena diventa una spunta rossa per confermare e uno stop rosso per fermarla. Il faretto si accende e si spegne con un tocco; la sirena chiede una conferma (secondo tocco entro 4 secondi) e, se suona, si ferma subito. Il doppio tocco non accende più il faretto. In ogni riquadro con l'immagine c'è in alto a destra una <b>X</b> per chiuderlo (2D e 3D): se era comparso per un rilevamento resta chiuso fino al prossimo evento. Il riquadro si può spostare dove si vuole: lo si trascina con mouse o dito (con l'immagine ingrandita si tiene premuto mezzo secondo, finché il bordo si illumina); a dimensione massima resta centrato, con in basso a destra i pulsanti del faretto e della sirena (la sirena chiede conferma) e la X, e in 3D Live sta sotto la barra in alto quando è visibile; la posizione non si ricorda. L'elenco dipende dal registro delle entità di Home Assistant: se l'utente non può leggerlo si vede solo il faretto scelto nel campo «Faretto». In Edit non c'è nulla di tutto questo.",
-              "<b>Termostato e termosifone</b> (entità climate): accanto al simbolo si legge la temperatura attuale. Con doppio tocco (o doppio clic) o tenendo premuto in Live, sul termostato o sul termosifone, si apre un pannello con <b>−</b> e <b>+</b> per impostare la temperatura, con passo, minimo e massimo dell'entità; la richiesta parte pochi istanti dopo l'ultimo tocco.",
+              "<b>Sensori e telecamere:</b> mostrano lo stato dal vivo; con la casella <b>Segui in 3D</b> la telecamera della vista 3D vola verso il sensore che scatta (il pulsante <b>Prova</b> nelle proprietà lo simula). Il pulsante <b>Prova</b> c'è su tutto ciò che mostra un comportamento visivo: cancello, portone, porte, finestre e passaggi (si aprono e chiudono), tenda da sole, lucernario, batteria e auto (livelli e carica), fotovoltaico (potenza), serratura smart, speaker (onde), display antifurto (stati e gabbia), piscina (misure, luci, copertura), faretto della telecamera, hub, sensori, camino, stanze con presenza e aree. La prova fa un solo ciclo e si ferma da sola, o toccando altrove; in quel tempo i contorni di selezione spariscono. Non comanda Home Assistant e non salva nulla. Quando suona il campanello video (rilevamento <b>Visitatore</b>) compare la scritta rossa lampeggiante <b>VISITATORE</b>, sopra il campanello in 3D e sotto il simbolo della campana in 2D. In Live 3D, durante un rilevamento, accanto alla telecamera compare un riquadro con l'immagine: con un <b>doppio tocco</b> (o doppio clic) si ingrandisce alla massima dimensione, con un altro doppio tocco torna com'era. Se lo tocchi resta visibile 30 secondi dall'ultimo tocco, anche a evento finito; poi si chiude da solo (si cambia in Impostazioni, <b>Comportamento 3D</b>, «Telecamera su evento: chiudi dopo»; 0 = sparisce a fine evento). Se l'evento continua e non tocchi, dopo 30 secondi si chiude e resta chiuso fino al prossimo evento. Con <b>due dita</b> (o la rotella del mouse) si ingrandisce l'immagine fino a 6 volte; con un dito la si sposta; un doppio tocco per ridurre riporta lo zoom a 1. In Live, anche in 2D, un <b>doppio tocco sulla telecamera</b> apre o chiude lo stesso riquadro con l'immagine (serve l'entità camera in «ID/entità»; si chiude da solo dopo i secondi impostati, o dopo 60 secondi se «chiudi dopo» è 0). Un <b>tocco lungo</b> sulla telecamera apre il pannello delle azioni: elenca, tra le entità dello stesso dispositivo di Home Assistant, solo il faretto, se è indicato nel campo «Faretto» della telecamera, e la sirena, se il dispositivo la ha (altre luci e i led infrarossi non sono proposti, per non spegnerli per errore). I pulsanti sono icone: lampadina gialla (accesa) o grigia (spenta) per il faretto, campanello rosso per la sirena, due cursori per «Regola…» (intensità e colore); il pulsante della sirena diventa una spunta rossa per confermare e uno stop rosso per fermarla. Il faretto si accende e si spegne con un tocco; la sirena chiede una conferma (secondo tocco entro 4 secondi) e, se suona, si ferma subito. Il doppio tocco non accende più il faretto. In ogni riquadro con l'immagine c'è in alto a destra una <b>X</b> per chiuderlo (2D e 3D): se era comparso per un rilevamento resta chiuso fino al prossimo evento. Il riquadro si può spostare dove si vuole: lo si trascina con mouse o dito (con l'immagine ingrandita si tiene premuto mezzo secondo, finché il bordo si illumina); a dimensione massima resta centrato, con in basso a destra i pulsanti del faretto e della sirena (la sirena chiede conferma) e la X, e in 3D Live sta sotto la barra in alto quando è visibile; la posizione non si ricorda. L'elenco dipende dal registro delle entità di Home Assistant: se l'utente non può leggerlo si vede solo il faretto scelto nel campo «Faretto». In Edit non c'è nulla di tutto questo.",
+              "<b>Termostato e termosifone</b> (entità climate): accanto al simbolo si legge la temperatura attuale; in 3D, con la camera molto vicina, il displayino del termostato mostra la temperatura misurata e quella impostata («imp. 22°», oppure «off»), in Edit e in Live. Con doppio tocco (o doppio clic) o tenendo premuto in Live, sul termostato o sul termosifone, si apre un pannello con <b>−</b> e <b>+</b> per impostare la temperatura, con passo, minimo e massimo dell'entità; la richiesta parte pochi istanti dopo l'ultimo tocco.",
               "<b>Speaker:</b> in 2D è un altoparlante con onde. In 3D, a meno di circa 40 cm da un muro (e non appoggiato su un arredo), si attacca al muro con la parte alta verso la stanza, come il sensore di movimento; altrimenti resta steso dove lo metti. È rotondo, quindi non ha una direzione da regolare. In 3D ha la cupola rivestita di tessuto grigio chiaro e un anello luminoso alla base che si accende solo quando suona, in Live. Un doppio tocco apre la finestra dei comandi (precedente, play/pausa, successivo, volume, muto, brano in corso). Il pulsante <b>Radio</b> compare solo se in Home Assistant c'è StaRadio (il sensore <b>sensor.staradio_preferiti</b>): mostra le tue radio preferite, e un tocco sul nome la fa partire sullo speaker. Se dopo 8 secondi lo speaker non suona, l'app avvisa che quella radio non parte e puoi provarne un'altra. Senza StaRadio il pulsante non c'è e restano i comandi e il volume.",
-              "<b>Hub domotico:</b> un doppio tocco esegue lo script collegato. Il led diventa verde a script eseguito, rosso se non parte o non risponde entro 8 secondi; si può chiedere conferma prima di eseguire.",
+              "<b>Hub domotico:</b> un doppio tocco esegue lo script collegato. Il led diventa verde a script eseguito, rosso se non parte o non risponde entro 8 secondi; si può chiedere conferma prima di eseguire. Sotto lo script, <b>+ Dato</b> aggiunge righe con nome e valore (per esempio <b>nome</b> = Notte): lo script le riceve come variabili, come nei Pulsanti di comando script.",
               "<b>Segnalazioni:</b> i segnali in pianta e in 3D (il «?», la batteria, l'entità non disponibile) si aprono con un <b>doppio tocco</b>, così il dito che ruota o sposta la vista partendo da un segnale non lo apre per sbaglio. In Edit basta un tocco. Il contatore <b>Segnalazioni</b> in basso e il suo elenco si aprono con un tocco solo.",
+              "<b>Ultime 24 ore:</b> in Live, in 2D e in 3D, un <b>tocco lungo</b> (circa mezzo secondo) su un dispositivo collegato a un'entità apre la finestra «Ultime 24 ore» con lo storico letto da Home Assistant. Per i valori numerici (temperatura, umidità) è una linea con minimo, massimo e valore di adesso; per acceso/spento (movimento, porta, presa) sono barre colorate con il numero di cambi e il tempo in cui è stato attivo. In 3D il tocco lungo vale su tutto il corpo del dispositivo, non solo sul punto al centro; un trascinamento, invece, ruota la vista come sempre. I dati si chiedono a Home Assistant solo quando apri la finestra. Se l'entità è esclusa dallo storico (recorder) di Home Assistant, o è più nuova di 24 ore, il grafico è vuoto o più corto e lo dice. Non c'è per ripetitore, coordinatore, hub, telecamera e speaker; luci e termostati hanno il loro pannello (tocco lungo).",
               "<b>Segui eventi tra i piani:</b> quando un sensore o una porta con «Segui» scatta su un altro piano, sul pulsante di quel piano compare un puntino rosso (con il numero se gli eventi sono più di uno). Il puntino resta finché l'evento è attivo e per 20 secondi dopo, e sparisce scegliendo quel piano. Solo in Live."]),
           H2('Cambio automatico del piano in Live 2D', 'c5f'),
-          P("In <b>Impostazioni generali</b>, nella sezione <b>Comportamento 2D</b>, c'è l'opzione <b>Live 2D: segui eventi tra i piani</b> (spenta di default). Se è accesa, in Live 2D la vista passa da sola al piano dove scatta un sensore o una porta con «Segui». Se hai toccato, spostato o ingrandito la pianta (o scelto un piano) da meno di 10 secondi la vista non cambia: resta il puntino rosso, che lampeggia. Ogni tuo tocco fa ripartire l'attesa. I secondi si cambiano con <b>Cambio piano automatico: secondi senza toccare</b> (0 = cambia subito). A fine evento la vista resta dove è. Con l'indirizzo " + C('seguipiano=1') + " (o " + C('0') + ") si decide per una singola pagina: utile sui tablet a muro.")]
+          P("In <b>Impostazioni generali</b>, nella sezione <b>Comportamento 2D</b>, c'è l'opzione <b>Live 2D: segui eventi tra i piani</b> (spenta di default). Se è accesa, in Live 2D la vista passa da sola al piano dove scatta un sensore o una porta con «Segui». Se hai toccato, spostato o ingrandito la pianta (o scelto un piano) da meno di 5 secondi la vista non cambia: resta il puntino rosso, che lampeggia. Ogni tuo tocco fa ripartire l'attesa. I secondi sono quelli di <b>Freeze in 2D</b> (sezione <b>Freeze (Live)</b>, di partenza 5); con il Freeze spento la vista cambia subito. A fine evento la vista resta dove è. Con l'indirizzo " + C('followfloor=1') + " (o " + C('0') + ") si decide per una singola pagina: utile sui tablet a muro.")]
     return s
 
 def cap_url():
@@ -615,69 +698,69 @@ def cap_url():
                  ['(nessuno)', 'Si apre in Live: usi la casa.'],
                  ['edit', 'Si apre subito in Edit: modifichi la pianta.'],
                  ['live', 'Vista senza modifica: niente strumenti né pulsante Edit. Obbligatorio per i tablet.'],
-                 ['pianta=NOME', "Apre la pianta NOME (per esempio " + C('?pianta=Villa') + "), senza cambiare l'ultima usata. Senza questo parametro si apre l'ultima usata, e se non c'è quella predefinita (vedi predefinita.txt)."],
-                 ['vista=2d | 3d', 'Come si apre: pianta 2D o vista 3D.'],
-                 ['piano=N', 'Quali piani mostrare, con i numeri del menu (0 piano terra, 1 primo, -1 seminterrato). Un piano: ' + C('piano=1') + '; più piani: ' + C('piano=0,2') + '; un intervallo: ' + C('piano=0..2') + ' (anche ' + C('..2') + ' o ' + C('1..') + '). Senza: tutti i piani in 3D, il piano terra in 2D. In 2D si vede solo il primo indicato.']], [38*mm, 132*mm], mono_first=True),
+                 ['plan=NOME', "Apre la pianta NOME (per esempio " + C('?plan=Villa') + "), senza cambiare l'ultima usata. Senza questo parametro si apre l'ultima usata, e se non c'è quella predefinita (vedi predefinita.txt)."],
+                 ['view=2d | 3d', 'Come si apre: pianta 2D o vista 3D.'],
+                 ['floor=N', 'Quali piani mostrare, con i numeri del menu (0 piano terra, 1 primo, -1 seminterrato). Un piano: ' + C('floor=1') + '; più piani: ' + C('floor=0,2') + '; un intervallo: ' + C('floor=0..2') + ' (anche ' + C('..2') + ' o ' + C('1..') + '). Senza: tutti i piani in 3D, il piano terra in 2D. In 2D si vede solo il primo indicato.']], [38*mm, 132*mm], mono_first=True),
           H2('Vista 3D e tablet', 'c6b'),
           table([['Parametro', 'Effetto'],
-                 ['esplosione=200', 'In 3D, se i piani mostrati sono più di uno, li distanzia di tanti cm (vista esplosa).'],
-                 ['ritorno=120', 'Secondi senza tocchi dopo i quali torna alla vista iniziale.'],
-                 ['comandi', 'Mostra i pulsanti della vista 3D.'],
+                 ['explode=200', 'In 3D, se i piani mostrati sono più di uno, li distanzia di tanti cm (vista esplosa).'],
+                 ['return=120', 'Secondi senza tocchi dopo i quali torna alla vista iniziale.'],
+                 ['buttons', 'Mostra i pulsanti della vista 3D.'],
                  ['demo=1', 'Parte da sola la modalità demo (giro attorno alla casa, solo Live 3D). Si esce toccando DEMO in basso.'],
-                 ['arredi=0 | 1 | 2', 'Come si vedono gli arredi in 3D: 0 spenti, 1 solo neon (contorni), 2 pieni. Prevale sull\'impostazione salvata, solo per quella pagina.'],
-                 ['ombrearredi=0 | 1', 'Se gli arredi proiettano la propria ombra (1) oppure no (0). Accetta anche no, off, spento.'],
-                 ['meteo=spento | leggero | pieno', 'Effetto del meteo in 3D (anche con i numeri 0, 1, 2).'],
-                 ['orologiostile=classico | neon | ambra | scuro | automatico', 'Lo stile dell\'ora in 3D (anche con i numeri da 0 a 4).'],
-                 ['orologio=spento | ora | data', 'L\'ora scritta sul cielo della vista 3D: <b>ora</b> = solo l\'ora, <b>data</b> = ora e data (anche con i numeri 0, 1, 2).'],
-                 ['tetto=nascosto | visibile | trasparente', 'Come si vede il tetto in 3D (anche con i numeri 0, 1, 2).'],
-                 ['piani=tutti | fino | solo | esplosa', 'Modo di mostrare i piani in 3D, gli stessi del menu dei piani: <b>tutti</b> = tutti i piani; <b>solo</b> = solo il piano scelto (quello selezionato con i pulsanti dei piani); <b>fino</b> = dal piano più basso fino al piano scelto, quelli sopra restano nascosti; <b>esplosa</b> = tutti i piani distanziati (la distanza si indica con ' + C('esplosione=') + ', in cm). Se scrivi anche ' + C('piano=') + ', i piani mostrati sono solo quelli indicati lì: ' + C('esplosa') + ' li distanzia, mentre tutti, solo e fino non cambiano nulla. Senza questo parametro: tutti in 3D.'],
-                 ['lucereale=0 | 1', 'Luce reale in 3D: 1 la luce segue il sole e l\'ora vera (di sera è buio), 0 luce neutra e chiara. Come l\'interruttore «Luce reale» del menu 3D, solo per quella pagina.'],
-                 ['barraauto=0', 'In Live 3D spegne la barra automatica: la barra in alto resta sempre visibile (con 1 si riaccende). Solo per quella pagina.'],
-                 ['notte, cielo, pavimenti, muri, contorni, terreno, blocco, barra =0 | 1', 'Accendono (1) o spengono (0) l\'interruttore omonimo del menu 3D (Modalità notte, Cielo, Pavimenti, Muri trasparenti, Contorni, Terreno trasparente, Blocco di terra, Barra del tempo). Accettano anche no, off, spento. Valgono solo per quella pagina e prevalgono su quanto salvato.']], [38*mm, 132*mm], mono_first=True),
+                 ['furniture=0 | 1 | 2', 'Come si vedono gli arredi in 3D: 0 spenti, 1 solo neon (contorni), 2 pieni. Prevale sull\'impostazione salvata, solo per quella pagina.'],
+                 ['furnshadows=0 | 1', 'Se gli arredi proiettano la propria ombra (1) oppure no (0). Accetta anche no, off, false.'],
+                 ['weather=off | light | full', 'Effetto del meteo in 3D (anche con i numeri 0, 1, 2).'],
+                 ['clockstyle=classic | neon | amber | dark | auto', 'Lo stile dell\'ora in 3D (anche con i numeri da 0 a 4).'],
+                 ['Genera indirizzo…', 'Voce del menu Impostazioni, sotto Istruzioni e aggiornamenti (in 2D e in 3D): costruisce l\'indirizzo con la vista di adesso, la pianta e il modo di apertura (tablet a muro, Live, Edit). Si scelgono le voci da scrivere e si copia. Il token non viene scritto.'],
+                 ['temperature=1 | 0', 'La temperatura esterna scritta sul cielo della vista 3D, accanto all\'ora o da sola (1 = accesa, 0 = spenta).'],
+                 ['clock=off | time | date', 'L\'ora scritta sul cielo della vista 3D: <b>time</b> = solo l\'ora, <b>date</b> = ora e data (anche con i numeri 0, 1, 2).'],
+                 ['roof=hidden | visible | transparent', 'Come si vede il tetto in 3D (anche con i numeri 0, 1, 2).'],
+                 ['floors=all | upto | only | exploded', 'Modo di mostrare i piani in 3D, gli stessi del menu dei piani: <b>all</b> = tutti i piani; <b>only</b> = solo il piano scelto (quello selezionato con i pulsanti dei piani); <b>upto</b> = dal piano più basso fino al piano scelto, quelli sopra restano nascosti; <b>exploded</b> = tutti i piani distanziati (la distanza si indica con ' + C('explode=') + ', in cm). Se scrivi anche ' + C('floor=') + ', i piani mostrati sono solo quelli indicati lì: ' + C('esplosa') + ' li distanzia, mentre all, only e upto non cambiano nulla. Senza questo parametro: tutti in 3D.'],
+                 ['reallight=0 | 1', 'Luce reale in 3D: 1 la luce segue il sole e l\'ora vera (di sera è buio), 0 luce neutra e chiara. Come l\'interruttore «Luce reale» del menu 3D, solo per quella pagina.'],
+                 ['autobar=0', 'In Live 3D spegne la barra automatica: la barra in alto resta sempre visibile (con 1 si riaccende). Solo per quella pagina.'],
+                 ['notte, cielo, pavimenti, muri, contorni, terreno, blocco, barra =0 | 1', 'Accendono (1) o spengono (0) l\'interruttore omonimo del menu 3D (Modalità notte, Cielo, Pavimenti, Muri trasparenti, Contorni, Terreno trasparente, Blocco di terra, Barra del tempo). Accettano anche no, off, false. Valgono solo per quella pagina e prevalgono su quanto salvato.']], [38*mm, 132*mm], mono_first=True),
           H2('Vista 2D', 'c6c'),
           table([['Parametro', 'Effetto'],
-                 ['stelle=0 | 1', 'Spegne (0) o accende (1) le stelle del cielo notturno in 3D (serve il pulsante Cielo acceso). Prevale sull\'impostazione salvata.'],
-                 ['seguipiano=1', 'In Live 2D il piano cambia da solo quando un sensore o una porta con «Segui» scatta su un altro piano (0 = no). Vale per quella pagina e prevale sull\'impostazione salvata.'],
-                 ['nomi=0', 'Nasconde i nomi delle stanze in 2D (1 = li mostra). Vale per quella pagina e prevale sull\'impostazione salvata.'],
-                 ['icone=100', 'Dimensione delle icone dei dispositivi nella pianta 2D, in % (da 30 a 300).'],
-                 ['luce=100', 'Intensità della luce proiettata nella pianta 2D, in % (0 la spegne).']], [38*mm, 132*mm], mono_first=True),
+                 ['stars=0 | 1', 'Spegne (0) o accende (1) le stelle del cielo notturno in 3D (serve il pulsante Cielo acceso). Prevale sull\'impostazione salvata.'],
+                 ['followfloor=1', 'In Live 2D il piano cambia da solo quando un sensore o una porta con «Segui» scatta su un altro piano (0 = no). Vale per quella pagina e prevale sull\'impostazione salvata.'],
+                 ['names=0', 'Nasconde i nomi delle stanze in 2D (1 = li mostra). Vale per quella pagina e prevale sull\'impostazione salvata.']], [38*mm, 132*mm], mono_first=True),
           H2('Pulsanti e comandi', 'c6h'),
           table([['Parametro', 'Effetto'],
-                 ['controlliauto=0 | 1', 'In Live (2D e 3D) i pulsanti dei piani, i Comandi e il nome della pianta partono nascosti e compaiono al tocco o al movimento del mouse; dopo 10 secondi senza toccare si nascondono. Con ' + C('controlliauto=0') + ' restano sempre visibili. Vince sull\'impostazione «Live: pulsanti che compaiono al tocco», solo per quella pagina.'],
-                 ['posizionecomandi=auto | sinistra | destra | sotto | sottodestra | sottosinistra', 'Dove stanno i pulsanti di Comando script. Vince sulla posizione scelta nella pianta, solo per quella pagina. Con auto: a destra se la finestra è larga, sotto se è alta.']], [38*mm, 132*mm], mono_first=True),
+                 ['autocontrols=0 | 1', 'In Live (2D e 3D) i pulsanti dei piani, i Comandi e il nome della pianta partono nascosti e compaiono al tocco o al movimento del mouse; dopo 10 secondi senza toccare si nascondono. Con ' + C('autocontrols=0') + ' restano sempre visibili. Vince sull\'impostazione «Live: pulsanti che compaiono al tocco», solo per quella pagina.'],
+                 ['controlspos=auto | left | right | bottom | bottomright | bottomleft', 'Dove stanno i pulsanti di Comando script. Vince sulla posizione scelta nella pianta, solo per quella pagina. Con auto: a destra se la finestra è larga, sotto se è alta.']], [38*mm, 132*mm], mono_first=True),
           H2('Telecamera che segue i sensori («Segui in 3D»)', 'c6d'),
           table([['Parametro', 'Effetto'],
-                 ['segui=0', 'Spegne la telecamera che segue i sensori (vale anche senza live; con segui=1 la riaccendi). Senza il parametro, vale l\'ultima scelta fatta col pulsante «Segui eventi» su quel dispositivo.'],
-                 ['distvolo=800', 'Distanza finale del volo, in cm, per i dispositivi senza un valore proprio (se manca si calcola dalla stanza).'],
-                 ['esplvolo=1000', 'Massimo di cm di cui si distanziano i piani durante il volo, calcolato quanto basta per vedere il piano interessato (0 = nessuna esplosione).'],
-                 ['permanenza=15', 'Sosta minima: secondi in cui la camera resta ferma sul sensore dopo l\'arrivo; vale solo se nel menu Drone 3D non hai scritto un valore tuo in «Sosta minima».'],
-                 ['permanenzamax=600', 'Per le telecamere, secondi massimi di permanenza finché il rilevamento è attivo.'],
-                 ['permanenzadisp=120', 'Per porte e sensori, secondi massimi di permanenza finché sono ancora aperti o attivi; vale solo se in «Sosta massima porte e sensori» non hai scritto un valore tuo.'],
-                 ['pausa=20', 'Secondi minimi tra due eventi dello stesso sensore.'],
-                 ['riquadro=25', 'Larghezza del riquadro delle telecamere in allarme, in % della vista 3D (da 10 a 90).'],
-                 ['riquadrovolo=50', 'Larghezza del riquadro mentre il volo è su quella telecamera, in %.']], [38*mm, 132*mm], mono_first=True),
+                 ['follow=0', 'Spegne la telecamera che segue i sensori (vale anche senza live; con follow=1 la riaccendi). Senza il parametro, vale l\'ultima scelta fatta col pulsante «Segui eventi» su quel dispositivo.'],
+                 ['flightdist=800', 'Distanza finale del volo, in cm, per i dispositivi senza un valore proprio (se manca si calcola dalla stanza).'],
+                 ['flightexplode=1000', 'Massimo di cm di cui si distanziano i piani durante il volo, calcolato quanto basta per vedere il piano interessato (0 = nessuna esplosione).'],
+                 ['dwell=15', 'Sosta minima: secondi in cui la camera resta ferma sul sensore dopo l\'arrivo; vale solo se nel menu Drone 3D non hai scritto un valore tuo in «Sosta minima».'],
+                 ['dwellmax=600', 'Per le telecamere, secondi massimi di permanenza finché il rilevamento è attivo.'],
+                 ['dwelldevices=120', 'Per porte e sensori, secondi massimi di permanenza finché sono ancora aperti o attivi; vale solo se in «Sosta massima porte e sensori» non hai scritto un valore tuo.'],
+                 ['pause=20', 'Secondi minimi tra due eventi dello stesso sensore.'],
+                 ['camsize=25', 'Larghezza del riquadro delle telecamere in allarme, in % della vista 3D (da 10 a 90).'],
+                 ['camsizeflight=50', 'Larghezza del riquadro mentre il volo è su quella telecamera, in %.']], [38*mm, 132*mm], mono_first=True),
           H2('Drone che orbita', 'c6e'),
           table([['Parametro', 'Effetto'],
                  ['drone=20', 'Il drone orbita attorno alla casa dopo 20 secondi senza interazione (0 lo spegne). Si imposta anche da Impostazioni generali, Drone.'],
-                 ['dronealtezza=6', 'Altezza del drone in metri (minimo 1).'],
-                 ['dronedistanza=15', 'Distanza dal centro della casa in metri (se manca, è automatica).'],
-                 ['dronetempo=60', 'Secondi per una oscillazione completa.'],
-                 ['dronearco=160', 'Ampiezza del giro in gradi.']], [38*mm, 132*mm], mono_first=True),
+                 ['droneheight=6', 'Altezza del drone in metri (minimo 1).'],
+                 ['dronedistance=15', 'Distanza dal centro della casa in metri (se manca, è automatica).'],
+                 ['dronetime=60', 'Secondi per una oscillazione completa.'],
+                 ['dronearc=160', 'Ampiezza del giro in gradi.']], [38*mm, 132*mm], mono_first=True),
           H2('Esempi pronti', 'c6f'),
           table([['Per', 'Indirizzo (da aggiungere a ' + C('.../home3drone_app/index.html') + ')'],
-                 ['Tablet: tutta la casa in 3D', C('?live&vista=3d&ritorno=120')],
-                 ['Tablet: solo il primo piano in 3D', C('?live&vista=3d&piano=1&ritorno=120')],
-                 ['Tablet: piani 0 e 2 in 3D', C('?live&vista=3d&piano=0,2')],
-                 ['Tablet: piani da 0 a 2, esplosi', C('?live&vista=3d&piano=0..2&esplosione=200')],
-                 ['Tablet: pianta del piano terra', C('?live&vista=2d&piano=0&ritorno=120')],
-                 ['Tablet: pianta di una pianta precisa', C('?live&vista=2d&pianta=Villa&seguipiano=1')],
-                 ['Aprire la pianta Villa in modifica', C('?edit&pianta=Villa')]], [62*mm, 108*mm]),
+                 ['Tablet: tutta la casa in 3D', C('?live&view=3d&return=120')],
+                 ['Tablet: solo il primo piano in 3D', C('?live&view=3d&floor=1&return=120')],
+                 ['Tablet: piani 0 e 2 in 3D', C('?live&view=3d&floor=0,2')],
+                 ['Tablet: piani da 0 a 2, esplosi', C('?live&view=3d&floor=0..2&explode=200')],
+                 ['Tablet: pianta del piano terra', C('?live&view=2d&floor=0&return=120')],
+                 ['Tablet: pianta di una pianta precisa', C('?live&view=2d&plan=Villa&followfloor=1')],
+                 ['Aprire la pianta Villa in modifica', C('?edit&plan=Villa')]], [62*mm, 108*mm]),
           H2('Più tablet, piante e viste diverse', 'c6g'),
           P("Tutti i tablet possono usare <b>la stessa istanza</b> di Home Assistant, ognuno con la sua pianta e la sua vista: basta un indirizzo diverso per ciascuno. Il server tiene insieme tutte le piante e ogni pagina legge la sua."),
           table([['Tablet', 'Indirizzo (da aggiungere a ' + C('.../home3drone_app/index.html') + ')'],
-                 ['Ingresso: pianta del piano terra', C('?live&vista=2d&pianta=Casa&piano=0&ritorno=120')],
-                 ['Cucina: 3D del primo piano', C('?live&vista=3d&pianta=Casa&piano=1')],
-                 ['Seconda casa: tutta in 3D', C('?live&vista=3d&pianta=Villa')]], [62*mm, 108*mm]),
+                 ['Ingresso: pianta del piano terra', C('?live&view=2d&plan=Casa&floor=0&return=120')],
+                 ['Cucina: 3D del primo piano', C('?live&view=3d&plan=Casa&floor=1')],
+                 ['Seconda casa: tutta in 3D', C('?live&view=3d&plan=Villa')]], [62*mm, 108*mm]),
           *B(["<b>Usa sempre «live»</b> sui tablet: non salvano nulla e non c'è il rischio di modificare per sbaglio. Due dispositivi in Edit sulla <i>stessa</i> pianta si sovrascrivono: vince l'ultimo salvataggio. Piante diverse non si disturbano.",
               "<b>Dopo una modifica</b> fatta dal PC, ricarica i tablet che mostrano quella pianta per vedere il cambiamento.",
               "Con il collegamento da fuori (token) funziona allo stesso modo: ogni tablet legge la pianta indicata nell'indirizzo."]),
@@ -694,7 +777,7 @@ def cap_piante():
               "<b>Eliminarla</b>: la riga diventa rossa e chiede conferma. Il file non si cancella, diventa " + C('CANC_pianta_NOME.json') + " (vedi " + L('c3a', 'I file delle piante') + ").",
               "<b>Crearne una nuova</b>, vuota."]),
           P("Tutte le piante si possono rinominare, anche la prima; non si eliminano solo la pianta <b>aperta</b> e quella <b>predefinita</b>. In una nuova installazione la prima pianta si chiama <b>Casa Mia</b>. Rinominare una pianta cambia anche il nome del suo file in " + C('config/home3drone/') + "."),
-          P("Il nome può avere lettere, numeri, spazi, trattino e trattino basso, al massimo 40 caratteri (gli altri segni vengono tolti). <b>L'elenco delle piante funziona dentro Home Assistant</b> (menu laterale o scheda della dashboard): se apri la pagina da fuori con il collegamento a token, il menu mostra solo l'avviso «Più piante funzionano dentro Home Assistant»; da fuori puoi scegliere la pianta con " + C('pianta=NOME') + " (capitolo " + L('c6', '6') + ")."),
+          P("Il nome può avere lettere, numeri, spazi, trattino e trattino basso, al massimo 40 caratteri (gli altri segni vengono tolti). <b>L'elenco delle piante funziona dentro Home Assistant</b> (menu laterale o scheda della dashboard): se apri la pagina da fuori con il collegamento a token, il menu mostra solo l'avviso «Più piante funzionano dentro Home Assistant»; da fuori puoi scegliere la pianta con " + C('plan=NOME') + " (capitolo " + L('c6', '6') + ")."),
           P("Accanto a ogni pianta c'è una <b>stella</b>: piena sulla pianta predefinita (quella che si apre quando non ne scegli una), vuota sulle altre. Toccando la stella vuota quella pianta diventa la predefinita: cambia solo il nome scritto in " + C('predefinita.txt') + ", nessun file viene rinominato, e la pianta aperta resta com'è. La vecchia predefinita diventa una pianta come le altre e si può eliminare (resta un file di sicurezza CANC_…). Serve l'integrazione aggiornata e il riavvio di Home Assistant."),
           H2('Il nome sullo schermo', 'c7b'),
           P("Se hai più di una pianta, il nome di quella aperta compare in alto a sinistra, con il colore evidenziato. Toccandolo si apre l'elenco rapido per cambiare pianta al volo. Dal menu delle impostazioni si gestisce tutto il resto."),
@@ -703,7 +786,7 @@ def cap_piante():
           H2('Dati grezzi della pianta', 'c7d'),
           P("In <b>Impostazioni generali, Dati grezzi della pianta</b> si vede il contenuto (JSON) della pianta aperta. Da lì puoi <b>Copiare</b> il testo, <b>Salvare su file</b>, <b>Aprire un file</b>, <b>Applicare e salvare</b> un testo incollato e <b>Svuotare tutto</b>. È il modo più semplice per fare una copia di sicurezza o per spostare una pianta su un altro Home Assistant."),
           P("Il testo ha sempre la stessa forma, <b>{\"ts\": …, \"s\": {…}}</b>: <b>s</b> è la pianta e <b>ts</b> l'orario dell'ultima modifica. È la stessa forma dei file <b>pianta_*.json</b> in <b>config/home3drone</b>, quindi puoi incollare qui anche il contenuto di uno di quei file (per esempio un backup). Un testo con un'altra forma viene rifiutato. I messaggi sono a colori: <b>verde</b> se il testo o il file è stato letto bene, <b>rosso</b> se c'è un errore. Con <b>Aprire un file</b> il controllo avviene subito, prima di <b>Applicare e salvare</b>."),
-          box([P("<b>Attenzione a «Svuotare tutto» e «Applica e salva»:</b> sostituiscono la pianta aperta. Prima di provarli salva una copia su file.", cell)], 'warn')]
+          box([P("<b>Attenzione a «Svuotare tutto» e «Applica e salva»:</b> sostituiscono la pianta aperta. Prima di provarli salva una copia su file. Importa solo piante di cui ti fidi: per sicurezza l'app ripulisce ogni pianta che entra (colori non validi tolti, simboli &lt; &gt; e virgolette nei nomi resi innocui).", cell)], 'warn')]
     return s
 
 def cap_3d():
@@ -713,17 +796,18 @@ def cap_3d():
                  ['Vista dall\'alto', 'Porta la camera sopra la pianta; premuta di nuovo torna alla vista inclinata.'],
                  ['Modalità notte, Cielo, Barra del tempo', 'Giorno e notte, cielo (di notte con le stelle principali, nella posizione vera) e la barra per scegliere data e ora (con avvio, arresto e velocità).'],
                  ['Finestre piccole', 'In una finestra bassa (per esempio la scheda iframe di Home Assistant) i pulsanti dei piani si riducono fino a 30 px e, se sono troppi, scorrono; salgono quando la barra automatica si nasconde. L\'etichetta delle segnalazioni diventa «⚠ N» e si sposta accanto ai pulsanti dei piani; se ci sono anche i pulsanti di comando in basso, sta alla loro stessa altezza e di fianco, senza sovrapporsi.'],
-                 ['Barra automatica', 'Solo in Live 3D (acceso di partenza): dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D diventa più grande; un tocco o il mouse la riportano. Non sparisce con un menu aperto. Nell\'indirizzo: barraauto=0 per spegnerla.'],
+                 ['Barra automatica', 'Solo in Live 3D (acceso di partenza): dopo 10 secondi senza toccare lo schermo la barra in alto si dissolve e la vista 3D diventa più grande; un tocco o il mouse la riportano. Non sparisce con un menu aperto. Nell\'indirizzo: autobar=0 per spegnerla.'],
                  ['Luce reale', 'Spenta (di partenza), in Live la luce è sempre neutra e chiara, anche di sera; accesa, segue il sole e l\'ora vera. Compare solo se il Sito ha latitudine e longitudine. In Edit la luce è sempre neutra.'],
                  ['Tetto', 'A ogni tocco cambia: trasparente, visibile, nascosto.'],
                  ['Piani (se hai più piani)', 'Tutti i piani, Solo il piano scelto, Fino al piano scelto, Vista esplosa. In vista esplosa compare <b>Distanza piani</b> per distanziarli.'],
                  ['Pavimenti, Muri trasparenti, Contorni', 'Come si disegnano pavimenti, muri e linee di contorno.'],
-                 ['Terreno trasparente, Blocco di terra', 'Il terreno attorno alla casa.'],
-                 ['Nomi stanze', 'Le scritte dei nomi delle stanze in 3D.'],
+                 ['Terreno trasparente, Blocco di terra', 'Servono solo se c\'è un piano sotto il suolo (quota negativa). Il terreno è parte del Cielo: senza Cielo acceso non si vede. Terreno trasparente: il suolo diventa trasparente e i piani interrati si vedono interi. Blocco di terra: la massa di terra attorno ai piani interrati. Se guardi un solo piano interrato (Fino al piano scelto o Solo il piano scelto, in Live e in Edit) il terreno è trasparente comunque; con Tutti e con la vista esplosa decide l\'interruttore.'],
+                 ['Nomi stanze, Temperature, Brano in riproduzione', 'Le scritte dei nomi delle stanze in 3D. Sotto il nome compaiono la temperatura della stanza e il brano in riproduzione; ognuno ha il suo interruttore. Come nel menu 2D, ma indipendenti.'],
                  ['Orologio', 'Scrive l\'ora sul cielo della vista 3D. A ogni tocco cambia: <b>spento</b>, <b>ora</b>, <b>ora e data</b>. Con la camera bassa, quando il cielo è in vista, la scritta è grande; guardando dall\'alto diventa piccola per non coprire la casa. Non si vede con le viste Zigbee («Struttura + Zigbee» e «Solo Zigbee»). Mostra l\'ora vera; se in Edit muovi la barra del sole mostra l\'ora simulata. Si ricorda sul dispositivo e si può salvare con «Imposta come aspetto della pianta».'],
-                 ['Stile orologio', 'Una riga di cinque pallini sotto «Orologio», solo con l\'orologio acceso: tocca quello che vuoi, in ordine <b>classico</b> (bianco), <b>neon</b> (azzurro luminoso), <b>ambra</b> (giallo-arancio), <b>scuro</b> (per i cieli chiari) e <b>automatico</b> (scuro di giorno, chiaro di notte). Posizione e grandezza restano automatiche. Si ricorda sul dispositivo e si salva con «Imposta come aspetto della pianta».'],
+                 ['Temperatura', 'Scrive la temperatura esterna sul cielo della vista 3D: a ogni tocco passa da <b>spenta</b> ad <b>accesa</b>. Compare a destra dell\'ora, più piccola, oppure da sola se l\'orologio è spento. Il valore è quello della <b>stazione meteo</b> disegnata in pianta; se non c\'è, o non risponde, quello dell\'entità <b>weather</b> scelta nelle impostazioni del meteo. Il dato viene da Home Assistant, quindi si vede in Live; in Edit la scritta «--°» mostra solo dove va. Si ricorda sul dispositivo e si salva con «Imposta come aspetto della pianta».'],
+                 ['Stile orologio', 'Una riga di cinque pallini sotto «Orologio» e «Temperatura», solo se uno dei due è acceso: tocca quello che vuoi, in ordine <b>classico</b> (bianco), <b>neon</b> (azzurro luminoso), <b>ambra</b> (giallo-arancio), <b>scuro</b> (per i cieli chiari) e <b>automatico</b> (scuro di giorno, chiaro di notte). Posizione e grandezza restano automatiche. Si ricorda sul dispositivo e si salva con «Imposta come aspetto della pianta».'],
                  ['Arredi, Stile arredi, Ombre arredi', 'Arredi pieni o spenti; stile pieno o solo neon (contorni); ombre degli arredi.'],
-                 ['Meteo', 'A ogni tocco: spento, leggero, pieno. Dal menu si sceglie l\'entità meteo di Home Assistant, e una casella di prova (Sereno, Pioggia, Neve, Temporale…) mostra l\'effetto senza aspettare il tempo vero.'],
+                 ['Meteo', 'A ogni tocco: spento, leggero, pieno. Dal menu si sceglie l\'entità meteo di Home Assistant, e una casella di prova (Sereno, Pioggia, Neve, Temporale…) mostra l\'effetto senza aspettare il tempo vero. Pioggia, neve e grandine cadono sopra la casa, entro l\'ingombro dei muri più un margine del 40% (almeno 3 m per lato), dal suolo a 40 m. Da lontano i puntini diventano più piccoli e trasparenti, ma restano sopra la casa.'],
                  ['Segui eventi', 'La telecamera vola verso i sensori che scattano (vedi «Segui allarme: i tempi» più sotto).'],
                  ['Demo Luci on/off', 'Solo in Edit: accende o spegne tutte le luci per provare l\'effetto.'],
                  ['Imposta / Ripristina aspetto della pianta', "Imposta (solo in Edit) salva l'aspetto attuale (giorno e notte, cielo, tetto, arredi, meteo, distanza dei piani) nella pianta aperta; Ripristina torna a quello salvato (vedi sotto)."]], [58*mm, 112*mm]),
@@ -731,7 +815,7 @@ def cap_3d():
           P("L'<b>aspetto</b> è l'insieme delle opzioni che decidono come appare la pianta in 3D (giorno e notte, cielo, tetto, arredi, meteo, distanza dei piani). Ha tre livelli, dal più debole al più forte:"),
           *B(["<b>Aspetto della pianta.</b> In Edit, con <b>Imposta come aspetto della pianta</b>, si salva dentro la pianta aperta e vale per tutti i dispositivi che la aprono. Ogni pianta ha il suo.",
               "<b>Ritocchi del dispositivo.</b> Quello che cambi da un dispositivo resta su quel dispositivo, <b>per ogni pianta</b> e separatamente per Live ed Edit: cambiando pianta ritrovi i ritocchi di quella pianta, oppure il suo aspetto. <b>Ripristina aspetto della pianta</b> li cancella per la pianta aperta.",
-              "<b>Indirizzo.</b> I parametri come " + C('arredi=2') + " o " + C('meteo=spento') + " prevalgono su tutto, solo per quella schermata (vedi " + L('c6b', 'Vista 3D e tablet') + ")."]),
+              "<b>Indirizzo.</b> I parametri come " + C('furniture=2') + " o " + C('weather=off') + " prevalgono su tutto, solo per quella schermata (vedi " + L('c6b', 'Vista 3D e tablet') + ")."]),
           box([P("<b>In Live non si scrive.</b> Chi guarda la pianta in Live, anche un tablet con la pagina rimasta aperta, non la salva né la rimanda a Home Assistant: i ritocchi del dispositivo restano sul dispositivo. Solo l'Edit scrive la pianta, e l'aspetto della pianta si salva solo con il pulsante in Edit.", cell)], 'info'),
           H2('Segui allarme: i tempi', 'c8c'),
           P("Quando un sensore, una porta o una telecamera con «Segui in 3D» scatta, la camera <b>1</b> vola sull'evento, <b>2</b> resta ferma almeno la sosta minima, <b>3</b> se il dispositivo è ancora attivo resta ancora, fino alla sosta massima, <b>4</b> torna alla vista di prima. I tempi si impostano nel menu del drone (<b>Impostazioni generali, Drone</b>), gruppo <b>Segui allarme</b>. I valori predefiniti sono già scritti nei campi; se ne svuoti uno vale il predefinito, che compare in grigio chiaro."),
@@ -750,12 +834,20 @@ def cap_3d():
           *B(["<b>Demo: volo drone (dati simulati):</b> giro attorno alla casa con valori simulati.",
               "<b>Demo: tour a piedi (dati simulati):</b> visita la casa con valori simulati.",
               "<b>Tour a piedi (dati reali):</b> visita la casa con i valori veri di Home Assistant."]),
-          P("Si ferma dallo stesso menu.")]
+          P("Si ferma dallo stesso menu."),
+          H2('Preparare la pianta per il tour', 'c8t'),
+          P("Il tour è lo stesso per la demo e per i dati reali. Perché parta e faccia un bel giro la pianta deve avere queste cose:"),
+          *B(["<b>Ingresso:</b> una porta impostata come «Portoncino» su un muro esterno, con una stanza normale disegnata fino al muro da una sola parte (dentro). Le stanze segnate come area, portico, balcone o piscina non contano. Senza un ingresso valido compare il messaggio «Nessun portoncino…».",
+              "<b>Più portoncini:</b> vale quello con la spunta «Ingresso del Tour in casa»; se nessuno ce l'ha, il tour ne sceglie uno da solo (non si può dire quale), quindi conviene spuntarlo. Si guardano prima i piani più bassi.",
+              "<b>Partenza:</b> il tour parte da 10 m fuori dal cancello con la spunta «Partenza del Tour in casa»; senza spunta usa il cancello più vicino che sia ad almeno 4 m dalla porta. Senza cancelli parte a 10 m davanti alla porta.",
+              "<b>Ostacoli all'esterno:</b> auto, batteria, alberi (il tronco), cespugli e pali vengono aggirati se c'è spazio di lato.",
+              "<b>Scavalcamento:</b> se un ostacolo sbarra del tutto il passaggio, o un cancello è chiuso, il tour sale sopra e ridiscende, rallentando e abbassando un poco lo sguardo. Nel tour demo il cancello si apre da solo; nel tour con dati reali non comanda mai i dispositivi veri, quindi un cancello chiuso viene scavalcato.",
+              "<b>Giro in casa:</b> visita le stanze con almeno un elemento (arredi, dispositivi, finestre) passando dalle porte, sale dalle scale ai piani di sopra ed esce dalla porta verso l'esterno più comoda."])]
     s += [H2('Rete Zigbee (ZHA e Zigbee2MQTT)', 'c8z'),
           P("Il pulsante con la rete Zigbee compare quando Home Assistant ha ZHA oppure Zigbee2MQTT (l'app riconosce da sola quale usi). <b>Un tocco</b> accende o spegne la rete (il pulsante è colorato quando è accesa); <b>due tocchi</b> aprono il menu con le opzioni, anche a rete spenta. Il singolo tocco parte un quarto di secondo dopo, il tempo di capire se ne arriva un secondo."),
           *B(["<b>Struttura + Zigbee:</b> muri e aperture restano pieni, tutto il resto (stanze, arredi, luci, piscina) si nasconde.",
               "<b>Solo Zigbee:</b> nasconde anche la struttura; restano i nodi, le loro porte e finestre (solo l'infisso) e la rete. Gli arredi 3D si spengono (tornano come erano uscendo), non ci sono più i nomi delle stanze né gli effetti dei sensori (onde, pulsazioni, aree di presenza, coni delle telecamere, onde degli speaker). Sono sospesi l'inseguimento eventi della camera-drone e i pallini di evento sui piani; le segnalazioni di batteria bassa e «non disponibile» restano, ma solo per i dispositivi Zigbee; gli altri dispositivi (telecamere comprese) non rispondono al tocco e l'orologio 3D si nasconde. Lo stesso vale con «Struttura + Zigbee».",
-              "<b>Animazione live:</b> quando un nodo cambia stato si illumina per 3 secondi con il percorso fino al coordinator. Una seconda casella la estende agli aggiornamenti di valore (spesso frequenti: temperatura, potenza); una terza, «Scurisci il resto della rete», scurisce un poco i collegamenti e i nodi che non fanno parte del percorso acceso. Se il percorso passa da un nodo non inserito in nessuna pianta, il tratto è tratteggiato e compare l'avviso arancione «Manca in pianta: nome».",
+              "<b>Animazione live (sperimentale):</b> quando un nodo cambia stato si illumina per 3 secondi con il percorso fino al coordinator. Una seconda casella la estende agli aggiornamenti di valore (spesso frequenti: temperatura, potenza); una terza, «Scurisci il resto della rete», scurisce un poco i collegamenti e i nodi che non fanno parte del percorso acceso. Se il percorso passa da un nodo non inserito in nessuna pianta, il tratto è tratteggiato e compare l'avviso arancione «Manca in pianta: nome».",
               "<b>Cerca nella rete Zigbee:</b> con la rete accesa compare una finestra (riducibile con il «–»): in 2D in alto al centro, sotto la barra dei menu; in 3D in basso al centro con il campo «Nome o entità». I nodi trovati, per nome, modello, IEEE, entità o nome sulla pianta, hanno un anello magenta con una piccola lente, in 2D e in 3D; sotto il campo l'elenco dei trovati con il piano, e in 2D un tocco porta su quel piano e lo centra. La ricerca non si ricorda: si azzera chiudendo l'app.",
               "<b>Nodi e collegamenti:</b> in fondo al menu c'è la legenda dei colori (LQI: da 150 in su ottimo, 80–149 buono, 30–79 debole, sotto 30 critico) e l'elenco dei nodi Zigbee, «solo da inserire sulla pianta» oppure tutti, con le entità di ciascuno e, a parte, le entità clima che non appartengono alla rete (per esempio Tuya: la mappa legge ZHA e Zigbee2MQTT). Toccando una linea della rete si apre la finestra con LQI e dettagli dei due dispositivi."]),
           P("<b>Ripetitore Zigbee:</b> tra i dispositivi (sezione «Altro») c'è anche il «Ripetitore Zigbee», per esempio quelli IKEA. Si posiziona liberamente, anche in altezza. Non ha comandi: nel 3D è un piccolo modulo bianco con una spia, <b>verde</b> se il suo nodo Zigbee è online, <b>rossa</b> se è offline, <b>grigia</b> se non è collegato a un nodo; in 2D ha il simbolo a maglia della rete Zigbee. Per collegarlo scegli un'entità del ripetitore nel pannello (update, button o sensor) oppure usa «Collega a nodo Zigbee…»."),
@@ -764,10 +856,12 @@ def cap_3d():
           table([['Dato', 'Com\'è'],
                  ['Stati dei sensori (acceso/spento, movimento, valori)', '<b>Tempo reale.</b> Arrivano da Home Assistant al momento del cambio; l\'animazione li controlla ogni mezzo secondo (ritardo massimo circa 0,5 s). Il ritardo vero dipende dal dispositivo: molti sensori a batteria comunicano solo quando cambia qualcosa o a intervalli lunghi.'],
                  ['Collegamenti, LQI e padre dei nodi (Zigbee2MQTT)', '<b>Fotografia, solo a richiesta.</b> Sono quelli dell\'ultima scansione, che parte solo premendo «Aggiorna mappa»; non si aggiornano da soli. Nodi e stato online/offline si rileggono circa ogni 60 secondi.'],
+                 ['Segnale del dispositivo (Zigbee2MQTT)', '<b>Tempo reale, ma solo quando il dispositivo parla.</b> La scheda mostra «LQI n (ricevuto … fa)», preso dal campo linkquality (da 0 a 255) dell\'ultimo messaggio che il dispositivo ha mandato a Zigbee2MQTT. Un sensore a batteria che comunica di rado resta senza valore finch\xe9 non manda un messaggio. Zigbee2MQTT non invia l\'RSSI in dBm: c\'\xe8 solo l\'LQI.'],
                  ['Collegamenti, LQI e padre dei nodi (ZHA)', '<b>Fotografia.</b> Letti da ZHA circa ogni 60 secondi; ZHA stessa aggiorna le tabelle dei vicini lentamente. La forza dei collegamenti non è «live».'],
+                 ['Segnale «LQI 0 · RSSI −100 dBm (non misurato)»', '<b>Non affidabile.</b> Sono i valori salvati da ZHA, non quelli del collegamento: nel registro dettagliato gli stessi pacchetti avevano LQI tra 16 e 92. <b>Che cosa fare:</b> abilita in Home Assistant le entità LQI e RSSI del dispositivo (di solito disattivate); su un telecomando IKEA, dopo averlo fatto, sono comparsi i valori veri. È un\'osservazione su un solo dispositivo. Conta solo un valore diverso da 0 e −100.'],
                  ['Percorso illuminato dall\'animazione', '<b>Stima.</b> ZHA non dice la strada reale di un messaggio: Home3Drone usa il padre del sensore e poi il minor numero di salti sui collegamenti noti. Il messaggio vero può aver preso un altro ripetitore.']], [62*mm, 108*mm]),
           H2('Zigbee2MQTT: «Aggiorna mappa»', 'c8zm'),
-          P("Con Zigbee2MQTT il menu Zigbee ha in più una sezione con il pulsante <b>Aggiorna mappa</b> (con ZHA non serve e non compare). Le tabelle dei vicini non sono già pronte in Home Assistant: bisogna chiedere a Zigbee2MQTT una scansione della rete, e solo allora si vedono i collegamenti con l'LQI. Finché non la premi, i nodi compaiono ma le linee no."),
+          P("Con Zigbee2MQTT il menu Zigbee ha in più una sezione con il pulsante <b>Aggiorna mappa</b> (con ZHA non serve e non compare). Le tabelle dei vicini non sono già pronte in Home Assistant: bisogna chiedere a Zigbee2MQTT una scansione della rete, e solo allora si vedono i collegamenti con l'LQI. Finché non la premi, i nodi compaiono ma le linee no. La sezione porta la dicitura <b>sperimentale</b>: è stata provata solo su un impianto di prova."),
           *B(["<b>Tempi:</b> da pochi secondi a qualche minuto; i dispositivi spenti o scomparsi la rallentano. Mentre va, il pulsante dice «Scansione in corso»; se Zigbee2MQTT non risponde entro 5 minuti compare un avviso.",
               "<b>Carico:</b> la scansione interroga i router uno alla volta e carica un po' la rete: falla quando serve (dopo aver spostato un router o aggiunto un dispositivo), non di continuo.",
               "<b>Fotografia:</b> non si ripete da sola; sotto il pulsante c'è l'ora dell'ultima scansione. È ricordata solo su quel browser: un tablet o un altro PC devono fare la propria.",
@@ -781,7 +875,7 @@ def cap_3d():
 
 def cap_impo():
     s = [H1('9. Impostazioni generali', 'c9')]
-    s += [P("Si aprono dall'ingranaggio in alto, in Edit. Le voci sono divise in gruppi con intestazione colorata: <b>Pianta</b> (verde), <b>Aspetto</b> (arancio), <b>Comportamento 3D</b> (viola), <b>Comportamento 2D</b> (verde acqua), <b>Home Assistant</b> (azzurro) e <b>Aiuto</b> (grigio). I <b>Dati grezzi della pianta</b> si trovano dentro <b>Piante</b>."),
+    s += [P("Si aprono dall'ingranaggio in alto, in Edit. Le voci sono divise in gruppi con intestazione colorata: <b>Pianta</b> (verde), <b>Aspetto</b> (arancio), <b>Comportamento 3D</b> (viola), <b>Comportamento 2D</b> (verde acqua), <b>Freeze (Live)</b> (blu), <b>Home Assistant</b> (azzurro) e <b>Aiuto</b> (grigio). I <b>Dati grezzi della pianta</b> si trovano subito sotto <b>Piante</b>."),
           table([['Voce', 'A che cosa serve'],
                  ['Piante', 'Elenco, nuova, rinomina, duplica, elimina (vedi ' + L('c7a', 'capitolo 7') + ').'],
                  ['Dati grezzi della pianta', 'Copia, salva, apri e applica il contenuto della pianta (vedi ' + L('c7d', 'capitolo 7') + ').'],
@@ -789,13 +883,17 @@ def cap_impo():
                  ['Sottofondo: immagine della pianta', 'Un\'immagine (per esempio la planimetria dell\'architetto) da usare come sottofondo da ricalcare. Vale per il piano che stai guardando. Il pulsante <b>Sfoglia</b> sceglie il file dal tuo dispositivo (PNG, JPG, WEBP o GIF, massimo 8 MB) e lo carica da solo nella cartella ' + C('immagini') + '. Poi regoli larghezza, posizione e rotazione, con <b>Calibra scala</b> e <b>Raddrizza</b>, e puoi nasconderlo (<b>Mostra</b>), bloccarlo (<b>Blocca</b>) o rimuoverlo. <b>Calibra scala</b>: clicca sulla pianta due punti di cui conosci la distanza reale (per esempio un muro quotato), scrivi la distanza vera in centimetri e premi <b>Applica</b>; l\'immagine si ingrandisce o si riduce attorno al primo punto, che resta fermo. <b>Raddrizza orizz.</b> e <b>Raddrizza vert.</b>: clicca due punti lungo una linea del disegno che deve diventare orizzontale o verticale; l\'immagine ruota attorno al primo punto. In Live il sottofondo non si vede.'],
                  ['Passo griglia', 'La griglia di aggancio: 5, 10, 25 o 50 cm.'],
                  ['Colori default', 'I colori usati dagli elementi con colore «Auto» (porta interna, portoncino, finestre, tetti, finiture dei muri in 3D…); quelli con un colore proprio non cambiano. «Predefinito» ripristina ogni colore.'],
-                 ['Icone dispositivi', 'La <b>Dimensione</b> delle icone nel 2D (di partenza 100%) e la soglia di <b>Batteria bassa</b> (di partenza 20%: icona ambra sotto la soglia, rossa sotto la metà). Per cinque gruppi in Live 2D (Sicurezza, Luci e prese, Audio e video, Riscaldamento, Temperature) scegli se le icone sono sempre visibili o solo quando il dispositivo è attivo. Un tocco sulla pianta le mostra tutte per 10 secondi (quel tocco non comanda); restano visibili i dispositivi in allarme, senza entità o non disponibili, e i sensori per 8 secondi dopo l\'ultima attività. In Edit e in 3D si vedono sempre.'],
+                 ['Icone dispositivi', 'La <b>Dimensione</b> delle icone nel 2D (di partenza 100%) e la soglia di <b>Batteria bassa</b> (di partenza 20%: icona ambra sotto la soglia, rossa sotto la metà). Per cinque gruppi in Live 2D (Sicurezza, Luci prese e interruttori, Audio e video, Riscaldamento, Temperature) scegli se le icone sono sempre visibili o solo quando il dispositivo è attivo. Un tocco sulla pianta le mostra tutte per 10 secondi (quel tocco non comanda); restano visibili i dispositivi in allarme, senza entità o non disponibili, e i sensori per 8 secondi dopo l\'ultima attività. In Edit e in 3D si vedono sempre.'],
                  ['Mostra elementi nascosti in Live 2D', 'Sì: in Live 2D si vedono anche gli elementi con la casella «Nascondi in Live 2D». No: restano nascosti.'],
+                 ['Live: pulsanti che compaiono al tocco', 'Sì (di partenza): in Live i pulsanti dei piani, i Comandi e il nome della pianta partono nascosti e compaiono al tocco o al movimento del mouse; dopo 10 secondi senza toccare si nascondono di nuovo. No: restano sempre visibili. Vale per questo dispositivo; l\'indirizzo con <b>autocontrols</b> vince.'],
+                 ['Lingua / Language', "Sceglie la lingua del programma, italiano o inglese: interfaccia, suggerimenti, guida e manuale PDF. Vale per questo dispositivo; l'indirizzo con <b>lang=it</b> o <b>lang=en</b> vince. Cambiandola la pagina si ricarica."],
                  ['Drone: orbita automatica', 'Orbita, missione con POI e tempi di Segui allarme (vedi ' + L('c8a', 'capitolo 8') + ').'],
                  ['Telecamera su evento: chiudi dopo', 'In Live 3D, i secondi senza toccare dopo cui il riquadro della telecamera che compare durante un evento si chiude da solo; 0 = sparisce quando finisce l\'evento. Un doppio tocco sul riquadro lo ingrandisce al massimo, un altro doppio tocco lo riporta com\'era.'],
+                 ['Cielo: stelle di notte (3D)', 'Con il pulsante Cielo acceso, di notte compaiono le stelle principali (circa 250), nella posizione reale per data, ora e luogo del Sito. Di giorno non si vedono. L\'indirizzo <b>stars</b> vince.'],
                  ['Live 2D: segui eventi tra i piani', 'Cambio automatico del piano su un evento (vedi ' + L('c5f', 'capitolo 5') + ').'],
-                 ['Cambio piano automatico: secondi senza toccare', 'Con «segui eventi tra i piani» acceso, la vista cambia piano da sola solo se da questi secondi non tocchi, sposti o ingrandisci la pianta; ogni tuo tocco fa ripartire l\'attesa. 0 = cambia subito.'],
-                 ['Pulsanti di comando script', 'Crei pulsanti con testo, colore e script di Home Assistant (caselle facoltative: «Attivo», se tolta il pulsante non compare; «Doppio tocco», per i comandi di cui vuoi essere sicuro; «Chiedi conferma»). Compaiono in 2D e in 3D. In cima all\'elenco scegli il <b>Modo</b> (pannello a scomparsa: un solo pulsante «Comandi (n)» che apre gli altri, oppure direttamente il pulsante se ce n\'è uno solo; oppure sempre visibili), la <b>Posizione</b> (automatica: schermo largo = fascia destra, schermo alto = fascia sotto; oppure sinistra, destra, sotto, sotto a destra, sotto a sinistra; nell\'indirizzo: <b>posizionecomandi</b>=auto, sinistra, destra, sotto, sottodestra o sottosinistra, che vince su quella salvata nella pianta) e se il pannello si chiude dopo l\'avvio. Con il pannello laterale aperto i pulsanti si spostano nell\'area libera, accanto o sopra al pannello. L\'esito si vede sul tasto: pulsa mentre lo script gira, poi bordo verde con ✓; rosso con ✗ se Home Assistant segnala un errore o lo script non parte; ambra con ? se l\'esito non si riesce a leggere. Per eliminare un pulsante c\'è il cestino; «Aggiungi pulsante» resta spento finché testo e script non sono compilati. In Live un tocco avvia lo script, in Edit un tocco apre questo elenco.'],
+                 ['Freeze dopo il tocco (Live 2D e 3D)', 'In Live l\'app pu\u00f2 muoversi da sola (volo «Segui» in 3D, cambio piano automatico in 2D, riquadri telecamera che si aprono). Con il Freeze acceso, per alcuni secondi dopo ogni tuo tocco (tocco, trascinamento, rotella, tasto) tutto questo resta fermo. In basso a destra compare, piccolo e tenue, il conto alla rovescia in secondi (passandoci sopra compare «Freeze»; se i Comandi occupano quell\'angolo sale sopra di loro). Un evento che arriva in quel momento non va perso: compare un avviso breve («in attesa») e, a fine Freeze, se \u00e8 ancora attivo (nato da meno di 60 secondi) parte il volo, il riquadro telecamera o il cambio piano; ne parte uno solo, il pi\u00f9 recente, e non si riprendono gli eventi causati da un tuo comando. Un riquadro telecamera gi\u00e0 aperto resta com\'\u00e8; in Edit non c\'\u00e8. S\u00ec di partenza. Nell\'indirizzo: freeze=0 o freeze=1.'],
+                 ['Freeze in 3D: secondi dopo l\'ultimo tocco', 'Di partenza 5, da 1 a 60. Ogni tocco, trascinamento o rotella riparte da capo.'],
+                 ['Freeze in 2D: secondi dopo l\'ultimo tocco', 'Di partenza 5, da 1 a 60. Ogni tocco, trascinamento o rotella riparte da capo. Vale anche per il cambio piano automatico di \u00abLive 2D: segui eventi tra i piani\u00bb: la vista cambia piano solo dopo questi secondi dall\'ultimo tocco. Il tempo delle icone nascoste \u00e8 un\'altra cosa: 10 secondi fissi al tocco.'],                 ['Pulsanti di comando script', 'Crei pulsanti con testo, colore e script di Home Assistant (caselle facoltative: «Attivo», se tolta il pulsante non compare; «Doppio tocco», per i comandi di cui vuoi essere sicuro; «Chiedi conferma»). <b>Dati per lo script</b> (facoltativi): sotto lo script, «+ Dato» aggiunge una riga con nome e valore (per esempio <b>nome</b> = Notte e <b>azione</b> = avvia); lo script li riceve come variabili, che in Home Assistant sono i «campi» dello script. I numeri e true/false sono riconosciuti; un valore tra virgolette resta testo. Il nome può avere solo lettere, numeri e _ e non può iniziare con un numero. Compaiono in 2D e in 3D. In cima all\'elenco scegli il <b>Modo</b> (pannello a scomparsa: un solo pulsante «Comandi (n)» che apre gli altri, oppure direttamente il pulsante se ce n\'è uno solo; oppure sempre visibili), la <b>Posizione</b> (automatica: schermo largo = fascia destra, schermo alto = fascia sotto; oppure sinistra, destra, sotto, sotto a destra, sotto a sinistra; nell\'indirizzo: <b>controlspos</b>=auto, left, right, bottom, bottomright o bottomleft, che vince su quella salvata nella pianta) e se il pannello si chiude dopo l\'avvio. Con il pannello laterale aperto i pulsanti si spostano nell\'area libera, accanto o sopra al pannello. L\'esito si vede sul tasto: pulsa mentre lo script gira, poi bordo verde con ✓; rosso con ✗ se Home Assistant segnala un errore o lo script non parte; ambra con ? se l\'esito non si riesce a leggere. Per eliminare un pulsante c\'è il cestino; «Aggiungi pulsante» resta spento finché testo e script non sono compilati. In Live un tocco avvia lo script, in Edit un tocco apre questo elenco.'],
                  ['Collegamento a Home Assistant', 'Indirizzo e token, per l\'uso fuori da Home Assistant (vedi ' + L('c5b', 'capitolo 5') + ').'],
                  ['Istruzioni e aggiornamenti', 'La guida con gli indirizzi pronti, le novità, la ricerca di aggiornamenti e le note. Il pulsante <b>Manuale PDF</b> apre questo manuale (compare quando usi Home3Drone dentro Home Assistant). Il file si scarica e lo apri dai file scaricati o dalla notifica: non si apre nel browser perché il visualizzatore PDF di alcuni browser (Chrome e Opera, in certe installazioni) lo blocca con l\'errore ERR_BLOCKED_BY_CLIENT.',]], [60*mm, 110*mm]),
           H2('Le mie note', 'c9a'),
@@ -805,7 +903,7 @@ def cap_impo():
 def cap_manut():
     s = [H1('10. Aggiornare, problemi, disinstallare', 'c10')]
     s += [H2('Aggiornare', 'c10a'),
-          P("Sostituisci la cartella " + C('custom_components/home3drone') + " con quella nuova e riavvia Home Assistant. I tuoi dati non si toccano, perché stanno in " + C('config/home3drone') + ". Se cambia soltanto la pagina, basta sostituire " + C('www/index.html') + " e ricaricare senza cache. Toccando la <b>versione</b> in alto a destra si vedono le <b>Novità</b> e, con <b>Cerca aggiornamenti</b>, si controlla se il file della pagina su questo Home Assistant ha una versione diversa da quella aperta (serve per provare subito un file sostituito a mano; non guarda GitHub). Se lo hai installato dal Marketplace, gli aggiornamenti arrivano da Home Assistant. Il pulsante <b>GitHub</b> della guida apre la pagina del progetto (github.com/ik1zyq/home3drone), dove trovi codice, versioni e segnalazioni. Se il numero non cambia dopo aver sostituito il file, apri la pagina con un parametro nuovo, per esempio ' + C('?v=2') + '."),
+          P("Sostituisci la cartella " + C('custom_components/home3drone') + " con quella nuova e riavvia Home Assistant. I tuoi dati non si toccano, perché stanno in " + C('config/home3drone') + ". Se cambia soltanto la pagina, basta sostituire la cartella " + C('www') + " (tutta, non solo " + C('index.html') + ": lingue, guida e manuale sono in altri file) e ricaricare senza cache. Toccando la <b>versione</b> in alto a destra si vedono le <b>Novità</b> e, con <b>Cerca aggiornamenti</b>, si controlla se il file della pagina su questo Home Assistant ha una versione diversa da quella aperta (serve per provare subito un file sostituito a mano; non guarda GitHub). Se lo hai installato dal Marketplace, gli aggiornamenti arrivano da Home Assistant. Il pulsante <b>GitHub</b> della guida apre la pagina del progetto (github.com/ik1zyq/home3drone), dove trovi codice, versioni e segnalazioni. Se il numero non cambia dopo aver sostituito il file, apri la pagina con un parametro nuovo, per esempio " + C('?v=2') + "."),
           H2('Problemi frequenti', 'c10b'),
           table([['Cosa succede', 'Cosa fare'],
                  ['Home3Drone non compare tra le integrazioni', 'Controlla il percorso ' + C('config/custom_components/home3drone/manifest.json') + ' e riavvia in modo completo. In <b>Impostazioni, Sistema, Registri</b> cerca errori su ' + C('home3drone') + '.'],
@@ -834,14 +932,15 @@ def cap_sicurezza():
                  ['Stati e comandi (WebSocket)', '<b>Solo con login o token.</b>']], [62*mm, 108*mm]),
           box([P("<b>In sintesi.</b> Il file pubblico non dà accesso a nulla. Il punto delicato è il <b>token a lungo termine</b>: permette di leggere e comandare tutti i dispositivi dell'utente che lo ha creato e salta l'autenticazione a due fattori.", cell)], 'warn'),
           H2('Come proteggersi', 'c11b'),
-          *B(["<b>Utente dedicato.</b> Crea in Home Assistant un utente <b>non amministratore</b> e genera il token da lì: avrà solo i permessi di quell'utente.",
+          *B(["<b>Chi può modificare le piante.</b> Sul server solo gli utenti <b>amministratori</b> di Home Assistant possono salvare, cancellare e rinominare le piante e caricare immagini; gli altri le vedono ma non le cambiano (un tablet a muro con un utente normale funziona benissimo in Live). Se un salvataggio viene rifiutato, il messaggio dice il perché. Il server rifiuta anche contenuti che non sono una pianta o sono più grandi di 5 MB.",
+              "<b>Utente dedicato.</b> Crea in Home Assistant un utente <b>non amministratore</b> e genera il token da lì: avrà solo i permessi di quell'utente.",
               "<b>Revoca.</b> Se perdi un dispositivo o un tablet, revoca il token: profilo utente, <b>Sicurezza</b>, token di accesso a lungo termine.",
               "<b>Dove sta il token.</b> Resta nel browser del dispositivo, non cifrato: non inserirlo su computer che non sono tuoi o condivisi.",
               "<b>Autenticazione a due fattori</b> sugli utenti di Home Assistant (profilo, Sicurezza). Si chiede solo al login con password: il menu laterale, le schede della dashboard e i tablet già collegati continuano a funzionare senza altri passaggi.",
               "<b>Blocco dei tentativi.</b> In " + C('configuration.yaml') + " imposta " + C('http: ip_ban_enabled: true') + " e " + C('login_attempts_threshold: 5') + ": chi sbaglia la password più volte viene bloccato.",
               "<b>Cloudflare Access</b> (Zero Trust). Davanti al dominio chiede un accesso con email e codice prima ancora di arrivare alla pagina. È la protezione più forte; i tablet fissi si collegano con un token di servizio o dalla rete locale.",
               "<b>Indirizzo https.</b> Usa l'indirizzo con https:// nel campo di collegamento: con http il traffico, token compreso, non è protetto, e se la pagina è aperta in https il browser blocca le chiamate verso un indirizzo http.",
-              "<b>Token nell'indirizzo.</b> Se apri la pagina con un indirizzo del tipo " + C('index.html#ha=INDIRIZZO&amp;token=TOKEN') + ", l'app salva il collegamento nel dispositivo e toglie subito la parte dopo il # dalla barra (la parte dopo il # non viene inviata al server). Non salvare comunque come preferito o segnalibro un indirizzo che contiene il token, e non condividerlo."]),
+              "<b>Token nell'indirizzo.</b> Se apri la pagina con un indirizzo del tipo " + C('index.html#ha=INDIRIZZO&amp;token=TOKEN') + ", l'app toglie subito la parte dopo il # dalla barra e salva il collegamento nel dispositivo; se l'indirizzo è nuovo (diverso da quello già salvato e da quello della pagina) prima compare una finestra con l'indirizzo e i pulsanti «Collega» e «Annulla», e finché non premi «Collega» non viene salvato nulla. Se non hai aperto tu quel link, premi «Annulla» (la parte dopo il # non viene inviata al server). Non salvare comunque come preferito o segnalibro un indirizzo che contiene il token, e non condividerlo."]),
           P("Queste indicazioni vengono dal funzionamento dell'integrazione e di Home Assistant. Non sostituiscono una verifica di sicurezza professionale.", sm)]
     return s
 
@@ -855,8 +954,9 @@ def cap_licenza():
 
 def cap_manuale():
     s = [H1('13. Come si aggiorna questo manuale', 'c12')]
-    s += [P("Questo manuale è <b>un documento vivo</b>: si rigenera da un unico file sorgente (" + C('genera_manuale.py') + "), tenuto insieme al codice di Home3Drone. A ogni lotto che cambia ciò che l'utente vede o fa, si aggiorna il capitolo che lo riguarda, si alza il numero del manuale e si aggiunge una riga alla cronologia qui sotto. L'indice, i segnalibri e i collegamenti si rifanno da soli."),
-          table([['Manuale', 'Data', 'Home3Drone', 'Che cosa cambia']] + [[a, b, c, d] for a, b, c, d in CRONOLOGIA], [20*mm, 32*mm, 24*mm, 94*mm])]
+    s += [P("Questo manuale è <b>un documento vivo</b>: si rigenera da un unico file sorgente (" + C('genera_manuale.py') + "), tenuto insieme al codice di Home3Drone. A ogni lotto che cambia ciò che l'utente vede o fa, si aggiorna il capitolo che lo riguarda, si alza il numero del manuale e si aggiunge una riga alla cronologia. L'indice, i segnalibri e i collegamenti si rifanno da soli."),
+          P("Qui sotto trovi le <b>ultime modifiche</b>. Lo <b>storico completo</b> di tutte le versioni è in un documento a parte, <b>Home3Drone_Storico_modifiche.pdf</b>, che trovi su GitHub insieme al manuale. Nell'app, il menu delle novità mostra le più recenti."),
+          table([['Manuale', 'Data', 'Home3Drone', 'Che cosa cambia']] + [[a, b, c, d] for a, b, c, d in CRONOLOGIA[:8]], [19*mm, 31*mm, 27*mm, 93*mm])]
     return s
 
 CAPITOLI = [cap_intro, cap_install, cap_cartelle, cap_primi, cap_ha, cap_url, cap_piante, cap_3d, cap_impo, cap_manut, cap_sicurezza, cap_licenza, cap_manuale]
@@ -898,3 +998,20 @@ _sup.setStyle(TableStyle([('BACKGROUND', (0,0), (-1,-1), colors.HexColor('#fdece
 story += [Spacer(1, 16), KeepTogether(_sup)]
 doc.multiBuild(story)
 print('OK', OUT)
+
+# ---------- storico completo delle modifiche (documento a parte) ----------
+OUT2 = os.path.join(os.path.dirname(os.path.abspath(OUT)), 'Home3Drone_Storico_modifiche.pdf')
+def pie2(c, d):
+    c.saveState(); c.setFont('Helvetica', 8); c.setFillColor(MUT)
+    c.drawString(20*mm, 12*mm, "Home3Drone - Storico delle modifiche  (aggiornato alla versione %s)" % APP_VER); c.drawRightString(190*mm, 12*mm, 'Pagina %d' % d.page)
+    c.setStrokeColor(LN); c.line(20*mm, 16*mm, 190*mm, 16*mm); c.restoreState()
+doc2 = Doc(OUT2, pagesize=A4, leftMargin=20*mm, rightMargin=20*mm, topMargin=18*mm, bottomMargin=22*mm, title="Home3Drone - Storico delle modifiche", author='Home3Drone', subject='Elenco di tutte le modifiche di Home3Drone, versione per versione')
+fr2 = Frame(doc2.leftMargin, doc2.bottomMargin, doc2.width, doc2.height, id='f2', leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0)
+doc2.addPageTemplates([PageTemplate(id='p2', frames=[fr2], onPage=pie2)])
+story2 = [H1('Storico delle modifiche', 'st1'),
+          P("Questo documento elenca <b>tutte</b> le modifiche di Home3Drone, dalla più recente alla più vecchia. Non serve per usare l'app: le istruzioni, i consigli e le schermate d'aiuto sono nel <b>Manuale d'uso</b> (" + C('Home3Drone_Manuale_d_uso.pdf') + ")."),
+          P("Ogni riga indica il numero del manuale, la data, la versione di Home3Drone e che cosa è cambiato. Aggiornato alla versione <b>" + APP_VER + "</b>."),
+          Spacer(1, 6),
+          table([['Manuale', 'Data', 'Home3Drone', 'Che cosa cambia']] + [[a, b, c, d] for a, b, c, d in CRONOLOGIA], [19*mm, 31*mm, 27*mm, 93*mm])]
+doc2.multiBuild(story2)
+print('OK', OUT2)

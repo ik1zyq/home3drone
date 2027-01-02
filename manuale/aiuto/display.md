@@ -25,3 +25,12 @@ Con la sorgente «File o indirizzo» scrivi il nome di un file (per esempio foto
 @m: Aggiorna ogni
 @p: display immagine
 Con un'entità di Home Assistant, se lasci vuoto, l'immagine si rinnova ogni 5 secondi. Con un file o un indirizzo, se lasci vuoto non si aggiorna mai: va bene per una foto fissa, mentre per un'immagine che cambia (per esempio una webcam) metti un tempo.
+
+## Mostra l'immagine in 2D
+@s: Miniatura dell'immagine nella pianta 2D, larga quanto il display.
+@m: Mostra l'immagine in 2D
+Per i display con immagine montati a parete o appoggiati. In 2D compare una piccola immagine larga quanto il display, dal lato verso cui guarda, in Edit e in Live. Con il montaggio a pavimento o sul tetto l'immagine si vede già dentro il display. È spenta di partenza: ogni miniatura è un'immagine in più da caricare da Home Assistant e sui tablet lenti pesa. In 3D non cambia nulla.
+
+## Ruota come il display (2D)
+@m: Ruota come il display
+Compare con «Mostra l'immagine in 2D». Di partenza la miniatura sta sempre dritta, così si legge. Con la casella accesa si inclina come il display: capovolta se il display guarda in basso, di lato su un muro verticale. Serve solo se vuoi vedere l'immagine orientata come sulla parete.

@@ -2,7 +2,7 @@
 @s: Colori usati dagli elementi con colore «Auto».
 @m: Usati dagli elementi con colore
 @p: colori default
-Il pannello raccoglie i colori «di partenza» della pianta. Ogni elemento il cui colore è su «Auto» usa questi valori; un elemento con un colore scelto a mano non cambia.
+Il pannello raccoglie i colori «di partenza» della pianta, divisi in gruppi: porte e finestre (da chiuse e da aperte), muri, stanze e pavimenti, tetti ed esterno. Ogni elemento il cui colore è su «Auto» usa questi valori; un elemento con un colore scelto a mano non cambia.
 
 Si apre da Impostazioni generali. Ogni riga ha il selettore colore e il pulsante «Predefinito», che toglie la tua scelta e torna al colore originale.
 
@@ -19,6 +19,18 @@ Colore usato da tutte le porte interne (o dai portoncini d'ingresso) che hanno i
 @m: Finestre
 @p: colori default
 Colore degli infissi delle finestre con colore «Auto», in 2D e in 3D. Il vetro non cambia.
+
+## Colore da aperta (finestre, porte, cancelli)
+@s: Colore di porte, finestre e cancelli collegati quando sono aperti.
+@m: Chiusa|Aperta|Cancelli e portoni|Colore da aperta
+@p: colori default
+Il gruppo «Porte e finestre» è una griglia: una riga per porta interna, portoncino, finestre, cancelli e portoni; due colonne, «Chiusa» e «Aperta». «Aperta» è il colore con cui l'apertura collegata a un'entità si accende in Live quando risulta aperta (in 2D con un alone e un pallino, in 3D come un neon, anche per le finestre). Di partenza è il rosso. «Chiusa» è il colore usato quando l'apertura è chiusa o non è collegata. Cancelli e portoni hanno solo il colore da aperti.
+
+Ogni casella è il quadratino del colore, con il codice sotto. Si tocca il quadratino per sceglierlo. Il pulsante «⋯» apre un piccolo menu: «Copia» ricorda il colore della casella, «Incolla» applica l'ultimo colore copiato (o scelto), «Predefinito» toglie la tua scelta e torna al colore originale (per «Aperta»: il rosso).
+
+Lo stesso menu «⋯» c'è su tutte le righe colore di questo pannello (muri, interno muri, pavimento, tetti, alberi, terreno) e su ogni campo colore nelle proprietà degli elementi (porta, luce, ecc.): lì ha solo «Copia» e «Incolla», perché «Auto» e gli altri pulsanti restano al loro posto.
+
+Il colore di una singola apertura si cambia dalle sue proprietà («Colore da aperta») e vale più di quello della categoria.
 
 ## Tetti
 @s: Colore delle falde dei tetti.
