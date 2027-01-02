@@ -22,13 +22,13 @@ Se lasci vuoto e l'entità di stato è una cover, comanda quella. Senza nessun c
 @s: Questo portoncino è dove il Tour a piedi entra in casa.
 @m: Ingresso del Tour in casa
 @p: porta
-Solo per i portoncini. Segna la porta da cui il Tour demo a piedi entra in casa.
+Solo per i portoncini. Segna la porta da cui il Tour a piedi (demo o dati reali) entra in casa. Serve una stanza normale dietro la porta; se più portoncini hanno la spunta vale il primo.
 
 ## Partenza del Tour in casa
 @s: Il Tour a piedi parte da questo cancello.
 @m: Partenza del Tour in casa
 @p: cancello
-Con la casella accesa il Tour demo parte da questo cancello anche se la camera è già vicina alla casa. Altrimenti parte da una distanza di almeno 12 m.
+Con la casella accesa il Tour a piedi parte da 10 m fuori da questo cancello. Senza nessuna spunta usa il cancello più vicino che sia ad almeno 4 m dalla porta d'ingresso.
 
 ## Partenza del Volo Drone
 @s: Il volo demo del drone parte da qui, da terra.
